@@ -15,25 +15,25 @@ import 'app_typography.dart';
 /// - bodyLarge/bodyMedium -> Body
 abstract final class AppTheme {
   static ThemeData get light => ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: AppColors.background,
-        colorScheme: ColorScheme.light(
-          primary: AppColors.primary,
-          onPrimary: AppColors.textOnPrimary,
-          secondary: AppColors.green200,
-          onSecondary: AppColors.textSecondary,
-          error: AppColors.error,
-          surface: AppColors.surface,
-        ),
-        textTheme: const TextTheme(
-          displayLarge: AppTypography.display,
-          headlineLarge: AppTypography.headingH1,
-          headlineMedium: AppTypography.headingH2,
-          titleLarge: AppTypography.headingH3,
-          labelLarge: AppTypography.label,
-          labelMedium: AppTypography.labelMedium,
-          bodyLarge: AppTypography.body,
-          bodyMedium: AppTypography.body,
-        ),
-      );
+    useMaterial3: true,
+    scaffoldBackgroundColor: AppColors.background,
+    colorScheme: const ColorScheme.light(
+      primary: AppColors.primary,
+      onPrimary: AppColors.textOnPrimary,
+      secondary: AppColors.green200,
+      onSecondary: AppColors.textSecondary,
+      error: AppColors.error,
+      surface: AppColors.surface,
+    ),
+    textTheme: const TextTheme(
+      displayLarge: AppTypography.display,
+      headlineLarge: AppTypography.headingH1,
+      headlineMedium: AppTypography.headingH2,
+      titleLarge: AppTypography.headingH3,
+      labelLarge: AppTypography.label,
+      labelMedium: AppTypography.labelMedium,
+      bodyLarge: AppTypography.body,
+      bodyMedium: AppTypography.body,
+    ),
+  );
 }
