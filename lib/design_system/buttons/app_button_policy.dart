@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+import '../../core/theme/app_dimensions.dart';
+import '../../core/theme/figma_tokens.dart';
+import '../foundation/app_control_state.dart';
+
+enum AppButtonVariant { primary, secondary, inverse, text }
+
+abstract final class AppButtonPolicy {
+  // Existing implementation timing; not an exported Figma variable.
+  static const transitionDuration = Duration(milliseconds: 150);
+
+  static ({Color background, Color foreground}) palette(
+      AppButtonVariant variant, AppControlState state) {
+    if (state.blocked) {
+      return (background: variant == AppButtonVariant.text
+          ? Colors.transparent : FigmaTokens.colorBackgroundDisabled,
+        foreground: FigmaTokens.colorTextPrimary);
+    }
+    final active = state.highlighted;
+    return switch (variant) {
+      AppButtonVariant.primary => (
+        background: active ? FigmaTokens.colorButtonBgHover : FigmaTokens.colorButtonBgDefault,
+        foreground: FigmaTokens.colorButtonText),
+      AppButtonVariant.secondary => (
+        background: active ? FigmaTokens.colorButtonSecondaryBgHover : FigmaTokens.colorButtonSecondaryBgDefault,
+        foreground: FigmaTokens.colorButtonSecondaryText),
+      AppButtonVariant.inverse => (
+        background: active ? FigmaTokens.colorButtonInverseBgHover : FigmaTokens.colorButtonInverseBgDefault,
+        foreground: FigmaTokens.colorButtonInverseText),
+      AppButtonVariant.text => (background: Colors.transparent, foreground: FigmaTokens.colorTextSecondary),
+    };
+  }
+
+  static BorderSide border(AppControlState state) => BorderSide(
+    color: state.focused ? FigmaTokens.colorBorderFocus : Colors.transparent,
+    width: AppStroke.input,
+  );
+}
