@@ -1,66 +1,45 @@
-/// Размерные токены: отступы, радиусы, размеры контролов, обводки.
-/// Значения — из Figma-переменных и измерений component set'ов SayMo.
-library;
+import 'figma_tokens.dart';
 
-/// Базовая сетка отступов (кратно 4) из фреймов SayMo.
 abstract final class AppSpacing {
-  static const double xxs = 4;
-  static const double xs = 8;
-  static const double sm = 12;
-  static const double md = 16;
-  static const double lg = 24;
-  static const double xl = 32;
+  static const double xxs = FigmaTokens.spacing1;
+  static const double xs = FigmaTokens.spacing2;
+  static const double sm = FigmaTokens.spacing3;
+  static const double md = FigmaTokens.spacing4;
+  static const double ml = FigmaTokens.spacing5;
+  static const double lg = FigmaTokens.spacing6;
+  static const double xl = FigmaTokens.spacing7;
+  // Application convenience value, not an exported variable.
   static const double xxl = 48;
-  static const double xxxl = 64;
+  static const double xxxl = FigmaTokens.spacing8;
+  static const double s96 = FigmaTokens.spacing9;
+  static const double s128 = FigmaTokens.spacing10;
+  static const double s256 = FigmaTokens.spacing11;
 }
-
-/// Радиусы скругления из component set'ов.
 abstract final class AppRadius {
-  /// Card/Subscription, инпуты настроек.
+  static const double sm = FigmaTokens.radiusSm;
+  static const double md = FigmaTokens.radiusMd;
+  static const double lg = FigmaTokens.radiusLg;
+  static const double full = FigmaTokens.radiusFull;
+  static const double control = md;
+  static const double block = lg;
+  static const double pill = full;
+  // Measured Card/Subscription radius. Input/Settings uses sm and md.
   static const double card = 14;
-
-  /// Button/*, Input/* — основной радиус контролов.
-  static const double control = 16;
-
-  /// Popup/*, Button/Screen Switcher, крупные блоки.
-  static const double block = 20;
-
-  /// Круглые кнопки (Attach, Button Group/Cirkled).
-  /// В виджетах удобнее StadiumBorder — это его числовой эквивалент.
-  static const double pill = 100;
 }
-
-/// Типовые размеры контролов.
+/// Measured component dimensions, separate from Variables.
 abstract final class AppControlSize {
-  /// Button/Primary, Button/Inverse — высота.
   static const double buttonHeight = 56;
-
-  /// Button/Primary — горизонтальные/вертикальные паддинги.
-  static const double buttonPaddingH = 32;
-  static const double buttonPaddingV = 16;
-
-  /// Input/Email, Input/Password, Input/Code — высота.
+  static const double buttonPaddingH = AppSpacing.xl;
+  static const double buttonPaddingV = AppSpacing.md;
   static const double inputHeight = 54;
   static const double inputPaddingH = 30;
   static const double inputPaddingV = 15;
-
-  /// Круги уроков на карте (completed/locked).
   static const double lessonCircle = 68;
-
-  /// Активный (текущий) круг урока.
   static const double lessonCircleActive = 193;
 }
-
-/// Толщины обводок.
 abstract final class AppStroke {
   static const double thin = 1;
-
-  /// Input/* в состоянии Active.
   static const double input = 2;
-
-  /// Обводка иконок (chevron, paper_clip и т.п.).
   static const double icon = 3;
-
-  /// Пунктирная дорожка уроков.
   static const double lessonPath = 4;
 }
