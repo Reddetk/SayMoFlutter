@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/forgot_password_screen.dart';
+import 'features/auth/reset_password_screen.dart';
 import 'features/auth/sign_in_screen.dart';
 import 'features/auth/sign_up_screen.dart';
 import 'features/auth/verification_code_screen.dart';
@@ -40,6 +41,10 @@ class SayMoApp extends StatelessWidget {
     '/forgot-password': (context) => ForgotPasswordScreen(
       onBack: () => Navigator.of(context).maybePop(),
       onSubmit: () => _pending(context, 'Отправка кода на email'),
+    ),
+    '/reset-password': (context) => ResetPasswordScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onSubmit: () => _pending(context, 'Сохранение пароля'),
     ),
   };
 
