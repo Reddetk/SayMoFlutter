@@ -1,0 +1,95 @@
+{
+ "url": "http://127.0.0.1:7359/#/sign-up",
+ "consoleErrors": 0,
+ "errors": [],
+ "nodes": [
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадSAY   MO.Добро пожаловать!Продолжит",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадSAY   MO.Добро пожаловать!Продолжит",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадSAY   MO.Добро пожаловать!Продолжит",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадSAY   MO.Добро пожаловать!Продолжит",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Назад",
+   "rect": [
+    34,
+    32,
+    42,
+    44
+   ]
+  },
+  {
+   "role": "group",
+   "label": null,
+   "text": "SAY   MO.Добро пожаловать!Продолжить как",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Пациент",
+   "rect": [
+    105,
+    630,
+    180,
+    56
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Родственник",
+   "rect": [
+    105,
+    710,
+    180,
+    56
+   ]
+  }
+ ]
+}

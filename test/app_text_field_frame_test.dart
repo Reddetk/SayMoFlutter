@@ -24,6 +24,23 @@ void main() {
     expect(decoration.borderRadius, BorderRadius.circular(16));
   });
 
+  test('both input components from the file are reproduced', () {
+    // Input/Email (227:1974): 54 high, 15/30 padding.
+    expect(AppInputPolicy.heightFor(AppInputKind.email), 54);
+    expect(AppInputPolicy.paddingFor(AppInputKind.email).left, 30);
+    expect(AppInputPolicy.paddingFor(AppInputKind.email).top, 15);
+    // Input/Default (229:2624): 57 high, 16/32 padding.
+    expect(AppInputPolicy.heightFor(AppInputKind.standard), 57);
+    expect(AppInputPolicy.paddingFor(AppInputKind.standard).left, 32);
+    expect(AppInputPolicy.paddingFor(AppInputKind.standard).top, 16);
+  });
+
+  testWidgets('the standard variant renders 57 high', (tester) async {
+    await tester.pumpWidget(host(const AppTextField(
+        hintText: 'Введите имя', kind: AppInputKind.standard)));
+    expect(tester.getSize(find.byType(AppTextField)).height, 57);
+  });
+
   testWidgets('hint and value use the button typography role', (tester) async {
     await tester.pumpWidget(host(const AppTextField(hintText: 'Введите email')));
     final field = tester.widget<TextField>(find.byType(TextField));

@@ -21,7 +21,10 @@ class AuthIntro extends StatelessWidget {
       const AppText('SAY   MO.', variant: AppTextVariant.h1,
           maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
       const SizedBox(height: AppSpacing.xxxl),
-      AppText(title, variant: AppTextVariant.h2, textAlign: TextAlign.center),
+      // One line, as in the frames: the title box (302) is wider than the
+      // content column (296), so wrapping would break the exported rhythm.
+      AppText(title, variant: AppTextVariant.h2, textAlign: TextAlign.center,
+          maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
     ],
   );
 }

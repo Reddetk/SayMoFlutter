@@ -34,6 +34,10 @@ abstract final class AppControlSize {
   static const double inputHeight = 54;
   static const double inputPaddingH = 30;
   static const double inputPaddingV = 15;
+  // Input/Default (frame 229:2624) is a different component: 57 high, 16/32.
+  static const double inputHeightStandard = 57;
+  static const double inputPaddingStandardH = 32;
+  static const double inputPaddingStandardV = 16;
   static const double lessonCircle = 68;
   static const double lessonCircleActive = 193;
 }

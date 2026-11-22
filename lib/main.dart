@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/sign_in_screen.dart';
+import 'features/auth/sign_up_screen.dart';
 import 'features/launch/launch_screen.dart';
 
 void main() => runApp(const SayMoApp());
@@ -14,19 +15,30 @@ void _pending(BuildContext context, String destination) =>
 class SayMoApp extends StatelessWidget {
   const SayMoApp({super.key, this.loadFonts = true});
   final bool loadFonts;
+
+  /// Named routes exist so a screen can be opened directly (web: /#/sign-up)
+  /// and be checked natively. Where a frame has no entry point, that is the
+  /// only way in until the design adds one.
+  static Map<String, WidgetBuilder> _routes() => {
+    '/sign-in': (context) => SignInScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onSubmit: () => _pending(context, 'Вход'),
+      onForgotPassword: () => _pending(context, 'Восстановление пароля'),
+      onGoogle: () => _pending(context, 'Вход через Google'),
+    ),
+    '/sign-up': (context) => SignUpScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onRoleSelected: (role) => _pending(context, 'Роль: ${role.name}'),
+    ),
+  };
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'SayMo', debugShowCheckedModeBanner: false,
     theme: AppTheme.build(loadFonts: loadFonts),
+    routes: _routes(),
     home: Builder(builder: (context) => LaunchScreen(
-      onSignIn: () => Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => SignInScreen(
-          onBack: () => Navigator.of(context).maybePop(),
-          onSubmit: () => _pending(context, 'Вход'),
-          onForgotPassword: () => _pending(context, 'Восстановление пароля'),
-          onGoogle: () => _pending(context, 'Вход через Google'),
-        ),
-      )),
+      onSignIn: () => Navigator.of(context).pushNamed('/sign-in'),
       onTryFree: () => _pending(context, 'Пробный период'),
     )),
   );

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/figma_tokens.dart';
 import 'app_input_policy.dart';
+export 'app_input_policy.dart' show AppInputKind;
 
 /// Single-line input atom. Supply bounded width (Expanded when inside a Row).
 /// No validation message, fixed domain icon or screen-specific behavior.
@@ -12,12 +13,15 @@ class AppTextField extends StatefulWidget {
   const AppTextField({super.key, this.controller, this.focusNode,
     this.onChanged, this.onSubmitted, this.hintText, this.semanticLabel,
     this.enabled = true, this.readOnly = false, this.obscureText = false,
-    this.keyboardType, this.textInputAction, this.inputFormatters, this.suffix});
+    this.keyboardType, this.textInputAction, this.inputFormatters, this.suffix,
+    this.kind = AppInputKind.email});
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged, onSubmitted;
   final String? hintText, semanticLabel;
   final bool enabled, readOnly, obscureText;
+  /// Which exported input component this field reproduces.
+  final AppInputKind kind;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final List<TextInputFormatter>? inputFormatters;
@@ -62,9 +66,9 @@ class _AppTextFieldState extends State<AppTextField> {
       return Semantics(label: widget.semanticLabel, child: DecoratedBox(
         decoration: AppInputPolicy.decoration(focused: focused),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppInputPolicy.minimumHeight),
+          constraints: BoxConstraints(minHeight: AppInputPolicy.heightFor(widget.kind)),
           // DecoratedBox does not inject border width into the content padding.
-          child: Padding(padding: AppInputPolicy.padding, child: Row(children: [
+          child: Padding(padding: AppInputPolicy.paddingFor(widget.kind), child: Row(children: [
             Expanded(child: TextField(
               controller: widget.controller, focusNode: _node,
               onChanged: widget.onChanged, onSubmitted: widget.onSubmitted,
