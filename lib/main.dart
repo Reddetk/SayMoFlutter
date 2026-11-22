@@ -12,6 +12,7 @@ import 'features/settings/personal_info_screen.dart';
 import 'features/settings/difficulty_screen.dart';
 import 'features/settings/program_screen.dart';
 import 'features/settings/settings_screen.dart';
+import 'features/settings/subscription_screen.dart';
 import 'features/launch/launch_screen.dart';
 
 void main() => runApp(const SayMoApp());
@@ -59,6 +60,12 @@ class SayMoApp extends StatelessWidget {
       // The exported values, so the route reproduces the frame exactly.
       emailController: TextEditingController(text: AuthErrorScreen.demoEmail),
       passwordController: TextEditingController(text: AuthErrorScreen.demoPassword),
+    ),
+    '/settings/subscription': (context) => SubscriptionScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onChangePlan: () => _pending(context, 'Смена тарифа'),
+      onPaymentHistory: () => _pending(context, 'История платежей'),
+      onCancel: () => _pending(context, 'Отмена подписки'),
     ),
     '/settings/difficulty': (context) => DifficultyScreen(
       onBack: () => Navigator.of(context).maybePop(),
