@@ -69,8 +69,9 @@ class PersonalInfoScreen extends StatelessWidget {
                           FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
                 ])),
                 const SizedBox(height: 24),
-                const AppText(title, variant: AppTextVariant.h2,
-                    textAlign: TextAlign.center, boxHeight: 44),
+                const SizedBox(width: _contentWidth, child: AppText(title,
+                    variant: AppTextVariant.h2, textAlign: TextAlign.center,
+                    boxHeight: 44)),
                 const SizedBox(height: _headerToCards),
                 Align(alignment: Alignment.center, child: SettingsInputCard(
                     label: firstNameLabel, value: firstNameValue,
