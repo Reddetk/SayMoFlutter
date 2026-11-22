@@ -11,29 +11,30 @@ import '../typography/app_text.dart';
 /// the label (24/32) and the 272x51 white field (radius 16, padding 16/32).
 class SettingsInputCard extends StatelessWidget {
   const SettingsInputCard({super.key, required this.label, this.value, this.width = 304,
-      this.controller, this.onChanged});
+      this.fieldHeight = 51, this.controller, this.onChanged});
   final String label;
-  /// Frame width: 304 on the view screen, 300 on the edit screen.
+  /// Frame width: 304 on the view screen, 300 on the edit and program screens.
   final double width;
+  /// 51 on 509:2937, 54 on 509:3052; the card is 88 + fieldHeight high.
+  final double fieldHeight;
   final String? value;
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
 
   static const defaultWidth = 304.0;
-  static const height = 139.0;
   static const fieldWidth = 272.0;
-  static const fieldHeight = 51.0;
 
   @override
   Widget build(BuildContext context) => Container(
-    width: width, height: height,
+    width: width, height: 88 + fieldHeight,
     decoration: BoxDecoration(
       color: FigmaTokens.colorBackgroundAccent,
       borderRadius: BorderRadius.circular(FigmaTokens.radiusSm),
     ),
     padding: const EdgeInsets.all(AppSpacing.md),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      AppText(label, variant: AppTextVariant.h3),
+      AppText(label, variant: AppTextVariant.h3,
+          maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
       const SizedBox(height: AppSpacing.lg),
       SizedBox(width: fieldWidth, height: fieldHeight, key: const Key('settings-input-field'), child: DecoratedBox(
         decoration: BoxDecoration(
