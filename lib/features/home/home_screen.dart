@@ -4,6 +4,7 @@ import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/home_header.dart';
 import '../../design_system/molecules/info_banner.dart';
+import '../../design_system/molecules/lesson_map.dart';
 import '../../design_system/molecules/screen_switcher.dart';
 import '../../design_system/molecules/stat_chip.dart';
 
@@ -15,11 +16,13 @@ import '../../design_system/molecules/stat_chip.dart';
 /// and is tracked in docs/plans/home-new-user.md.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, this.tab = HomeTab.main, this.onMenu,
-      this.onTabChanged, this.onBannerTap});
+      this.onTabChanged, this.onBannerTap, this.onLesson, this.onHelp});
   final HomeTab tab;
   final VoidCallback? onMenu;
   final ValueChanged<HomeTab>? onTabChanged;
   final VoidCallback? onBannerTap;
+  final ValueChanged<String>? onLesson;
+  final VoidCallback? onHelp;
 
   static const bannerText = 'Чтобы начать заниматься, \nвыберите тарифный план';
 
@@ -45,7 +48,12 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.only(top: _contentTop),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: _maxWidth),
-              child: Column(key: const Key('home-content'),
+              // The map is absolute art over the flow, as in the frame: it
+              // starts at y=475, i.e. 445 below the 30 px content top.
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 816),
+                child: Stack(children: [
+                Column(key: const Key('home-content'),
                 mainAxisSize: MainAxisSize.min, children: [
                 HomeHeader(onMenu: onMenu),
                 const SizedBox(height: _logoToSwitcher),
@@ -58,7 +66,14 @@ class HomeScreen extends StatelessWidget {
                   StatChip(label: '6/16 занятий выполнено', width: 137),
                   StatChip(label: 'Уровень: средний', width: 103),
                 ]),
+                const SizedBox(height: 16),
+                // Frame 660:1631: the white band the map art sits on.
+                Container(height: 320, color: FigmaTokens.colorWhite0),
               ]),
+                // Frame 660:1549: the art layer is absolute, top 475.
+                Positioned(left: 0, top: LessonMap.top - _contentTop,
+                  child: LessonMap(onLesson: onLesson, onHelp: onHelp)),
+              ])),
             ),
           )),
         ));

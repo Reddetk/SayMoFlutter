@@ -119,6 +119,7 @@ const MANUAL = [
   { file: 'assets/icons/visibility_off.svg', source: 'node', note: 'Input/Password eye, node 228:2177' },
   { file: 'assets/icons/visibility.svg', source: 'node', note: 'Input/Password eye, revealed state, node 229:2283' },
   { file: 'assets/icons/logo_saymo_type.svg', source: 'node', note: 'Home header logo with the bird mark, group 660:1553' },
+  { file: 'assets/icons/home_map_path.svg', source: 'node', note: 'Home lesson map path, node 660:1632' },
 ];
 
 const icons = components.filter((c) => c.kind === 'icon');
