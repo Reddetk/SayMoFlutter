@@ -58,6 +58,11 @@ class SayMoApp extends StatelessWidget {
       emailController: TextEditingController(text: AuthErrorScreen.demoEmail),
       passwordController: TextEditingController(text: AuthErrorScreen.demoPassword),
     ),
+    '/settings/personal/edit': (context) => PersonalInfoScreen(
+      editing: true,
+      onBack: () => Navigator.of(context).maybePop(),
+      onEdit: () => _pending(context, 'Сохранение'),
+    ),
     '/settings/personal': (context) => PersonalInfoScreen(
       onBack: () => Navigator.of(context).maybePop(),
       onEdit: () => _pending(context, 'Редактирование'),

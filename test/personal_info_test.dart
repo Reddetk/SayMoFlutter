@@ -77,4 +77,16 @@ void main() {
     expect(find.byType(PersonalInfoScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+  testWidgets('edit mode matches frame 509:2973', (tester) async {
+    await pumpScreen(tester, const PersonalInfoScreen(editing: true));
+    expect(find.text('Редактирование личных данных'), findsOneWidget);
+    final cards = find.byType(SettingsInputCard);
+    expect(tester.getRect(cards.at(0)).topLeft, const Offset(45, 259));
+    expect(tester.getRect(cards.at(0)).size, const Size(300, 139));
+    expect(tester.getRect(cards.at(1)).top, 430);
+    expect(find.text('Сохранить'), findsOneWidget);
+    final button = tester.getRect(find.byType(AppButton));
+    expect(button.left, 114);
+    expect(button.top, 723);
+  });
 }

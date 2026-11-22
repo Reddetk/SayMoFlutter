@@ -10,14 +10,16 @@ import '../typography/app_text.dart';
 /// Frame 509:2937 (`Input/Settings`): 304x139, radius 4, padding 16, 24 between
 /// the label (24/32) and the 272x51 white field (radius 16, padding 16/32).
 class SettingsInputCard extends StatelessWidget {
-  const SettingsInputCard({super.key, required this.label, this.value,
+  const SettingsInputCard({super.key, required this.label, this.value, this.width = 304,
       this.controller, this.onChanged});
   final String label;
+  /// Frame width: 304 on the view screen, 300 on the edit screen.
+  final double width;
   final String? value;
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
 
-  static const width = 304.0;
+  static const defaultWidth = 304.0;
   static const height = 139.0;
   static const fieldWidth = 272.0;
   static const fieldHeight = 51.0;

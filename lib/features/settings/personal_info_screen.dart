@@ -9,25 +9,30 @@ import '../../design_system/typography/app_text.dart';
 
 /// Final Figma frame 509:2937, 390 x 844.
 class PersonalInfoScreen extends StatelessWidget {
-  const PersonalInfoScreen({super.key, this.onBack, this.onEdit,
+  const PersonalInfoScreen({super.key, this.editing = false, this.onBack, this.onEdit,
       this.onFirstNameChanged, this.onLastNameChanged});
   final VoidCallback? onBack, onEdit;
+  /// Frame 509:2973 is the same screen in edit mode.
+  final bool editing;
   final ValueChanged<String>? onFirstNameChanged, onLastNameChanged;
 
   static const title = 'Личные данные';
+  static const editTitle = 'Редактирование личных данных';
   static const firstNameLabel = 'Имя';
   static const lastNameLabel = 'Фамилия';
   static const firstNameValue = 'Иван';
   static const lastNameValue = 'Иванов';
   static const editLabel = 'Редактировать';
+  static const saveLabel = 'Сохранить';
 
   static const _contentWidth = 366.0;
   static const _contentLeft = 12.0;
   static const _contentTop = 30.0;
-  static const _headerToCards = 96.0;
+  // Frame 509:2937 uses 96, frame 509:2973 uses 64.
+  double get _headerToCards => editing ? 64.0 : 96.0;
   static const _cardGap = 32.0;
   static const _buttonTop = 723.0;
-  static const _buttonLeft = 93.0;
+  double get _buttonLeft => editing ? 114.0 : 93.0;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -69,11 +74,13 @@ class PersonalInfoScreen extends StatelessWidget {
                           FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
                 ])),
                 const SizedBox(height: 24),
-                const SizedBox(width: _contentWidth, child: AppText(title,
+                SizedBox(width: _contentWidth, child: AppText(editing ? editTitle : title,
                     variant: AppTextVariant.h2, textAlign: TextAlign.center,
-                    boxHeight: 44)),
-                const SizedBox(height: _headerToCards),
+                    maxLines: editing ? 2 : 1, softWrap: editing,
+                    boxHeight: editing ? 77 : 44)),
+                SizedBox(height: _headerToCards),
                 Align(alignment: Alignment.center, child: SettingsInputCard(
+                    width: editing ? 300 : 304,
                     label: firstNameLabel, value: firstNameValue,
                     onChanged: onFirstNameChanged)),
                 const SizedBox(height: _cardGap),
@@ -84,7 +91,7 @@ class PersonalInfoScreen extends StatelessWidget {
             ),
           )),
           Positioned(left: _buttonLeft, top: _buttonTop,
-            child: AppButton(label: editLabel, onPressed: onEdit)),
+            child: AppButton(label: editing ? saveLabel : editLabel, onPressed: onEdit)),
         ]);
       }),
     ),
