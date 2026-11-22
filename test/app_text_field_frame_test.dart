@@ -1,0 +1,55 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:saymo_flutter/core/theme/app_dimensions.dart';
+import 'package:saymo_flutter/core/theme/app_theme.dart';
+import 'package:saymo_flutter/core/theme/app_typography.dart';
+import 'package:saymo_flutter/core/theme/figma_tokens.dart';
+import 'package:saymo_flutter/design_system/inputs/app_input_policy.dart';
+import 'package:saymo_flutter/design_system/inputs/app_text_field.dart';
+
+Widget host(Widget field) => MaterialApp(theme: AppTheme.build(loadFonts: false),
+  home: Scaffold(body: Center(child: SizedBox(width: 290, child: field))));
+
+void main() {
+  test('input geometry is the frame geometry, not a body-size derivation', () {
+    // Frame 227:1974: input 290x54 with 15/30 padding and radius 16.
+    expect(AppInputPolicy.padding.horizontal, 60);
+    expect(AppInputPolicy.padding.vertical, 30);
+    expect(AppInputPolicy.padding.left, 30);
+    expect(AppInputPolicy.padding.top, 15);
+    expect(AppInputPolicy.minimumHeight, 54);
+    final decoration = AppInputPolicy.decoration(focused: false);
+    expect(decoration.color, FigmaTokens.colorBackgroundSurfaceRaised);
+    expect(decoration.borderRadius, BorderRadius.circular(16));
+  });
+
+  testWidgets('hint and value use the button typography role', (tester) async {
+    await tester.pumpWidget(host(const AppTextField(hintText: 'Введите email')));
+    final field = tester.widget<TextField>(find.byType(TextField));
+    final hint = field.decoration!.hintStyle!;
+    expect(hint.fontSize, FigmaTokens.fontSizeButton);
+    expect(hint.fontWeight, AppTypography.semibold);
+    expect(hint.letterSpacing, FigmaTokens.letterSpacingWide);
+    expect(hint.color, FigmaTokens.colorTextSecondary);
+    expect(field.style!.color, FigmaTokens.colorTextPrimary);
+  });
+
+  testWidgets('suffix sits at the trailing edge and is not stretched', (tester) async {
+    await tester.pumpWidget(host(const AppTextField(
+      hintText: 'Введите email',
+      suffix: SizedBox(key: Key('suffix'), width: 24, height: 24),
+    )));
+    final rect = tester.getRect(find.byKey(const Key('suffix')));
+    final field = tester.getRect(find.byType(AppTextField));
+    expect(rect.size, const Size(24, 24));
+    expect(field.right - rect.right, AppControlSize.inputPaddingH);
+    expect(rect.center.dy, closeTo(field.center.dy, 0.5));
+  });
+
+  testWidgets('field is exactly the frame height without a suffix', (tester) async {
+    await tester.pumpWidget(host(const AppTextField(hintText: 'Введите email')));
+    expect(tester.getSize(find.byType(AppTextField)).height,
+        AppControlSize.inputHeight);
+  });
+}

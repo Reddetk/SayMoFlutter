@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 
 /// Тени из Figma (эффект DROP_SHADOW).

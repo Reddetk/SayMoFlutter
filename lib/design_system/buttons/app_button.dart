@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/app_shadows.dart';
@@ -21,6 +22,12 @@ class AppButton extends StatelessWidget {
   final FocusNode? focusNode;
 
   AppControlState _state(Set<WidgetState> states) => AppControlState.resolve(states, isLoading: isLoading);
+
+  /// Buttons in this design are a single line of 18/24 text: a wrapped label
+  /// would break the exported 56 px height, so the text overflows instead of
+  /// wrapping (frame 227:1974 puts 258 px of text in a 254 px content box).
+  Text _label(String text) => Text(text, textAlign: TextAlign.center,
+      maxLines: 1, softWrap: false, overflow: TextOverflow.visible);
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -50,11 +57,11 @@ class AppButton extends StatelessWidget {
         child: isLoading ? Semantics(
           liveRegion: true, label: 'Загрузка: $label',
           child: ExcludeSemantics(child: Stack(alignment: Alignment.center, children: [
-            Opacity(opacity: 0, child: Text(label, textAlign: TextAlign.center)),
+            Opacity(opacity: 0, child: _label(label)),
             const SizedBox(width: AppSpacing.ml, height: AppSpacing.ml,
               child: CircularProgressIndicator(strokeWidth: AppStroke.input, color: FigmaTokens.colorTextPrimary)),
           ])),
-        ) : Text(label, textAlign: TextAlign.center),
+        ) : _label(label),
       ),
     ),
   );

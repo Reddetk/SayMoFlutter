@@ -1,0 +1,39 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:saymo_flutter/core/theme/app_dimensions.dart';
+import 'package:saymo_flutter/core/theme/app_theme.dart';
+import 'package:saymo_flutter/core/theme/app_typography.dart';
+import 'package:saymo_flutter/core/theme/figma_tokens.dart';
+import 'package:saymo_flutter/design_system/molecules/auth_intro.dart';
+
+Widget host(Widget child) => MaterialApp(
+    theme: AppTheme.build(loadFonts: false),
+    home: Scaffold(body: Center(child: SizedBox(width: 318, child: child))));
+
+/// Frame 227:1974: wordmark 304x67 Onest Bold 64/72 above the title, gap 64.
+void main() {
+  testWidgets('wordmark is the h1 role with the exported characters', (tester) async {
+    await tester.pumpWidget(host(const AuthIntro(title: 'С возвращением!')));
+    final wordmark = tester.widget<Text>(find.text('SAY   MO.'));
+    expect(wordmark.style!.fontSize, FigmaTokens.fontSizeH1);
+    expect(wordmark.style!.fontFamily, AppTypography.onest);
+    expect(wordmark.style!.fontWeight, AppTypography.bold);
+    expect(wordmark.style!.letterSpacing, FigmaTokens.letterSpacingNormal);
+  });
+
+  testWidgets('title is the h2 role, centred', (tester) async {
+    await tester.pumpWidget(host(const AuthIntro(title: 'С возвращением!')));
+    final title = tester.widget<Text>(find.text('С возвращением!'));
+    expect(title.style!.fontSize, FigmaTokens.fontSizeH2);
+    expect(title.style!.letterSpacing, FigmaTokens.letterSpacingTight);
+    expect(title.textAlign, TextAlign.center);
+  });
+
+  testWidgets('gap between wordmark and title is the exported 64', (tester) async {
+    await tester.pumpWidget(host(const AuthIntro(title: 'С возвращением!')));
+    final wordmark = tester.getRect(find.text('SAY   MO.'));
+    final title = tester.getRect(find.text('С возвращением!'));
+    expect(title.top - wordmark.bottom, AppSpacing.xxxl);
+  });
+}

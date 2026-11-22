@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/figma_tokens.dart';
@@ -9,12 +10,13 @@ enum AppTextTone { primary, secondary, inverse, error }
 class AppText extends StatelessWidget {
   const AppText(this.data, {super.key, this.variant = AppTextVariant.body,
     this.tone = AppTextTone.primary, this.textAlign, this.maxLines,
-    this.overflow = TextOverflow.clip, this.semanticsLabel});
+    this.softWrap, this.overflow = TextOverflow.clip, this.semanticsLabel});
   final String data;
   final AppTextVariant variant;
   final AppTextTone tone;
   final TextAlign? textAlign;
   final int? maxLines;
+  final bool? softWrap;
   final TextOverflow overflow;
   final String? semanticsLabel;
 
@@ -39,6 +41,6 @@ class AppText extends StatelessWidget {
     final heading = variant == AppTextVariant.h1 || variant == AppTextVariant.h2 || variant == AppTextVariant.h3;
     return Semantics(header: heading, child: Text(data,
       style: style.copyWith(color: color), textAlign: textAlign,
-      maxLines: maxLines, overflow: overflow, semanticsLabel: semanticsLabel));
+      maxLines: maxLines, softWrap: softWrap, overflow: overflow, semanticsLabel: semanticsLabel));
   }
 }

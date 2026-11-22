@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/theme/app_typography.dart';
@@ -6,11 +7,12 @@ import 'app_input_policy.dart';
 
 /// Single-line input atom. Supply bounded width (Expanded when inside a Row).
 /// No validation message, fixed domain icon or screen-specific behavior.
+/// `suffix` is the trailing 24x24 slot the design puts inside the field.
 class AppTextField extends StatefulWidget {
   const AppTextField({super.key, this.controller, this.focusNode,
     this.onChanged, this.onSubmitted, this.hintText, this.semanticLabel,
     this.enabled = true, this.readOnly = false, this.obscureText = false,
-    this.keyboardType, this.textInputAction, this.inputFormatters});
+    this.keyboardType, this.textInputAction, this.inputFormatters, this.suffix});
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged, onSubmitted;
@@ -19,6 +21,9 @@ class AppTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final List<TextInputFormatter>? inputFormatters;
+
+  /// Trailing control, laid out at 24x24 by its own size.
+  final Widget? suffix;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -48,10 +53,10 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
-    // The export's empty TextSpan has no font metrics. Body is the existing
-    // project default, not a claimed Figma text style for this component.
-    final style = (Theme.of(context).textTheme.bodyMedium ?? AppTypography.body)
-        .copyWith(color: FigmaTokens.colorTextPrimary);
+    // Frame 227:1974: hint and value are the button role (Inter 18/24, ls .2).
+    final label = Theme.of(context).textTheme.labelLarge ?? AppTypography.label;
+    final valueStyle = label.copyWith(color: FigmaTokens.colorTextPrimary);
+    final hintStyle = label.copyWith(color: FigmaTokens.colorTextSecondary);
     return ListenableBuilder(listenable: _node, builder: (context, child) {
       final focused = widget.enabled && _node.hasFocus;
       return Semantics(label: widget.semanticLabel, child: DecoratedBox(
@@ -59,21 +64,24 @@ class _AppTextFieldState extends State<AppTextField> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppInputPolicy.minimumHeight),
           // DecoratedBox does not inject border width into the content padding.
-          child: Padding(padding: AppInputPolicy.padding, child: TextField(
-            controller: widget.controller, focusNode: _node,
-            onChanged: widget.onChanged, onSubmitted: widget.onSubmitted,
-            enabled: widget.enabled, readOnly: widget.readOnly,
-            obscureText: widget.obscureText,
-            autocorrect: !widget.obscureText, enableSuggestions: !widget.obscureText,
-            keyboardType: widget.keyboardType, textInputAction: widget.textInputAction,
-            inputFormatters: widget.inputFormatters,
-            maxLines: 1, style: style, textAlign: TextAlign.start,
-            cursorColor: FigmaTokens.colorBorderFocus,
-            decoration: InputDecoration.collapsed(
-              hintText: widget.hintText, hintStyle: style,
-              border: InputBorder.none, filled: false, enabled: widget.enabled,
-            ),
-          )),
+          child: Padding(padding: AppInputPolicy.padding, child: Row(children: [
+            Expanded(child: TextField(
+              controller: widget.controller, focusNode: _node,
+              onChanged: widget.onChanged, onSubmitted: widget.onSubmitted,
+              enabled: widget.enabled, readOnly: widget.readOnly,
+              obscureText: widget.obscureText,
+              autocorrect: !widget.obscureText, enableSuggestions: !widget.obscureText,
+              keyboardType: widget.keyboardType, textInputAction: widget.textInputAction,
+              inputFormatters: widget.inputFormatters,
+              maxLines: 1, style: valueStyle, textAlign: TextAlign.start,
+              cursorColor: FigmaTokens.colorBorderFocus,
+              decoration: InputDecoration.collapsed(
+                hintText: widget.hintText, hintStyle: hintStyle,
+                border: InputBorder.none, filled: false, enabled: widget.enabled,
+              ),
+            )),
+            if (widget.suffix != null) widget.suffix!,
+          ])),
         ),
       ));
     });
