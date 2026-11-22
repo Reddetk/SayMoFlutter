@@ -6,12 +6,24 @@ import 'package:flutter_test/flutter_test.dart';
 /// Инварианты между снапшотом дизайна и файлами ассетов.
 ///
 /// Манифест `design/figma/derived/components.json` — единственный источник
-/// правды: если иконка в нём есть, файл обязан быть; если файл лежит в
-/// `assets/icons/`, он обязан быть в манифесте.
+/// правды: если иконка в нём есть, файл обязан быть; если файл лежит в наборе
+/// иконок, он обязан быть в манифесте.
+///
+/// Сами SVG с 2026-11-22 живут в отдельном проекте `saymo_design`, поэтому
+/// корень переопределяется `SAYMO_DESIGN_ASSETS`; по умолчанию — соседний
+/// каталог. CI приложения обязан чекаутить оба репозитория.
 void main() {
   final manifestFile = File('design/figma/derived/components.json');
   final docsFile = File('docs/design_inventory.md');
-  final iconsDir = Directory('assets/icons');
+  final iconsRoot = Platform.environment['SAYMO_DESIGN_ASSETS'] ??
+      '../saymo_design/assets/icons';
+  final iconsDir = Directory(iconsRoot);
+
+  /// Манифест хранит пути вида `assets/icons/x.svg`; на диске они лежат в
+  /// пакете, поэтому берём только имя файла.
+  File iconFile(String manifestPath) =>
+      File('$iconsRoot/${manifestPath.split('/').last}');
+  String iconName(String path) => path.replaceAll('\\', '/').split('/').last;
 
   late Map<String, dynamic> manifest;
   late List<dynamic> components;
@@ -31,6 +43,11 @@ void main() {
     expect(manifest['schemaVersion'], 1);
     expect(components.length, greaterThanOrEqualTo(100));
     expect(sets.length, greaterThanOrEqualTo(25));
+  });
+
+  test('набор иконок пакета доступен', () {
+    expect(iconsDir.existsSync(), isTrue,
+        reason: 'нет каталога $iconsRoot — проверь path-зависимость saymo_design');
   });
 
   test('у каждого компонента есть имя, id и классификация', () {
@@ -53,7 +70,7 @@ void main() {
 
     for (final icon in icons) {
       final path = icon['asset'] as String;
-      final file = File(path);
+      final file = iconFile(path);
       expect(file.existsSync(), isTrue, reason: '${icon['name']}: нет $path');
       expect(file.lengthSync(), greaterThan(80), reason: '$path: пустой');
     }
@@ -63,7 +80,7 @@ void main() {
     final generated = assets
         .cast<Map<String, dynamic>>()
         .where((a) => a['source'] == 'component')
-        .map((a) => (a['file'] as String).replaceAll('\\', '/'))
+        .map((a) => iconName(a['file'] as String))
         .toSet();
 
     final files = iconsDir
@@ -80,24 +97,24 @@ void main() {
       expect(svg.contains('#9747FF'), isFalse,
           reason: '${file.path}: осталась рамка набора компонентов');
       // Бренд-ассеты и вычищенные вручную файлы могут быть многоцветными.
-      if (generated.contains(file.path.replaceAll('\\', '/'))) {
+      if (generated.contains(iconName(file.path))) {
         expect(svg.contains('currentColor'), isTrue,
             reason: '${file.path}: цвет не приведён к currentColor — иконка не перекрашивается');
       }
     }
   });
 
-  test('в assets/icons нет файлов вне манифеста', () {
+  test('в наборе иконок нет файлов вне манифеста', () {
     final declared = assets
         .cast<Map<String, dynamic>>()
-        .map((a) => (a['file'] as String).replaceAll('\\', '/'))
+        .map((a) => iconName(a['file'] as String))
         .toSet();
 
     final onDisk = iconsDir
         .listSync()
         .whereType<File>()
         .where((f) => f.path.endsWith('.svg'))
-        .map((f) => f.path.replaceAll('\\', '/'))
+        .map((f) => iconName(f.path))
         .toSet();
 
     expect(onDisk.difference(declared), isEmpty,

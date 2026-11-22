@@ -1,5 +1,6 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'core/theme/app_theme.dart';
+import 'package:saymo_design/saymo_design.dart';
 import 'features/launch/launch_screen.dart';
 
 void main() => runApp(const SayMoApp());

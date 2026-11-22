@@ -1,10 +1,7 @@
 import 'dart:math' as math;
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/app_typography.dart';
-import '../../design_system/branding/app_logo.dart';
-import '../../design_system/buttons/app_button.dart';
+import 'package:saymo_design/saymo_design.dart';
 
 /// Final Figma frame 227:1922, 390 x 844. Geometry is measured, not Variables.
 class LaunchScreen extends StatelessWidget {

@@ -31,6 +31,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Дизайн-система: отдельный проект D:\Program\saymo_design.
+  # Path до первого релиза, затем git: + тег.
+  saymo_design:
+    path: ../saymo_design
   flutter_riverpod: ^2.5.1      # state
   go_router: ^14.2.0           # роутинг 1:1 с фреймами прототипа
   dio: ^5.7.0                  # HTTP (закомментируй до подключения API)
@@ -60,8 +64,6 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
-  assets:
-    - assets/icons/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

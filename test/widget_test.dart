@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:saymo_design/saymo_design.dart';
 import 'package:saymo_flutter/main.dart';
-import 'package:saymo_flutter/design_system/branding/app_logo.dart';
 
 void main() {
   testWidgets('App opens Launch Screen', (tester) async {

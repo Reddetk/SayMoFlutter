@@ -5,17 +5,34 @@
 N−1 не покрыт и не проверен. Никакой «примерно похожей» верстки экрана
 целиком за один проход.
 
+## Два проекта
+
+Дизайн-система живёт в отдельном Flutter-пакете: `D:\Program\saymo_design`
+(свой git, свои `dart analyze` / `flutter test`). Приложение подключает её
+зависимостью по пути `../saymo_design`.
+
+- Приложение импортирует **только** `package:saymo_design/saymo_design.dart`.
+  Импорт `package:saymo_design/src/...` — ошибка, её ловит
+  `test/architecture/package_boundary_test.dart`.
+- Ассеты иконок объявлены в pubspec пакета: в бандле они лежат по
+  `packages/saymo_design/assets/icons/…`, поэтому любой `SvgPicture.asset`
+  обязан передавать `package: 'saymo_design'`. Проверяется
+  `test/asset_bundle_test.dart`.
+- Изменение токена или атома — правка в пакете, её тесты гоняются в пакете.
+  Правка «под экран» в приложении запрещена.
+
 ## Уровни
 
 | Уровень | Где живёт | Можно | Нельзя |
 |---|---|---|---|
-| Token | `lib/core/theme/` | `figma_tokens.dart` (генерируется), `app_dimensions.dart`, `app_shadows.dart`, `app_typography.dart`, `app_theme.dart` | любые значения вне `FigmaTokens`; хардкод цвета/отступа в виджетах |
-| Atom | `lib/design_system/<group>/` | один визуальный примитив, состояния через `WidgetState`, политики в `*_policy.dart` | бизнес-логика, знание о фиче, внешние отступы (`margin`), навигация |
-| Molecule | `lib/design_system/molecules/` | композиция 2+ атомов с одним смыслом (`LessonTile`, `SearchField`, `AppBar`) | сетевые вызовы, роутинг, состояние приложения |
-| Screen | `lib/features/<feature>/` | сборка молекул, layout-константы из `App*`, `Provider`/`go_router` | собственные `Color`, `TextStyle`, «временные» кнопки вместо `AppButton` |
+| Token | пакет, `lib/src/theme/` | `figma_tokens.dart` (генерируется), `app_dimensions.dart`, `app_shadows.dart`, `app_typography.dart`, `app_theme.dart`, `app_colors.dart` | любые значения вне `FigmaTokens`; хардкод цвета/отступа в виджетах |
+| Atom | пакет, `lib/src/<group>/` | один визуальный примитив, состояния через `WidgetState`, политики в `*_policy.dart` | бизнес-логика, знание о фиче, внешние отступы (`margin`), навигация |
+| Molecule | пакет, `lib/src/molecules/` | композиция 2+ атомов с одним смыслом (`LessonTile`, `SearchField`, `AppBar`) | сетевые вызовы, роутинг, состояние приложения |
+| Screen | приложение, `lib/features/<feature>/` | сборка молекул, layout-константы из `App*`, `Provider`/`go_router` | собственные `Color`, `TextStyle`, «временные» кнопки вместо `AppButton` |
 
-Между уровнями только импорты вниз: `features → molecules → atoms → theme`.
-Обратный импорт — ошибка архитектуры.
+Между уровнями только импорты вниз: `screen → molecule → atom → token`.
+Обратный импорт — ошибка архитектуры. Пакет не знает о приложении вообще:
+`package:saymo_flutter` внутри `saymo_design` запрещён и проверяется тестом.
 
 ## Рабочий процесс (обязателен, без исключений)
 
@@ -43,8 +60,8 @@ N−1 не покрыт и не проверен. Никакой «пример�
 
 - Figma MCP (официальный) и REST `/variables` не используются: 20 вызовов в
   месяц и Enterprise-only соответственно. Читаем снапшот, а не API.
-- `lib/core/theme/figma_tokens.dart` не правится руками — он отражает
-  переменные из снапшота.
+- `saymo_design/lib/src/theme/figma_tokens.dart` не правится руками — он
+  отражает переменные из снапшота.
 - Чего нет в снапшоте — того нет. Варианты, состояния и размеры не
   додумываются; отсутствие фиксируется в задаче, а не в коде.
 - Плагин и Figma-файл не изменяются агентом.
@@ -53,8 +70,8 @@ N−1 не покрыт и не проверен. Никакой «пример�
 
 1. Обновить снапшот, если дизайн менялся (`design/figma/raw/`).
 2. Найти экран по имени/`node-id`, выписать его дерево и `bindings`.
-3. Сверить список нужных атомов и молекул с `lib/design_system/`.
-   Чего нет — создать на нужном уровне, с тестом и preview.
+3. Сверить список нужных атомов и молекул с `saymo_design/lib/src/`.
+   Чего нет — создать на нужном уровне, с тестом и preview в пакете.
 4. Собрать экран только из существующих атомов и молекул.
 5. Проверить: `dart analyze` без замечаний, `flutter test` зелёный,
    hot reload и скриншот совпадают с фреймом из снапшота.
@@ -74,10 +91,13 @@ Visual Studio с C++ workload). VM Service URI печатается в конс�
 
 ## Запреты
 
-- `Color(0x…)`, `EdgeInsets.all(12)`, `fontSize: 18` вне `theme/`.
+- `Color(0x…)`, `EdgeInsets.all(12)`, `fontSize: 18` вне токенов пакета.
+- Импорт `package:saymo_design/src/…` и любой `SvgPicture.asset` без
+  `package: 'saymo_design'`.
 - Новый публичный виджет без теста и без записи в документацию уровня.
 - `setState` в экранах, где уже есть Riverpod-провайдер.
-- Массовая правка `design_system` под один экран.
+- Массовая правка пакета под один экран (правка дизайн-системы — отдельная
+  задача с тестами в пакете, а не попутная).
 - Коммит без `dart analyze` и `flutter test`.
 
 ## Definition of done
