@@ -63,6 +63,9 @@ void main() {
     await tester.pump();
     expect(decoration(tester).border, isNull);
     second.requestFocus();
+    // Подмена focusNode пересоздаёт подписку внутри виджета: уведомление о
+    // фокусе приходит в следующем микротаске, поэтому нужен ещё один кадр.
+    await tester.pump();
     await tester.pump();
     expect(decoration(tester).border, isNotNull);
     await tester.pumpWidget(const SizedBox.shrink());

@@ -1,0 +1,13 @@
+{
+  "name": "SayMo Design Dump",
+  "id": "saymo-design-dump",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "Exports are downloaded locally. The plugin never sends data anywhere."
+  }
+}
