@@ -4,7 +4,7 @@
   "fileKey": "U4dwOGhwU1jwFI6IKu6IDg",
   "fileName": "SayMo",
   "snapshotExportedAt": "2026-11-22T19:29:20.673Z",
-  "generatedAt": "2026-11-22T19:30:57.022Z",
+  "generatedAt": "2026-11-22T22:45:52.386Z",
   "rule": "icon = используется инстансом, ≤96 px по большей стороне, есть векторные потомки"
  },
  "sets": [
@@ -2253,6 +2253,21 @@
    "file": "assets/icons/saymo_launch_logo.svg",
    "source": "branding",
    "note": "Launch Screen logotype"
+  },
+  {
+   "file": "assets/icons/wordmark_mark.svg",
+   "source": "node",
+   "note": "Exclude mark of the auth wordmark, node 446:5597"
+  },
+  {
+   "file": "assets/icons/visibility_off.svg",
+   "source": "node",
+   "note": "Input/Password eye, node 228:2177"
+  },
+  {
+   "file": "assets/icons/visibility.svg",
+   "source": "node",
+   "note": "Input/Password eye, revealed state, node 229:2283"
   },
   {
    "file": "assets/icons/icon_paper_plane.svg",

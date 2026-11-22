@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../inputs/app_text_field.dart';
 
@@ -55,9 +56,11 @@ class _PasswordVisibilityToggle extends StatelessWidget {
     child: GestureDetector(
       onTap: onPressed,
       behavior: HitTestBehavior.opaque,
-      child: SizedBox(width: 24, height: 24, child: Center(child: Icon(
-        obscured ? Icons.visibility_off : Icons.visibility,
-        size: 24, color: FigmaTokens.colorTextSecondary,
+      child: SizedBox(width: 24, height: 24, child: Center(child: SvgPicture.asset(
+        obscured ? 'assets/icons/visibility_off.svg' : 'assets/icons/visibility.svg',
+        width: 24, height: 24,
+        colorFilter: const ColorFilter.mode(
+            FigmaTokens.colorTextSecondary, BlendMode.srcIn),
       ))),
     ),
   );

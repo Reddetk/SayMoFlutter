@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/design_system/inputs/app_text_field.dart';
@@ -36,6 +37,16 @@ void main() {
     await tester.pump();
     expect(find.bySemanticsLabel('Скрыть пароль'), findsOneWidget);
     handle.dispose();
+  });
+
+  testWidgets('the toggle paints the exported eye, not a Material glyph', (tester) async {
+    await tester.pumpWidget(host(const PasswordField()));
+    expect(find.byType(Icon), findsNothing);
+    final eye = tester.widget<SvgPicture>(find.byType(SvgPicture));
+    expect(eye.width, 24);
+    expect(eye.height, 24);
+    expect((eye.bytesLoader as SvgAssetLoader).assetName,
+        'assets/icons/visibility_off.svg');
   });
 
   testWidgets('passes hint, kind and callbacks through to the atom', (tester) async {

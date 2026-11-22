@@ -1,6 +1,8 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/app_dimensions.dart';
+import '../../core/theme/figma_tokens.dart';
 import '../typography/app_text.dart';
 
 /// Auth header: the SayMo wordmark above the screen title.
@@ -22,15 +24,38 @@ class AuthIntro extends StatelessWidget {
   /// Both auth frames give the wordmark a 67 px box.
   static const wordmarkBoxHeight = 67.0;
 
+  /// Exported `Exclude` mark inside the 304x67 wordmark group (frame 227:1974).
+  static const markWidth = 58.0;
+  static const markHeight = 51.0;
+  static const markLeft = 122.0;
+  static const markTop = 9.0;
+
   @override
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      // Characters exactly as exported: "SAY   MO." keeps the wide gap.
-      // One line, as in the frames: the wordmark never wraps.
-      const AppText('SAY   MO.', variant: AppTextVariant.h1,
-          maxLines: 1, softWrap: false, overflow: TextOverflow.visible,
-          boxHeight: wordmarkBoxHeight),
+      SizedBox(
+        width: wordmarkBoxHeight == 0 ? 0 : 304,
+        height: wordmarkBoxHeight,
+        child: Stack(clipBehavior: Clip.none, children: [
+          // Characters exactly as exported: "SAY   MO." keeps the wide gap.
+          // One line, as in the frames: the wordmark never wraps.
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: AppText('SAY   MO.', variant: AppTextVariant.h1,
+                maxLines: 1, softWrap: false, overflow: TextOverflow.visible,
+                boxHeight: wordmarkBoxHeight),
+          ),
+          // The export puts the bird mark over the characters, not next to them.
+          Positioned(left: markLeft, top: markTop,
+            width: markWidth, height: markHeight,
+            child: SvgPicture.asset('assets/icons/wordmark_mark.svg',
+              width: markWidth, height: markHeight,
+              colorFilter: const ColorFilter.mode(
+                  FigmaTokens.colorTextPrimary, BlendMode.srcIn)),
+          ),
+        ]),
+      ),
       const SizedBox(height: AppSpacing.xxxl),
       AppText(title, variant: AppTextVariant.h2, textAlign: TextAlign.center,
           maxLines: 1, softWrap: false, overflow: TextOverflow.visible,

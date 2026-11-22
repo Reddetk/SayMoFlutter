@@ -1,11 +1,14 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_dimensions.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/core/theme/app_typography.dart';
 import 'package:saymo_flutter/core/theme/figma_tokens.dart';
 import 'package:saymo_flutter/design_system/molecules/auth_intro.dart';
+import 'package:saymo_flutter/design_system/typography/app_text.dart';
 
 Widget host(Widget child) => MaterialApp(
     theme: AppTheme.build(loadFonts: false),
@@ -28,6 +31,17 @@ void main() {
     expect(title.style!.fontSize, FigmaTokens.fontSizeH2);
     expect(title.style!.letterSpacing, FigmaTokens.letterSpacingTight);
     expect(title.textAlign, TextAlign.center);
+  });
+
+  testWidgets('wordmark carries the exported mark', (tester) async {
+    await tester.pumpWidget(host(const AuthIntro(title: 'С возвращением!')));
+    final box = tester.getRect(
+        find.ancestor(of: find.text('SAY   MO.'), matching: find.byType(AppText)));
+    final mark = tester.getRect(find.byType(SvgPicture));
+    // Frame 227:1974: the Exclude vector sits at +122,+9 inside the 304x67 group.
+    expect(mark.size, const Size(58, 51));
+    expect(mark.left - box.left, closeTo(122, 0.5));
+    expect(mark.top - box.top, closeTo(9, 0.5));
   });
 
   testWidgets('gap between wordmark and title is the exported 64', (tester) async {
