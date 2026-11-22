@@ -12,12 +12,15 @@ import '../typography/app_text.dart';
 /// Frame 660:1549: 339x80, radius 16, padding 32/16/8/16, 20 between the text
 /// and the arrow.
 class InfoBanner extends StatelessWidget {
-  const InfoBanner({super.key, required this.text, this.onTap});
+  const InfoBanner({super.key, required this.text, this.onTap, this.width = defaultWidth, this.height = defaultHeight});
+  /// 339x80 on Home (660:1549), 249x76 on Security (519:3205).
+  final double width;
+  final double height;
   final String text;
   final VoidCallback? onTap;
 
-  static const width = 339.0;
-  static const minHeight = 80.0;
+  static const defaultWidth = 339.0;
+  static const defaultHeight = 80.0;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -27,8 +30,7 @@ class InfoBanner extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Container(
         width: width,
-        // Frame 660:1549 fixes the banner at 80: two 24 px lines + 16/16.
-        height: minHeight,
+        height: height,
         decoration: BoxDecoration(
           color: FigmaTokens.colorButtonBgDefault,
           borderRadius: BorderRadius.circular(FigmaTokens.radiusMd),
@@ -37,8 +39,8 @@ class InfoBanner extends StatelessWidget {
             AppSpacing.xl, AppSpacing.md, AppSpacing.xs, AppSpacing.md),
         child: Row(children: [
           Expanded(child: AppText(text, variant: AppTextVariant.label,
-              tone: AppTextTone.inverse, maxLines: 2,
-              overflow: TextOverflow.ellipsis)),
+              tone: AppTextTone.inverse, maxLines: 1, softWrap: false,
+              overflow: TextOverflow.visible)),
           const SizedBox(width: 20),
           // Frame: the arrow instance is 29 wide holding the 42-wide icon frame
           // with a 12-wide glyph, so the glyph itself keeps its size.
