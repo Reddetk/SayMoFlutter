@@ -15,11 +15,13 @@ import 'text_link.dart';
 class SignInForm extends StatefulWidget {
   const SignInForm({super.key, this.emailController, this.passwordController,
     this.onEmailChanged, this.onPasswordChanged, this.onSubmit,
-    this.onForgotPassword, this.onGoogle});
+    this.onForgotPassword, this.onGoogle, this.emailError, this.passwordError});
   final TextEditingController? emailController;
   final TextEditingController? passwordController;
   final ValueChanged<String>? onEmailChanged, onPasswordChanged;
   final VoidCallback? onSubmit, onForgotPassword, onGoogle;
+  /// Error texts from the frame's error state (227:2013); null means no error.
+  final String? emailError, passwordError;
 
   static const emailHint = 'Введите email';
   static const passwordHint = 'Введите пароль';
@@ -42,6 +44,7 @@ class _SignInFormState extends State<SignInForm> {
             controller: widget.emailController,
             onChanged: widget.onEmailChanged,
             hintText: SignInForm.emailHint,
+            errorText: widget.emailError,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
             suffix: SvgPicture.asset(
@@ -57,6 +60,7 @@ class _SignInFormState extends State<SignInForm> {
             onChanged: widget.onPasswordChanged,
             onSubmitted: (_) => widget.onSubmit?.call(),
             hintText: SignInForm.passwordHint,
+            errorText: widget.passwordError,
             obscureText: _obscured,
             textInputAction: TextInputAction.done,
             suffix: _PasswordVisibilityToggle(

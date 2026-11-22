@@ -33,13 +33,28 @@ abstract final class AppInputPolicy {
   );
   static const minimumHeight = AppControlSize.inputHeight;
 
-  static BoxDecoration decoration({required bool focused}) => BoxDecoration(
-    color: FigmaTokens.colorBackgroundSurfaceRaised,
-    borderRadius: BorderRadius.circular(FigmaTokens.radiusMd),
-    border: focused ? Border.all(
-      color: FigmaTokens.colorBorderFocus,
-      width: AppStroke.input,
-      strokeAlign: BorderSide.strokeAlignCenter,
-    ) : null,
-  );
+  /// Gap between the field and its error text (frame 227:2013: 8).
+  static const errorGap = FigmaTokens.spacing2;
+
+  /// Frame 227:2013: an error keeps the 2 px error outline even when focused,
+  /// because the design has no "focused + error" variant and error must not
+  /// disappear on tap.
+  static BoxDecoration decoration({required bool focused, bool error = false}) =>
+      BoxDecoration(
+        color: FigmaTokens.colorBackgroundSurfaceRaised,
+        borderRadius: BorderRadius.circular(FigmaTokens.radiusMd),
+        border: error
+            ? Border.all(
+                color: FigmaTokens.colorBorderError,
+                width: AppStroke.input,
+                strokeAlign: BorderSide.strokeAlignCenter,
+              )
+            : focused
+                ? Border.all(
+                    color: FigmaTokens.colorBorderFocus,
+                    width: AppStroke.input,
+                    strokeAlign: BorderSide.strokeAlignCenter,
+                  )
+                : null,
+      );
 }

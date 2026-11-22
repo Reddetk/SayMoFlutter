@@ -14,7 +14,7 @@ class AppTextField extends StatefulWidget {
     this.onChanged, this.onSubmitted, this.hintText, this.semanticLabel,
     this.enabled = true, this.readOnly = false, this.obscureText = false,
     this.keyboardType, this.textInputAction, this.inputFormatters, this.suffix,
-    this.kind = AppInputKind.email});
+    this.kind = AppInputKind.email, this.errorText});
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged, onSubmitted;
@@ -28,6 +28,11 @@ class AppTextField extends StatefulWidget {
 
   /// Trailing control, laid out at 24x24 by its own size.
   final Widget? suffix;
+
+  /// Error message under the field. When set, the field keeps the error outline
+  /// and the value turns error-coloured; the message adds 8 + 24 px to the atom
+  /// (frame 227:2013).
+  final String? errorText;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -59,12 +64,14 @@ class _AppTextFieldState extends State<AppTextField> {
   Widget build(BuildContext context) {
     // Frame 227:1974: hint and value are the button role (Inter 18/24, ls .2).
     final label = Theme.of(context).textTheme.labelLarge ?? AppTypography.label;
-    final valueStyle = label.copyWith(color: FigmaTokens.colorTextPrimary);
+    final error = widget.errorText != null;
+    final valueStyle = label.copyWith(
+        color: error ? FigmaTokens.colorTextError : FigmaTokens.colorTextPrimary);
     final hintStyle = label.copyWith(color: FigmaTokens.colorTextSecondary);
-    return ListenableBuilder(listenable: _node, builder: (context, child) {
+    final field = ListenableBuilder(listenable: _node, builder: (context, child) {
       final focused = widget.enabled && _node.hasFocus;
       return Semantics(label: widget.semanticLabel, child: DecoratedBox(
-        decoration: AppInputPolicy.decoration(focused: focused),
+        decoration: AppInputPolicy.decoration(focused: focused, error: error),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: AppInputPolicy.heightFor(widget.kind)),
           // DecoratedBox does not inject border width into the content padding.
@@ -89,5 +96,14 @@ class _AppTextFieldState extends State<AppTextField> {
         ),
       ));
     });
+    if (!error) return field;
+    final helper = Theme.of(context).textTheme.bodyMedium ?? AppTypography.body;
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        field,
+        const SizedBox(height: AppInputPolicy.errorGap),
+        Text(widget.errorText!,
+            style: helper.copyWith(color: FigmaTokens.colorTextError)),
+      ]);
   }
 }

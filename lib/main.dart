@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/auth_error_screen.dart';
 import 'features/auth/forgot_password_screen.dart';
 import 'features/auth/reset_password_screen.dart';
 import 'features/auth/sign_in_screen.dart';
@@ -45,6 +46,14 @@ class SayMoApp extends StatelessWidget {
     '/reset-password': (context) => ResetPasswordScreen(
       onBack: () => Navigator.of(context).maybePop(),
       onSubmit: () => _pending(context, 'Сохранение пароля'),
+    ),
+    '/auth-error': (context) => AuthErrorScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onSubmit: () => _pending(context, 'Вход с ошибкой'),
+      onGoogle: () => _pending(context, 'Вход через Google'),
+      // The exported values, so the route reproduces the frame exactly.
+      emailController: TextEditingController(text: AuthErrorScreen.demoEmail),
+      passwordController: TextEditingController(text: AuthErrorScreen.demoPassword),
     ),
   };
 
