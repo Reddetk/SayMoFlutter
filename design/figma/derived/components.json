@@ -4,7 +4,7 @@
   "fileKey": "U4dwOGhwU1jwFI6IKu6IDg",
   "fileName": "SayMo",
   "snapshotExportedAt": "2026-11-22T19:29:20.673Z",
-  "generatedAt": "2026-11-22T22:45:52.386Z",
+  "generatedAt": "2026-11-22T22:57:53.902Z",
   "rule": "icon = используется инстансом, ≤96 px по большей стороне, есть векторные потомки"
  },
  "sets": [
@@ -2268,6 +2268,11 @@
    "file": "assets/icons/visibility.svg",
    "source": "node",
    "note": "Input/Password eye, revealed state, node 229:2283"
+  },
+  {
+   "file": "assets/icons/logo_saymo_type.svg",
+   "source": "node",
+   "note": "Home header logo with the bird mark, group 660:1553"
   },
   {
    "file": "assets/icons/icon_paper_plane.svg",

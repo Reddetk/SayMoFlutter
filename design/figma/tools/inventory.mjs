@@ -118,6 +118,7 @@ const MANUAL = [
   { file: 'assets/icons/wordmark_mark.svg', source: 'node', note: 'Exclude mark of the auth wordmark, node 446:5597' },
   { file: 'assets/icons/visibility_off.svg', source: 'node', note: 'Input/Password eye, node 228:2177' },
   { file: 'assets/icons/visibility.svg', source: 'node', note: 'Input/Password eye, revealed state, node 229:2283' },
+  { file: 'assets/icons/logo_saymo_type.svg', source: 'node', note: 'Home header logo with the bird mark, group 660:1553' },
 ];
 
 const icons = components.filter((c) => c.kind === 'icon');
