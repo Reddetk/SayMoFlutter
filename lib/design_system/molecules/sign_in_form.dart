@@ -5,7 +5,7 @@ import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../buttons/app_button.dart';
 import '../inputs/app_text_field.dart';
-import '../typography/app_text.dart';
+import 'text_link.dart';
 
 /// Sign-in form: email, password, "forgot password" and the two actions.
 ///
@@ -67,10 +67,7 @@ class _SignInFormState extends State<SignInForm> {
           const SizedBox(height: AppSpacing.ml),
           // Frame 227:1974: the link is a 31 px text line aligned to the form's
           // right edge, not a 56 px button box.
-          Align(alignment: Alignment.centerRight, child: _TextLink(
-            label: 'Забыли пароль?',
-            onTap: widget.onForgotPassword,
-          )),
+          TextLink(label: 'Забыли пароль?', onTap: widget.onForgotPassword),
         ],
       )),
       const SizedBox(height: AppSpacing.s96),
@@ -90,24 +87,6 @@ class _SignInFormState extends State<SignInForm> {
   // Frame 227:1974: form column 290 inside the 318 content column.
   static const double _formWidth = 290;
   static const double _trailingSize = 24;
-}
-
-/// Inline link: text with a tap action, no button box (frame has a 31 px line).
-class _TextLink extends StatelessWidget {
-  const _TextLink({required this.label, required this.onTap});
-  final String label;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    onTap: onTap,
-    child: GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: AppText(label, variant: AppTextVariant.label, tone: AppTextTone.secondary),
-    ),
-  );
 }
 
 /// Eye toggle. The design uses Material's `visibility_off` glyph (instance

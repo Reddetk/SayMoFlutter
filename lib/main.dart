@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/sign_in_screen.dart';
 import 'features/auth/sign_up_screen.dart';
+import 'features/auth/verification_code_screen.dart';
 import 'features/launch/launch_screen.dart';
 
 void main() => runApp(const SayMoApp());
@@ -29,6 +30,11 @@ class SayMoApp extends StatelessWidget {
     '/sign-up': (context) => SignUpScreen(
       onBack: () => Navigator.of(context).maybePop(),
       onRoleSelected: (role) => _pending(context, 'Роль: ${role.name}'),
+    ),
+    '/verification-code': (context) => VerificationCodeScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onSubmit: () => _pending(context, 'Проверка кода'),
+      onResend: () => _pending(context, 'Повторная отправка кода'),
     ),
   };
 
