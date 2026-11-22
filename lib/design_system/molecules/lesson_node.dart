@@ -25,6 +25,7 @@ class LessonNode extends StatelessWidget {
   static const labelHeight = 148.0;
   static const labelBoxWidth = 137.0;
   static const labelBoxHeight = 72.0;
+  static const lockedSize = 213.0;
 
   @override
   Widget build(BuildContext context) => switch (kind) {
@@ -66,6 +67,32 @@ class LessonNode extends StatelessWidget {
                   height: 1.5, color: FigmaTokens.colorButtonSecondaryText)))),
           ]),
         ))),
-    LessonKind.locked => const SizedBox.shrink(),
+    LessonKind.locked => Semantics(button: true, onTap: onTap,
+        child: GestureDetector(onTap: onTap, child: SizedBox(
+          width: lockedSize, height: labelHeight,
+          child: Column(mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Container(key: const Key('lesson-locked-circle'),
+              width: circleSize, height: circleSize,
+              decoration: const BoxDecoration(
+                color: FigmaTokens.colorStateLocked, shape: BoxShape.circle,
+                boxShadow: AppShadows.control),
+              child: Center(child: Text(number, style: TextStyle(
+                fontFamily: AppTypography.inter, fontSize: FigmaTokens.fontSizeH2,
+                height: 1, fontWeight: AppTypography.bold,
+                color: FigmaTokens.colorButtonLockedText)))),
+            const SizedBox(height: 8),
+            Container(width: lockedSize, height: labelBoxHeight,
+              decoration: BoxDecoration(
+                color: FigmaTokens.colorBackgroundSurface,
+                borderRadius: BorderRadius.circular(FigmaTokens.radiusLg)),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+              child: Center(child: Text(label, textAlign: TextAlign.start,
+                maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontFamily: AppTypography.inter, fontSize: FigmaTokens.fontSizeBody,
+                  height: 1.5, color: FigmaTokens.colorButtonLockedText)))),
+          ]),
+        ))),
   };
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/home_header.dart';
+import '../../design_system/molecules/glass_bar.dart';
 import '../../design_system/molecules/info_banner.dart';
 import '../../design_system/molecules/lesson_map.dart';
 import '../../design_system/molecules/screen_switcher.dart';
@@ -73,6 +74,8 @@ class HomeScreen extends StatelessWidget {
                 // Frame 660:1549: the art layer is absolute, top 475.
                 Positioned(left: 0, top: LessonMap.top - _contentTop,
                   child: LessonMap(onLesson: onLesson, onHelp: onHelp)),
+                // Frame 660:1634: glass strip over the banner, 18/305.
+                const Positioned(left: 18, top: 275, child: GlassBar()),
               ])),
             ),
           )),

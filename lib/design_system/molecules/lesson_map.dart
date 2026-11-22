@@ -30,6 +30,7 @@ class LessonMap extends StatelessWidget {
   static const completed2Top = 200.0; // x = -10
   static const completed3Top = 279.0; // x = -43
   static const helpTop = 290.0;
+  static const lockedTop = 35.0;
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -58,6 +59,11 @@ class LessonMap extends StatelessWidget {
             onTap: () => onLesson?.call('4'))),
       Positioned(left: 174, top: helpTop,
         child: HelpButton(onTap: onHelp)),
+      // Locked lesson: frame 660:1640 at 185/510 (map-local 185/35).
+      Positioned(left: 185, top: lockedTop,
+        child: LessonNode(kind: LessonKind.locked, number: '5',
+            label: 'Это занятие откроется через Х дней',
+            onTap: () => onLesson?.call('5'))),
     ])),
   );
 }
