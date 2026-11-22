@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/forgot_password_screen.dart';
 import 'features/auth/sign_in_screen.dart';
 import 'features/auth/sign_up_screen.dart';
 import 'features/auth/verification_code_screen.dart';
@@ -35,6 +36,10 @@ class SayMoApp extends StatelessWidget {
       onBack: () => Navigator.of(context).maybePop(),
       onSubmit: () => _pending(context, 'Проверка кода'),
       onResend: () => _pending(context, 'Повторная отправка кода'),
+    ),
+    '/forgot-password': (context) => ForgotPasswordScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onSubmit: () => _pending(context, 'Отправка кода на email'),
     ),
   };
 
