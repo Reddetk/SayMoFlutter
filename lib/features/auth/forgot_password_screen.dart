@@ -39,7 +39,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 key: const Key('forgot-content'),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   const AppText(title, variant: AppTextVariant.h2,
-                      textAlign: TextAlign.center),
+                      textAlign: TextAlign.center, boxHeight: 74),
                   const SizedBox(height: AppSpacing.s128),
                   ForgotPasswordForm(
                     onEmailChanged: onEmailChanged,

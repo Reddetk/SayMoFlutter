@@ -22,7 +22,8 @@ class TextLink extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
-        child: AppText(label, variant: AppTextVariant.label, tone: AppTextTone.secondary),
+        child: AppText(label, variant: AppTextVariant.label, tone: AppTextTone.secondary,
+            boxHeight: 31),
       ),
     ),
   );

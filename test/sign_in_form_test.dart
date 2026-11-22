@@ -5,6 +5,7 @@ import 'package:saymo_flutter/core/theme/app_dimensions.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/design_system/inputs/app_text_field.dart';
 import 'package:saymo_flutter/design_system/molecules/sign_in_form.dart';
+import 'package:saymo_flutter/design_system/molecules/text_link.dart';
 
 Widget host(Widget child) => MaterialApp(
     theme: AppTheme.build(loadFonts: false),
@@ -92,7 +93,8 @@ void main() {
     final form = tester.getRect(find.byType(SignInForm));
     final email = tester.getRect(find.byType(AppTextField).at(0));
     final password = tester.getRect(find.byType(AppTextField).at(1));
-    final link = tester.getRect(find.text('Забыли пароль?'));
+    // The link is a 31 px box (frame 227:1974) around a 24 px line.
+    final link = tester.getRect(find.byType(TextLink));
     final primary = tester.getRect(find.byType(TextButton).at(0));
     final secondary = tester.getRect(find.byType(TextButton).at(1));
 
@@ -100,14 +102,13 @@ void main() {
     // the buttons, 32 between them.
     expect(password.top - email.bottom, 32);
     expect(link.top - password.bottom, 20);
+    expect(link.height, 31);
     expect(primary.top - link.bottom, 96);
     expect(secondary.top - primary.bottom, 32);
     // Fields are 290 wide inside the 318 form, i.e. inset by 14 each side.
     expect(email.width, 290);
     expect(email.left - form.left, 14);
     expect(link.right, form.right - 14);
-    // Frame link box is 31 (text 24 + Figma padding); our link is the text line.
-    expect(link.height, 24);
   });
 
   testWidgets('a long label stays on a single line, as in the frame', (tester) async {

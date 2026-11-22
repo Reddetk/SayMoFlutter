@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/core/theme/figma_tokens.dart';
 import 'package:saymo_flutter/features/auth/sign_in_screen.dart';
+import 'package:saymo_flutter/design_system/buttons/app_button.dart';
 import 'package:saymo_flutter/features/auth/sign_up_screen.dart';
 import 'package:saymo_flutter/main.dart';
 
@@ -58,6 +59,13 @@ void main() {
     expect(back.top, 32);
     await tester.tap(find.byKey(const Key('sign-up-back')));
     expect(backs, 1);
+  });
+
+  testWidgets('role buttons sit on the frame rows: 625 and 705', (tester) async {
+    await pumpScreen(tester, const SignUpScreen());
+    // Frame 229:2624: the wordmark box is 67, not the 72 of the h1 line.
+    expect(tester.getRect(find.byType(AppButton).at(0)).top, 625);
+    expect(tester.getRect(find.byType(AppButton).at(1)).top, 705);
   });
 
   testWidgets('title stays on one line, as the frame shows', (tester) async {

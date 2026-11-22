@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/core/theme/figma_tokens.dart';
 import 'package:saymo_flutter/design_system/buttons/app_button.dart';
+import 'package:saymo_flutter/design_system/molecules/auth_intro.dart';
+import 'package:saymo_flutter/design_system/typography/app_text.dart';
 import 'package:saymo_flutter/features/auth/sign_in_screen.dart';
 
 /// The frame is 390x844, so the tests set the surface instead of trusting the
@@ -55,6 +57,15 @@ void main() {
     expect(content.top, closeTo(94, 0.5));
   });
 
+  testWidgets('controls sit on the frame rows: primary 607, secondary 695', (tester) async {
+    await pumpScreen(tester, SignInScreen(onSubmit: () {}, onGoogle: () {}));
+    // Frame 227:1974: wordmark box 67, title box 31, link box 31.
+    final primary = tester.getRect(find.byType(AppButton).at(0));
+    final secondary = tester.getRect(find.byType(AppButton).at(1));
+    expect(primary.top, 607);
+    expect(secondary.top, 695);
+  });
+
   testWidgets('content keeps 318 on a wide window instead of stretching', (tester) async {
     await pumpScreen(tester, const SignInScreen(), size: const Size(900, 900));
     expect(tester.getSize(find.byKey(const Key('sign-in-content'))).width, 318);
@@ -80,15 +91,14 @@ void main() {
     expect(find.text('Войти через Google аккаунт'), findsOneWidget);
   });
 
-  testWidgets('wordmark and title keep their exported line boxes', (tester) async {
+  testWidgets('wordmark and title keep their exported boxes', (tester) async {
     await pumpScreen(tester, const SignInScreen());
-    // Wordmark: one line by contract, 64/72.
-    expect(tester.getSize(find.text('SAY   MO.')).height, 72);
-    // Title: 32/40 from the role. Its box height depends on whether the font
-    // wraps, so the line box is asserted through the style metrics.
-    final title = tester.widget<Text>(find.text('С возвращением!'));
-    expect(title.style!.fontSize, 32);
-    expect(title.style!.height! * title.style!.fontSize!, 40);
+    // Frame 227:1974: wordmark box 67 (line 72), title box 31 (line 40). The
+    // box wins, so the widget is 67 and the glyphs paint at their own size.
+    Rect boxOf(String text) => tester.getRect(
+        find.ancestor(of: find.text(text), matching: find.byType(AppText)));
+    expect(boxOf('SAY   MO.').height, AuthIntro.wordmarkBoxHeight);
+    expect(boxOf('С возвращением!').height, 31);
   });
 
   testWidgets('buttons use the enabled palette when handlers exist', (tester) async {

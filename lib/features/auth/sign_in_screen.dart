@@ -36,7 +36,7 @@ class SignInScreen extends StatelessWidget {
               child: SizedBox(width: _contentWidth,
                 key: const Key('sign-in-content'),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  const AuthIntro(title: 'С возвращением!'),
+                  const AuthIntro(title: 'С возвращением!', titleBoxHeight: 31),
                   const SizedBox(height: AppSpacing.xxxl),
                   SignInForm(
                     onSubmit: onSubmit,

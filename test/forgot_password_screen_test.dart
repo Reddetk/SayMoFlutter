@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/core/theme/figma_tokens.dart';
+import 'package:saymo_flutter/design_system/buttons/app_button.dart';
+import 'package:saymo_flutter/design_system/inputs/app_text_field.dart';
 import 'package:saymo_flutter/features/auth/forgot_password_screen.dart';
 import 'package:saymo_flutter/main.dart';
 
@@ -35,6 +37,13 @@ void main() {
     expect(content.width, 320);
     expect(content.left, closeTo(35, 0.5));
     expect(content.top, closeTo(154, 0.5));
+  });
+
+  testWidgets('field and button sit on the frame rows: 356 and 442', (tester) async {
+    await pumpScreen(tester, const ForgotPasswordScreen());
+    // Frame 227:2064: the title box is 74 while the h2 line is 40.
+    expect(tester.getRect(find.byType(AppTextField)).top, 356);
+    expect(tester.getRect(find.byType(AppButton)).top, 442);
   });
 
   testWidgets('title is the h2 role, centred', (tester) async {

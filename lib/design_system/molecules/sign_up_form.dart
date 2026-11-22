@@ -51,7 +51,8 @@ class SignUpForm extends StatelessWidget {
       const SizedBox(width: _formWidth, child: Align(
         alignment: Alignment.centerLeft,
         child: AppText('Продолжить как:',
-            variant: AppTextVariant.h3, textAlign: TextAlign.start),
+            variant: AppTextVariant.h3, textAlign: TextAlign.start,
+            maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
       )),
       const SizedBox(height: AppSpacing.xl),
       SizedBox(width: _roleWidth, child: Column(
