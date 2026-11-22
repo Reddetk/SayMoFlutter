@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 14px; font: 12px/1.45 Inter, system-ui, sans-serif;
+    color: var(--figma-color-text); background: var(--figma-color-bg);
+  }
+  h1 { font-size: 13px; margin: 0 0 2px; letter-spacing: .01em; }
+  .sub { color: var(--figma-color-text-secondary); margin-bottom: 12px; }
+  .block { border: 1px solid var(--figma-color-border); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .block h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 8px; color: var(--figma-color-text-secondary); }
+  label.row { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+  select, button { font: inherit; }
+  select {
+    width: 100%; padding: 5px 6px; border-radius: 5px;
+    border: 1px solid var(--figma-color-border); background: var(--figma-color-bg);
+    color: var(--figma-color-text);
+  }
+  button {
+    width: 100%; padding: 7px 10px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--figma-color-border); background: var(--figma-color-bg-secondary);
+    color: var(--figma-color-text); margin-top: 6px;
+  }
+  button.primary { background: var(--figma-color-bg-brand); color: var(--figma-color-text-onbrand); border-color: transparent; font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  #log { margin-top: 8px; font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--figma-color-text-secondary); white-space: pre-wrap; max-height: 96px; overflow: auto; }
+  textarea { width: 100%; height: 90px; margin-top: 6px; display: none; font: 10px ui-monospace, monospace; }
+  .hint { color: var(--figma-color-text-secondary); margin-top: 6px; }
+</style>
+</head>
+<body>
+  <h1>SayMo Design Dump</h1>
+  <div class="sub" id="file">loading file…</div>
+
+  <div class="block">
+    <h2>1 · Design tokens</h2>
+    <div class="hint">Variables, collections, modes, styles, component index.</div>
+    <button class="primary" id="globals">Export globals</button>
+  </div>
+
+  <div class="block">
+    <h2>2 · Page tree</h2>
+    <select id="pages"></select>
+    <select id="depth" style="margin-top:6px">
+      <option value="layout">Layout depth (frames, text, components)</option>
+      <option value="outline">Outline only (very large pages)</option>
+      <option value="deep">Deep (everything, big file)</option>
+    </select>
+    <button class="primary" id="page">Export page</button>
+    <button id="selection">Export selection</button>
+  </div>
+
+  <div id="log"></div>
+  <textarea id="dump" readonly></textarea>
+
+<script>
+const state = { pages: [] };
+const $ = (id) => document.getElementById(id);
+const log = (m) => { $('log').textContent = m + '\n' + $('log').textContent; };
+
+function download(filename, text) {
+  const blob = new Blob([text], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+
+function send(msg) { parent.postMessage({ pluginMessage: msg }, '*'); }
+
+window.onmessage = (event) => {
+  const msg = event.data.pluginMessage;
+  if (!msg) return;
+  if (msg.type === 'pages') {
+    state.pages = msg.pages;
+    $('file').textContent = (msg.fileName || 'file') + (msg.fileKey ? ' · ' + msg.fileKey : ' · local');
+    $('pages').innerHTML = msg.pages
+      .map((p) => `<option value="${p.id}"${p.current ? ' selected' : ''}>${p.name}${p.current ? ' (current)' : ''}</option>`)
+      .join('');
+    log('pages: ' + msg.pages.length);
+  }
+  if (msg.type === 'file') {
+    download(msg.filename, msg.json);
+    const mb = (msg.json.length / 1048576).toFixed(2);
+    log(msg.filename + ' — ' + mb + ' MB');
+    $('dump').value = msg.json.slice(0, 20000);
+    document.querySelectorAll('button').forEach((b) => (b.disabled = false));
+  }
+  if (msg.type === 'error') {
+    log('ERROR: ' + msg.message);
+    document.querySelectorAll('button').forEach((b) => (b.disabled = false));
+  }
+};
+
+function busy(label) {
+  log(label);
+  document.querySelectorAll('button').forEach((b) => (b.disabled = true));
+}
+
+$('globals').onclick = () => { busy('reading variables…'); send({ type: 'export', target: 'globals' }); };
+$('page').onclick = () => {
+  const pageId = $('pages').value;
+  if (!pageId) return log('no page');
+  busy('reading page…');
+  send({ type: 'export', target: 'page', pageId, depth: $('depth').value });
+};
+$('selection').onclick = () => {
+  busy('reading selection…');
+  send({ type: 'export', target: 'selection', depth: $('depth').value });
+};
+
+send({ type: 'list' });
+</script>
+</body>
+</html>
