@@ -15,6 +15,11 @@ class TutorialPopup extends StatelessWidget {
   final String text;
   final VoidCallback? onPrev, onNext;
 
+  /// Frame 485:6974 exports this text; kept here so the preview and the screen
+  /// share one source.
+  static const defaultText = 'Когда выполните задание, сфотографируйте его, '
+      'нажмите на значок скрепки и отправьте фото ответа';
+
   static const width = 377.0;
   static const height = 160.0;
 
