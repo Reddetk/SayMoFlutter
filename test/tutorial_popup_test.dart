@@ -10,6 +10,9 @@ import 'package:saymo_flutter/design_system/molecules/tutorial_popup.dart';
 /// Frame 485:6974 is a COMPONENT (`Popup/Tutorial`), not a screen. This test
 /// pins the molecule to the numbers exported for that component, so the
 /// component is covered even though no product page uses it alone.
+const WIDTH = 377.0;
+const HEIGHT = 160.0;
+
 void main() {
   testWidgets('molecule matches the exported component 485:6974', (tester) async {
     final page = jsonDecode(
@@ -31,8 +34,8 @@ void main() {
     }
     expect(component, isNotNull, reason: 'component 485:6974 is in the snapshot');
     expect(component!['type'], 'COMPONENT');
-    expect((component['w'] as num).toDouble(), TutorialPopup.width);
-    expect((component['h'] as num).toDouble(), TutorialPopup.height);
+    expect((component['w'] as num).toDouble(), WIDTH);
+    expect((component['h'] as num).toDouble(), HEIGHT);
 
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));

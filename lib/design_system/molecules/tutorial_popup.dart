@@ -11,17 +11,24 @@ import '../typography/app_text.dart';
 /// 377x160, radius 20, white; the text sits at 78/32 inside it and two 42x44
 /// chevrons at 20/58 and 315/58 walk through the hints.
 class TutorialPopup extends StatelessWidget {
-  const TutorialPopup({super.key, required this.text, this.onPrev, this.onNext});
+  const TutorialPopup({super.key, required this.text, this.onPrev, this.onNext,
+      this.width = 377, this.height = 160, this.textLeft = 78,
+      this.textTop = 32, this.textWidth = 221, this.prevLeft = 20,
+      this.nextLeft = 315, this.buttonTop = 58, this.nextTop});
   final String text;
   final VoidCallback? onPrev, onNext;
+
+  /// Exported per usage: 377x160 on 485:6999, 319x136 on 485:6878.
+  final double width, height, textLeft, textTop, textWidth, prevLeft,
+      nextLeft, buttonTop;
+  /// Frame 485:6878 puts the next chevron 12 px higher than the previous one.
+  final double? nextTop;
 
   /// Frame 485:6974 exports this text; kept here so the preview and the screen
   /// share one source.
   static const defaultText = 'Когда выполните задание, сфотографируйте его, '
       'нажмите на значок скрепки и отправьте фото ответа';
 
-  static const width = 377.0;
-  static const height = 160.0;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -31,11 +38,11 @@ class TutorialPopup extends StatelessWidget {
       borderRadius: BorderRadius.circular(FigmaTokens.radiusLg),
     ),
     child: Stack(children: [
-      Positioned(left: 78, top: 32, child: SizedBox(width: 221,
+      Positioned(left: textLeft, top: textTop, child: SizedBox(width: textWidth,
         child: AppText(text, variant: AppTextVariant.body, maxLines: 4))),
-      Positioned(left: 20, top: 58, child: _Chevron(
+      Positioned(left: prevLeft, top: buttonTop, child: _Chevron(
         key: const Key('popup-prev'), onTap: onPrev)),
-      Positioned(left: 315, top: 58, child: _Chevron(
+      Positioned(left: nextLeft, top: nextTop ?? buttonTop, child: _Chevron(
         key: const Key('popup-next'), onTap: onNext, flipped: true)),
     ]),
   );
