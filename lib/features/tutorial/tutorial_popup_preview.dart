@@ -17,7 +17,7 @@ class TutorialPopupPreview extends StatelessWidget {
     backgroundColor: FigmaTokens.colorBackgroundPrimary,
     body: const Align(
       alignment: Alignment.topLeft,
-      child: const Padding(
+      child: Padding(
         padding: EdgeInsets.only(left: 6, top: 100),
         child: TutorialPopup(text: TutorialPopup.defaultText),
       ),
