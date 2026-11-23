@@ -11,6 +11,7 @@ import 'features/home/home_screen.dart';
 import 'features/settings/personal_info_screen.dart';
 import 'features/settings/difficulty_screen.dart';
 import 'features/settings/program_screen.dart';
+import 'features/settings/password_screen.dart';
 import 'features/settings/security_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/settings/subscription_screen.dart';
@@ -61,6 +62,10 @@ class SayMoApp extends StatelessWidget {
       // The exported values, so the route reproduces the frame exactly.
       emailController: TextEditingController(text: AuthErrorScreen.demoEmail),
       passwordController: TextEditingController(text: AuthErrorScreen.demoPassword),
+    ),
+    '/settings/security/password': (context) => PasswordScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onConfirm: () => _pending(context, 'Смена пароля'),
     ),
     '/settings/security': (context) => SecurityScreen(
       onBack: () => Navigator.of(context).maybePop(),
