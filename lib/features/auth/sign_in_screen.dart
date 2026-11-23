@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
-import '../../design_system/icons/app_icon.dart';
+import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/auth_intro.dart';
 import '../../design_system/molecules/sign_in_form.dart';
 
@@ -47,15 +47,7 @@ class SignInScreen extends StatelessWidget {
               ),
             )),
           )),
-          Positioned(left: _backLeft, top: _backTop, child: Semantics(
-            button: true, label: 'Назад',
-            child: GestureDetector(
-              key: const Key('sign-in-back'),
-              onTap: onBack,
-              behavior: HitTestBehavior.opaque,
-              child: const AppIcon(AppIconKind.chevronLeft),
-            ),
-          )),
+          Positioned(left: _backLeft, top: _backTop, child: BackChevron(buttonKey: const Key('sign-in-back'), onTap: onBack)),
         ]);
       }),
     ),

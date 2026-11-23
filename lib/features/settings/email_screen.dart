@@ -1,9 +1,9 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../design_system/icons/app_icon.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
-import '../../design_system/icons/app_icon.dart';
 import '../../design_system/inputs/app_text_field.dart';
 import '../../design_system/molecules/password_field.dart';
 import '../../design_system/typography/app_text.dart';
@@ -75,10 +75,12 @@ class EmailScreen extends StatelessWidget {
           const SizedBox(height: _fieldGap),
           SizedBox(width: _fieldWidth, child: AppTextField(
             hintText: newEmailHint, keyboardType: TextInputType.emailAddress,
+            autofillHints: const [AutofillHints.email],
             suffix: _messageIcon(), onChanged: onNewEmailChanged)),
           const SizedBox(height: _fieldGap),
           SizedBox(width: _fieldWidth, child: PasswordField(
             hintText: passwordHint, onChanged: onPasswordChanged,
+            autofillHints: const [AutofillHints.password],
             onSubmitted: (_) => onConfirm?.call())),
         ])),
         Positioned(left: 102, top: 730,

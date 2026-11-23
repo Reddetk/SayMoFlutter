@@ -10,8 +10,11 @@ Widget host(Widget child) => MaterialApp(
     theme: AppTheme.build(loadFonts: false),
     home: Scaffold(body: Align(alignment: Alignment.topLeft, child: child)));
 
-/// Frame 660:1549, absolute art over the flow: path at -129/475, active lesson
-/// 193 at 171/546, three completed nodes 137x148, help 195x57 at 174/765.
+/// Frame 660:1549 as it currently renders: a path at -129/475, the active
+/// lesson 193 at 171/546, three 68 circles and the locked circle at 330/510.
+/// The component frames still contain label text, but the instances hide it: the
+/// exported frame shows the circles only, and the labels appear as feedback when
+/// a lesson is tapped (documentation: "Вы с этим уже справились").
 void main() {
   testWidgets('active lesson: 193 circle, display-size number', (tester) async {
     await tester.pumpWidget(host(const LessonNode(
@@ -24,22 +27,32 @@ void main() {
     expect(number.style!.fontSize, 128);
   });
 
-  testWidgets('completed lesson: 68 circle over a 137x72 label box', (tester) async {
+  testWidgets('completed lesson: one 68 circle, label only for a11y',
+      (tester) async {
+    final semantics = tester.ensureSemantics();
     await tester.pumpWidget(host(
         const LessonNode(kind: LessonKind.completed, number: '1')));
-    expect(tester.getSize(find.byType(LessonNode)), const Size(137, 148));
-    expect(find.text('Занятие уже пройдено'), findsOneWidget);
-    final label = tester.getRect(find.text('Занятие уже пройдено'));
-    expect(label.height, 48);
+    expect(tester.getSize(find.byType(LessonNode)), const Size(68, 68));
+    // No permanent caption: the frame draws only the circle.
+    expect(find.text('Занятие уже пройдено'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('Занятие уже пройдено')), findsOneWidget);
+    semantics.dispose();
   });
 
   testWidgets('map places the art at the frame offsets', (tester) async {
     await tester.pumpWidget(host(const LessonMap()));
     final map = tester.getRect(find.byType(LessonMap));
     expect(map.width, 390);
-    final active = tester.getRect(find.ancestor(
-        of: find.text('4'), matching: find.byType(LessonNode)));
-    expect(active.topLeft, const Offset(171, 71));
+
+    Rect node(String number) => tester.getRect(
+        find.ancestor(of: find.text(number), matching: find.byType(LessonNode)));
+
+    // Circles, not component frames: the label part of each component is hidden.
+    expect(node('1').topLeft, const Offset(-8, 279));
+    expect(node('2').topLeft, const Offset(25, 200));
+    expect(node('3').topLeft, const Offset(100, 171));
+    expect(node('4').topLeft, const Offset(171, 71));
+    expect(node('5').topLeft, const Offset(330, 35));
     expect(find.text('Занятия'), findsOneWidget);
     expect(find.byType(SvgPicture), findsWidgets);
   });

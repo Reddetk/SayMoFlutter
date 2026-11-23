@@ -1,7 +1,7 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
-import '../icons/app_icon.dart';
+import 'back_chevron.dart';
 
 /// The two header controls the Trial frames export but Figma will not give us.
 ///
@@ -65,8 +65,5 @@ class LessonBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Positioned(left: left, top: 32,
-    child: Semantics(button: true, label: 'Назад',
-      child: GestureDetector(key: buttonKey, onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: const AppIcon(AppIconKind.chevronLeft))));
+    child: BackChevron(buttonKey: buttonKey, onTap: onTap));
 }

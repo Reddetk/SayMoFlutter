@@ -14,7 +14,8 @@ class AppTextField extends StatefulWidget {
     this.onChanged, this.onSubmitted, this.hintText, this.semanticLabel,
     this.enabled = true, this.readOnly = false, this.obscureText = false,
     this.keyboardType, this.textInputAction, this.inputFormatters, this.suffix,
-    this.kind = AppInputKind.email, this.errorText});
+    this.kind = AppInputKind.email, this.errorText, this.autofillHints,
+    this.suffixWidth = 24});
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged, onSubmitted;
@@ -34,12 +35,21 @@ class AppTextField extends StatefulWidget {
   /// (frame 227:2013).
   final String? errorText;
 
+  /// Hints for the platform autofill service (iOS/Android password managers).
+  /// Meaningful inside an [AutofillGroup].
+  final Iterable<String>? autofillHints;
+
+  /// Width the row reserves for [suffix]. The eye passes its 44 px touch size.
+  final double suffixWidth;
+
   @override
   State<AppTextField> createState() => _AppTextFieldState();
 }
 
 class _AppTextFieldState extends State<AppTextField> {
   late FocusNode _node;
+
+  double get _paddingRight => AppInputPolicy.paddingFor(widget.kind).right;
 
   @override
   void initState() {
@@ -70,7 +80,7 @@ class _AppTextFieldState extends State<AppTextField> {
     final hintStyle = label.copyWith(color: FigmaTokens.colorTextSecondary);
     final field = ListenableBuilder(listenable: _node, builder: (context, child) {
       final focused = widget.enabled && _node.hasFocus;
-      return Semantics(label: widget.semanticLabel, child: DecoratedBox(
+      final padded = DecoratedBox(
         decoration: AppInputPolicy.decoration(focused: focused, error: error),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: AppInputPolicy.heightFor(widget.kind)),
@@ -81,7 +91,10 @@ class _AppTextFieldState extends State<AppTextField> {
               onChanged: widget.onChanged, onSubmitted: widget.onSubmitted,
               enabled: widget.enabled, readOnly: widget.readOnly,
               obscureText: widget.obscureText,
-              autocorrect: !widget.obscureText, enableSuggestions: !widget.obscureText,
+              autocorrect: !widget.obscureText && widget.keyboardType != TextInputType.emailAddress,
+              enableSuggestions: !widget.obscureText,
+              autofillHints: widget.autofillHints,
+              textCapitalization: TextCapitalization.none,
               keyboardType: widget.keyboardType, textInputAction: widget.textInputAction,
               inputFormatters: widget.inputFormatters,
               maxLines: 1, style: valueStyle, textAlign: TextAlign.start,
@@ -91,10 +104,20 @@ class _AppTextFieldState extends State<AppTextField> {
                 border: InputBorder.none, filled: false, enabled: widget.enabled,
               ),
             )),
-            if (widget.suffix != null) widget.suffix!,
+            // The trailing control is overlaid, not laid out in this row: the
+            // eye needs a 44 px touch target, and a 44 px row child would grow
+            // the 54 px field to 74. The row only reserves its width.
+            if (widget.suffix != null) SizedBox(width: widget.suffixWidth),
           ])),
         ),
-      ));
+      );
+      if (widget.suffix == null) return Semantics(label: widget.semanticLabel, child: padded);
+      return Semantics(label: widget.semanticLabel, child: Stack(children: [
+        padded,
+        Positioned(right: _paddingRight, top: 0, bottom: 0,
+          child: Align(alignment: Alignment.centerRight, widthFactor: 1,
+            child: widget.suffix!)),
+      ]));
     });
     if (!error) return field;
     final helper = Theme.of(context).textTheme.bodyMedium ?? AppTypography.body;

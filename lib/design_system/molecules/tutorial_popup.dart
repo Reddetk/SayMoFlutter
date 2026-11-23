@@ -59,7 +59,8 @@ class _Chevron extends StatelessWidget {
     child: GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: SizedBox(width: 42, height: 44, child: Center(
+      child: SizedBox(width: 44, height: 44, child: Align(
+        alignment: flipped ? Alignment.centerRight : Alignment.centerLeft,
         child: Transform.rotate(angle: flipped ? math.pi : 0,
           child: const AppIcon(AppIconKind.chevronLeft)))),
     ),

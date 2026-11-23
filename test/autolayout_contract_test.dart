@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/design_system/buttons/app_button.dart';
+import 'package:saymo_flutter/design_system/icons/app_icon.dart';
 import 'package:saymo_flutter/design_system/inputs/app_text_field.dart';
 import 'package:saymo_flutter/design_system/molecules/text_link.dart';
 import 'package:saymo_flutter/design_system/typography/app_text.dart';
@@ -74,9 +75,15 @@ void main() {
   }
 
   void expectBack(WidgetTester tester, String frame, String backId, Key key) {
-    final back = tester.getRect(find.byKey(key));
-    expect(back.size, sizeOf(backId));
-    expect(back.topLeft, Offset(relX(backId, frame), relY(backId, frame)));
+    // The keyed box is the touch target (44 wide); the glyph keeps the exported
+    // 42x44 frame and its position.
+    final hit = tester.getRect(find.byKey(key));
+    expect(hit.size.width, greaterThanOrEqualTo(44));
+    expect(hit.size.height, greaterThanOrEqualTo(44));
+    final glyph = tester.getRect(find.descendant(
+        of: find.byKey(key), matching: find.byType(AppIcon)));
+    expect(glyph.size, sizeOf(backId));
+    expect(glyph.topLeft, Offset(relX(backId, frame), relY(backId, frame)));
   }
 
   testWidgets('227:2053 verification: content 353@19/104, gaps 128/32/20',

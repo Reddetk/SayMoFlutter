@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
-import '../../design_system/icons/app_icon.dart';
+import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/typography/app_text.dart';
 
@@ -27,15 +27,7 @@ class TutorialCreativeScreen extends StatelessWidget {
     body: SingleChildScrollView(child: SizedBox(width: 390, height: 844,
       child: Stack(children: [
       // Header: bare chevron at 24/32, the hint bulb at 322/32.
-      Positioned(left: 24, top: 32, child: Semantics(
-        button: true, label: 'Назад',
-        child: GestureDetector(
-          key: const Key('tutorial-back'),
-          onTap: onBack,
-          behavior: HitTestBehavior.opaque,
-          child: const AppIcon(AppIconKind.chevronLeft),
-        ),
-      )),
+      Positioned(left: 24, top: 32, child: BackChevron(buttonKey: const Key('tutorial-back'), onTap: onBack)),
       // Hint bulb (531:1358) is not exported yet: the node is not reachable via
       // getNodeByIdAsync in the current Figma session, so the control is absent.
       Positioned(left: 322, top: 32, child: LessonHintButton(onTap: onHint)),

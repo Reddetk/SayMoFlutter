@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
-import '../../design_system/icons/app_icon.dart';
+import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/typography/app_text.dart';
 
 /// Final Figma frame 509:756, 390 x 844.
@@ -19,15 +19,7 @@ class TrialDifficultyScreen extends StatelessWidget {
     backgroundColor: FigmaTokens.colorBackgroundPrimary,
     body: SingleChildScrollView(child: SizedBox(width: 390, height: 844,
       child: Stack(children: [
-      Positioned(left: 34, top: 32, child: Semantics(
-        button: true, label: 'Назад',
-        child: GestureDetector(
-          key: const Key('trial-difficulty-back'),
-          onTap: onBack,
-          behavior: HitTestBehavior.opaque,
-          child: const AppIcon(AppIconKind.chevronLeft),
-        ),
-      )),
+      Positioned(left: 34, top: 32, child: BackChevron(buttonKey: const Key('trial-difficulty-back'), onTap: onBack)),
       const Positioned(left: 35, top: 184, child: SizedBox(width: 320,
         child: AppText(title, variant: AppTextVariant.h2,
             textAlign: TextAlign.center, maxLines: 2, boxHeight: 69))),

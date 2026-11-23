@@ -1,6 +1,11 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
+import 'dart:async';
+
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
+import 'design_system/foundation/figma_viewport.dart';
+import 'design_system/molecules/screen_switcher.dart' show HomeTab;
 import 'features/auth/auth_error_screen.dart';
 import 'features/auth/forgot_password_screen.dart';
 import 'features/auth/reset_password_screen.dart';
@@ -39,40 +44,56 @@ void _pending(BuildContext context, String destination) =>
     ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('$destination: пока не подключено.')));
 
+void _to(BuildContext context, String route) => Navigator.of(context).pushNamed(route);
+void _back(BuildContext context) => Navigator.of(context).maybePop();
+void _say(BuildContext context, String text) =>
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
 class SayMoApp extends StatelessWidget {
-  const SayMoApp({super.key, this.loadFonts = true});
+  const SayMoApp({super.key, this.loadFonts = true, this.navigatorObservers = const []});
   final bool loadFonts;
 
+  /// Tests read the route stack through this; the app passes none.
+  final List<NavigatorObserver> navigatorObservers;
+
   /// Named routes exist so a screen can be opened directly (web: /#/sign-up)
-  /// and be checked natively. Where a frame has no entry point, that is the
-  /// only way in until the design adds one.
+  /// and be checked natively. The transitions themselves follow the prototype
+  /// (`design/figma/derived/flows.json`) and `saymo-documentation/userflow.md`;
+  /// `docs/userflows/saymo-flow.md` lists every step and its status.
   static Map<String, WidgetBuilder> _routes() => {
     '/sign-in': (context) => SignInScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onSubmit: () => _pending(context, 'Вход'),
-      onForgotPassword: () => _pending(context, 'Восстановление пароля'),
+      onBack: () => _back(context),
+      onSubmit: () => _to(context, '/home'),
+      onForgotPassword: () => _to(context, '/forgot-password'),
+      // OAuth needs a real client id and redirect URI; until then the frame's
+      // Google button can only acknowledge the tap.
       onGoogle: () => _pending(context, 'Вход через Google'),
     ),
     '/sign-up': (context) => SignUpScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onRoleSelected: (role) => _pending(context, 'Роль: ${role.name}'),
+      onBack: () => _back(context),
+      // Frame 229:2624 is the role step; the prototype continues to the email
+      // verification frame (235/236 -> Auth / Verification Code).
+      onRoleSelected: (role) => _to(context, '/verification-code'),
     ),
     '/verification-code': (context) => VerificationCodeScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onSubmit: () => _pending(context, 'Проверка кода'),
-      onResend: () => _pending(context, 'Повторная отправка кода'),
+      onBack: () => _back(context),
+      // Reset flow: 209 -> Verification Code, 210 -> Reset Password.
+      onSubmit: () => _to(context, '/reset-password'),
+      onResend: () => _say(context, 'Код отправлен повторно'),
     ),
     '/forgot-password': (context) => ForgotPasswordScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onSubmit: () => _pending(context, 'Отправка кода на email'),
+      onBack: () => _back(context),
+      onSubmit: () => _to(context, '/verification-code'),
     ),
     '/reset-password': (context) => ResetPasswordScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onSubmit: () => _pending(context, 'Сохранение пароля'),
+      onBack: () => _back(context),
+      // Documentation: success message, then the user signs in again.
+      onSubmit: () => _to(context, '/sign-in'),
     ),
     '/auth-error': (context) => AuthErrorScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onSubmit: () => _pending(context, 'Вход с ошибкой'),
+      onBack: () => _back(context),
+      onSubmit: () => _to(context, '/home'),
+      onForgotPassword: () => _to(context, '/forgot-password'),
       onGoogle: () => _pending(context, 'Вход через Google'),
       // The exported values, so the route reproduces the frame exactly.
       emailController: TextEditingController(text: AuthErrorScreen.demoEmail),
@@ -80,125 +101,225 @@ class SayMoApp extends StatelessWidget {
     ),
     '/trial/lesson-01': (context) => TrialLessonScreen(
       number: 'Занятие №1', body: TrialLessonScreen.taskOne,
-      onBack: () => Navigator.of(context).maybePop(),
+      onBack: () => _back(context),
+      onHint: () => _pending(context, 'Подсказка'),
+      // Attach -> Submit Answer (Trial / Lesson 01 -> Frame 264).
+      onAttach: () => _to(context, '/trial/submit-answer'),
     ),
     '/trial/lesson-02': (context) => TrialLessonScreen(
       number: 'Занятие №2', body: TrialLessonScreen.taskTwo,
       bodyLeft: 23, bodyTop: 156,
-      onBack: () => Navigator.of(context).maybePop(),
+      onBack: () => _back(context),
+      onHint: () => _pending(context, 'Подсказка'),
+      onAttach: () => _to(context, '/trial/submit-answer'),
     ),
     '/trial/difficulty': (context) => TrialDifficultyScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onAnswer: (answer) => _pending(context, answer),
-    ),
-    '/tutorial/restart': (context) => RestartTutorialScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-    ),
-    '/tutorial/lesson-completion': (context) => LessonCompletionScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-    ),
-    '/loading': (context) => const LoadingScreen(),
-    '/loading/payment': (context) => const LoadingScreen(payment: true),
-    '/popup/default': (context) => const InfoPopupPreview(),
-    '/tutorial/popup': (context) => const TutorialPopupPreview(),
-    '/trial/submit-answer': (context) => SubmitAnswerScreen(
-      onBack: () => Navigator.of(context).maybePop(),
+      onBack: () => _back(context),
+      // The documentation branches on the answer (509:756); the frames give one
+      // next lesson, so every answer continues to Lesson 02 for now.
+      onAnswer: (answer) => _to(context, '/trial/lesson-02'),
     ),
     '/trial/lesson-03': (context) => TutorialCreativeScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onDone: () => _pending(context, 'Занятие завершено'),
+      onBack: () => _back(context),
+      onDone: () => _to(context, '/tutorial/lesson-completion'),
     ),
     '/tutorial/creative': (context) => TutorialCreativeScreen(
-      onBack: () => Navigator.of(context).maybePop(),
+      onBack: () => _back(context),
+      onDone: () => _to(context, '/tutorial/lesson-completion'),
     ),
+    '/trial/submit-answer': (context) => SubmitAnswerScreen(
+      onBack: () => _back(context),
+      // The popup arrows are the transitions the prototype records:
+      // Submit Answer -> Restart Tutorial / Lesson Completion.
+      onPrevHint: () => _to(context, '/tutorial/restart'),
+      onNextHint: () => _to(context, '/tutorial/lesson-completion'),
+      onHint: () => _pending(context, 'Подсказка'),
+    ),
+    '/tutorial/lesson-completion': (context) => LessonCompletionScreen(
+      onBack: () => _back(context),
+      onPrevHint: () => _to(context, '/trial/submit-answer'),
+      onNextHint: () => _to(context, '/trial/submit-answer'),
+    ),
+    '/tutorial/restart': (context) => RestartTutorialScreen(
+      onBack: () => _back(context),
+      onPrevHint: () => _to(context, '/trial/submit-answer'),
+      onNextHint: () => _to(context, '/trial/lesson-01'),
+    ),
+    '/loading': (context) => const LoadingScreen(),
+    '/loading/payment': (context) => const _PaymentLoadingRoute(),
+    '/popup/default': (context) => const InfoPopupPreview(),
+    '/tutorial/popup': (context) => const TutorialPopupPreview(),
     '/settings/security/verification': (context) => SecurityCodeScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onConfirm: () => _pending(context, 'Код принят'),
+      onBack: () => _back(context),
+      onConfirm: () {
+        _say(context, 'Код принят');
+        _back(context);
+      },
       onResend: () => _pending(context, 'Код отправлен повторно'),
     ),
     '/settings/security/email': (context) => EmailScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onConfirm: () => _pending(context, 'Смена email'),
+      onBack: () => _back(context),
+      // Settings / Security / Email -> Verification Code (prototype edge).
+      onConfirm: () => _to(context, '/settings/security/verification'),
     ),
     '/settings/security/password': (context) => PasswordScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onConfirm: () => _pending(context, 'Смена пароля'),
+      onBack: () => _back(context),
+      onConfirm: () => _to(context, '/settings/security/verification'),
     ),
     '/settings/security': (context) => SecurityScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onChangeEmail: () => _pending(context, 'Изменение email'),
-      onChangePassword: () => _pending(context, 'Изменение пароля'),
+      onBack: () => _back(context),
+      onChangeEmail: () => _to(context, '/settings/security/email'),
+      onChangePassword: () => _to(context, '/settings/security/password'),
     ),
     '/settings/subscription/completed': (context) => SubscriptionCompletedScreen(
-      onDone: () => _pending(context, 'Тариф активен'),
+      // Frame 300:4150 is a plan list, so a card tap returns to the home
+      // screen; the frame has no confirmation mark of its own.
+      onDone: () => _to(context, '/home'),
     ),
     '/settings/subscription/updated': (context) => PlanChangeNoticeScreen(
       upgrade: true,
-      onBack: () => Navigator.of(context).maybePop(),
-      onConfirm: () => _pending(context, 'Тариф обновлён'),
+      onBack: () => _back(context),
+      onConfirm: () => _to(context, '/home'),
     ),
     '/settings/subscription/upgrade': (context) => PlanChangeNoticeScreen(
       upgrade: true,
-      onBack: () => Navigator.of(context).maybePop(),
-      onConfirm: () => _pending(context, 'Переход на тариф'),
+      onBack: () => _back(context),
+      // Payment is an external WebPay page; the app waits on the loading frame.
+      onConfirm: () => _to(context, '/loading/payment'),
     ),
     '/settings/subscription/downgrade': (context) => PlanChangeNoticeScreen(
       upgrade: false,
-      onBack: () => Navigator.of(context).maybePop(),
-      onConfirm: () => _pending(context, 'Переход на тариф'),
+      onBack: () => _back(context),
+      onConfirm: () => _to(context, '/loading/payment'),
     ),
     '/settings/subscription/change': (context) => SubscriptionChangeScreen(
-      onPlanSelected: (plan) => _pending(context, 'Тариф: $plan'),
+      // 27 BYN plans are the current one; the 53 BYN plan is the upgrade path.
+      onPlanSelected: (plan) => _to(context, plan == 'Движение вперед'
+          ? '/settings/subscription/upgrade'
+          : '/settings/subscription/downgrade'),
     ),
     '/settings/subscription/payments': (context) => PaymentHistoryScreen(
-      onBack: () => Navigator.of(context).maybePop(),
+      onBack: () => _back(context),
       onHelp: () => _pending(context, 'Помощь'),
     ),
     '/settings/subscription': (context) => SubscriptionScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onChangePlan: () => _pending(context, 'Смена тарифа'),
-      onPaymentHistory: () => _pending(context, 'История платежей'),
+      onBack: () => _back(context),
+      onChangePlan: () => _to(context, '/settings/subscription/change'),
+      onPaymentHistory: () => _to(context, '/settings/subscription/payments'),
+      // The documentation wants a "cancel until [date]" confirmation, and the
+      // frames do not contain it (300:4150 is a plan list), so this step is
+      // recorded as a design gap instead of being invented.
       onCancel: () => _pending(context, 'Отмена подписки'),
     ),
     '/settings/difficulty': (context) => DifficultyScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onConfirm: () => _pending(context, 'Уровень выбран'),
+      onBack: () => _back(context),
+      onConfirm: () {
+        _say(context, 'Уровень изменён');
+        _back(context);
+      },
     ),
     '/settings/program': (context) => ProgramScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onChangeLevel: () => _pending(context, 'Смена уровня'),
+      onBack: () => _back(context),
+      onChangeLevel: () => _to(context, '/settings/difficulty'),
     ),
     '/settings/personal/edit': (context) => PersonalInfoScreen(
       editing: true,
-      onBack: () => Navigator.of(context).maybePop(),
-      onEdit: () => _pending(context, 'Сохранение'),
+      onBack: () => _back(context),
+      // Frame 183 -> "Данные обновлены": a toast, then back to the card view.
+      onEdit: () {
+        _say(context, 'Данные обновлены');
+        _back(context);
+      },
     ),
     '/settings/personal': (context) => PersonalInfoScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onEdit: () => _pending(context, 'Редактирование'),
+      onBack: () => _back(context),
+      onEdit: () => _to(context, '/settings/personal/edit'),
     ),
     '/settings': (context) => SettingsScreen(
-      onBack: () => Navigator.of(context).maybePop(),
-      onPersonalData: () => _pending(context, 'Личные данные'),
-      onProgram: () => _pending(context, 'Программа'),
-      onSecurity: () => _pending(context, 'Безопасность'),
-      onSubscription: () => _pending(context, 'Подписка'),
+      onBack: () => _back(context),
+      onPersonalData: () => _to(context, '/settings/personal'),
+      onProgram: () => _to(context, '/settings/program'),
+      onSecurity: () => _to(context, '/settings/security'),
+      onSubscription: () => _to(context, '/settings/subscription'),
     ),
-    '/home': (context) => HomeScreen(
-      onMenu: () => _pending(context, 'Меню'),
-      onBannerTap: () => _pending(context, 'Выбор тарифного плана'),
-      onTabChanged: (tab) => _pending(context, 'Раздел: ${tab.name}'),
-    ),
+    '/home': (context) => const _HomeRoute(),
   };
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'SayMo', debugShowCheckedModeBanner: false,
     theme: AppTheme.build(loadFonts: loadFonts),
+    // Frames are 390x844; on narrower phones the frame is scaled instead of
+    // clipped (see FigmaViewport).
+    builder: (context, child) => FigmaViewport(child: child ?? const SizedBox.shrink()),
     routes: _routes(),
+    navigatorObservers: navigatorObservers,
     home: Builder(builder: (context) => LaunchScreen(
-      onSignIn: () => Navigator.of(context).pushNamed('/sign-in'),
-      onTryFree: () => _pending(context, 'Пробный период'),
+      onSignIn: () => _to(context, '/sign-in'),
+      // No onboarding role frame exists (229:2661 is not drawn), so the free
+      // trial starts at its first exercise.
+      onTryFree: () => _to(context, '/trial/lesson-01'),
     )),
   );
+}
+
+/// The home tab switcher is a real control, not a callback stub.
+class _HomeRoute extends StatefulWidget {
+  const _HomeRoute();
+
+  @override
+  State<_HomeRoute> createState() => _HomeRouteState();
+}
+
+class _HomeRouteState extends State<_HomeRoute> {
+  HomeTab _tab = HomeTab.main;
+
+  @override
+  Widget build(BuildContext context) => HomeScreen(
+    tab: _tab,
+    onTabChanged: (tab) => setState(() => _tab = tab),
+    onMenu: () => _to(context, '/settings'),
+    onBannerTap: () => _to(context, '/settings/subscription/change'),
+    // 660:1549 marks lessons 1-3 as completed, 4 as active and 5 as future:
+    // the completed and future nodes answer with the documentation's message,
+    // the active one opens the lesson screen.
+    onLesson: (id) => switch (id) {
+      '1' || '2' || '3' =>
+        _say(context, 'Вы с этим уже справились'),
+      '4' => _to(context, '/trial/lesson-01'),
+      _ => _say(context, 'Этот урок откроется позже'),
+    },
+    onHelp: () => _pending(context, 'Подсказка'),
+  );
+}
+
+/// Loading / Payment: the prototype returns to the app after a timeout.
+class _PaymentLoadingRoute extends StatefulWidget {
+  const _PaymentLoadingRoute();
+
+  @override
+  State<_PaymentLoadingRoute> createState() => _PaymentLoadingRouteState();
+}
+
+class _PaymentLoadingRouteState extends State<_PaymentLoadingRoute> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(milliseconds: 2500), () {
+      if (mounted) {
+        Navigator.of(context).pushReplacementNamed('/settings/subscription/updated');
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const LoadingScreen(payment: true);
 }

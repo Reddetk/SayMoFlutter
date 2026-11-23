@@ -1,7 +1,7 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
-import '../../design_system/icons/app_icon.dart';
+import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/tutorial_popup.dart';
 import '../../design_system/typography/app_text.dart';
 import 'trial_lesson_screen.dart';
@@ -24,15 +24,7 @@ class LessonCompletionScreen extends StatelessWidget {
     backgroundColor: FigmaTokens.colorBackgroundPrimary,
     body: SingleChildScrollView(child: SizedBox(width: 390, height: 844,
       child: Stack(children: [
-      Positioned(left: 24, top: 32, child: Semantics(
-        button: true, label: 'Назад',
-        child: GestureDetector(
-          key: const Key('completion-back'),
-          onTap: onBack,
-          behavior: HitTestBehavior.opaque,
-          child: const AppIcon(AppIconKind.chevronLeft),
-        ),
-      )),
+      Positioned(left: 24, top: 32, child: BackChevron(buttonKey: const Key('completion-back'), onTap: onBack)),
       const Positioned(left: 24, top: 80, child: SizedBox(width: 342,
         child: AppText(lessonTitle, variant: AppTextVariant.h2))),
       const Positioned(left: 25, top: 165, child: SizedBox(width: 343,

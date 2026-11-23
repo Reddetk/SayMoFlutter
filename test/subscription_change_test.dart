@@ -21,15 +21,15 @@ void main() {
       (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: AppTheme.build(loadFonts: false),
-      home: Scaffold(
+      home: const Scaffold(
         body: Align(
           alignment: Alignment.topLeft,
           child: PlanCard(
             title: 'Шаг за шагом',
             price: '27 BYN',
             priceRub: '750 ₽',
-            features: const ['30 дней', '12  занятий'],
-            featureWidths: const [63, 185, 112, 120],
+            features: ['30 дней', '12  занятий'],
+            featureWidths: [63, 185, 112, 120],
           ),
         ),
       ),

@@ -39,8 +39,8 @@ class InfoBanner extends StatelessWidget {
             AppSpacing.xl, AppSpacing.md, AppSpacing.xs, AppSpacing.md),
         child: Row(children: [
           Expanded(child: AppText(text, variant: AppTextVariant.label,
-              tone: AppTextTone.inverse, maxLines: 1, softWrap: false,
-              overflow: TextOverflow.visible)),
+              tone: AppTextTone.inverse, maxLines: 2,
+              overflow: TextOverflow.ellipsis)),
           const SizedBox(width: 20),
           // Frame: the arrow instance is 29 wide holding the 42-wide icon frame
           // with a 12-wide glyph, so the glyph itself keeps its size.

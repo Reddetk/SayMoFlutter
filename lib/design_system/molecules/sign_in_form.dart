@@ -5,6 +5,7 @@ import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../buttons/app_button.dart';
 import '../inputs/app_text_field.dart';
+import 'password_field.dart';
 import 'text_link.dart';
 
 /// Sign-in form: email, password, "forgot password" and the two actions.
@@ -31,10 +32,8 @@ class SignInForm extends StatefulWidget {
 }
 
 class _SignInFormState extends State<SignInForm> {
-  bool _obscured = true;
-
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) => AutofillGroup(child: Column(
     mainAxisSize: MainAxisSize.min,
     children: [
       SizedBox(width: _formWidth, child: Column(
@@ -47,6 +46,7 @@ class _SignInFormState extends State<SignInForm> {
             errorText: widget.emailError,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.username, AutofillHints.email],
             suffix: SvgPicture.asset(
               'assets/icons/message_alt_fill.svg',
               width: _trailingSize, height: _trailingSize,
@@ -55,18 +55,13 @@ class _SignInFormState extends State<SignInForm> {
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          AppTextField(
+          PasswordField(
             controller: widget.passwordController,
             onChanged: widget.onPasswordChanged,
             onSubmitted: (_) => widget.onSubmit?.call(),
             hintText: SignInForm.passwordHint,
             errorText: widget.passwordError,
-            obscureText: _obscured,
-            textInputAction: TextInputAction.done,
-            suffix: _PasswordVisibilityToggle(
-              obscured: _obscured,
-              onPressed: () => setState(() => _obscured = !_obscured),
-            ),
+            autofillHints: const [AutofillHints.password],
           ),
           const SizedBox(height: AppSpacing.ml),
           // Frame 227:1974: the link is a 31 px text line aligned to the form's
@@ -87,34 +82,9 @@ class _SignInFormState extends State<SignInForm> {
         ),
       ]),
     ],
-  );
+  ));
 
   // Frame 227:1974: form column 290 inside the 318 content column.
   static const double _formWidth = 290;
   static const double _trailingSize = 24;
-}
-
-/// Eye toggle. The design uses Material's `visibility_off` glyph (instance
-/// `visibility_off` in 227:1974); the SVG export for it does not exist yet, so
-/// the glyph comes from Material Icons at the exported 24x24 frame.
-class _PasswordVisibilityToggle extends StatelessWidget {
-  const _PasswordVisibilityToggle({required this.obscured, required this.onPressed});
-  final bool obscured;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    key: const Key('password-visibility'),
-    button: true,
-    label: obscured ? 'Показать пароль' : 'Скрыть пароль',
-    onTap: onPressed,
-    child: GestureDetector(
-      onTap: onPressed,
-      behavior: HitTestBehavior.opaque,
-      child: SizedBox(width: 24, height: 24, child: Center(child: Icon(
-        obscured ? Icons.visibility_off : Icons.visibility,
-        size: 24, color: FigmaTokens.colorTextSecondary,
-      ))),
-    ),
-  );
 }

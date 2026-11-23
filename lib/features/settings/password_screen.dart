@@ -1,9 +1,9 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../design_system/icons/app_icon.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
-import '../../design_system/icons/app_icon.dart';
 import '../../design_system/molecules/password_field.dart';
 import '../../design_system/typography/app_text.dart';
 
@@ -72,13 +72,16 @@ class PasswordScreen extends StatelessWidget {
               maxLines: 3))),
         Positioned(left: _fieldLeft, top: _fieldTop, child: Column(children: [
           SizedBox(width: _fieldWidth, child: PasswordField(
-            hintText: oldHint, onChanged: onOldChanged)),
+            hintText: oldHint, onChanged: onOldChanged,
+            autofillHints: const [AutofillHints.password])),
           const SizedBox(height: _fieldGap),
           SizedBox(width: _fieldWidth, child: PasswordField(
-            hintText: newHint, onChanged: onNewChanged)),
+            hintText: newHint, onChanged: onNewChanged,
+            autofillHints: const [AutofillHints.newPassword])),
           const SizedBox(height: _fieldGap),
           SizedBox(width: _fieldWidth, child: PasswordField(
             hintText: newHint, onChanged: onRepeatChanged,
+            autofillHints: const [AutofillHints.newPassword],
             onSubmitted: (_) => onConfirm?.call())),
         ])),
         Positioned(left: _buttonLeft, top: _buttonTop,

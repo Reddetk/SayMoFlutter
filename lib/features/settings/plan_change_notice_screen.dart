@@ -1,9 +1,9 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../design_system/icons/app_icon.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
-import '../../design_system/icons/app_icon.dart';
 import '../../design_system/typography/app_text.dart';
 
 /// Frames 519:3572 (upgrade) and 519:3600 (downgrade): the same screen with a

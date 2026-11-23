@@ -26,7 +26,7 @@ void main() {
   testWidgets('input card: 304x139 accent box with a 272x51 white field', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: AppTheme.build(loadFonts: false),
-      home: Scaffold(body: Center(child: SettingsInputCard(
+      home: const Scaffold(body: Center(child: SettingsInputCard(
           label: 'Имя', value: 'Иван'))),
     ));
     expect(tester.getSize(find.byType(SettingsInputCard)), const Size(304, 139));

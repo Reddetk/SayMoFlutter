@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
-import '../../design_system/icons/app_icon.dart';
+import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/reset_password_form.dart';
 import '../../design_system/typography/app_text.dart';
 
@@ -53,15 +53,7 @@ class ResetPasswordScreen extends StatelessWidget {
               ),
             )),
           )),
-          Positioned(left: _backLeft, top: _backTop, child: Semantics(
-            button: true, label: 'Назад',
-            child: GestureDetector(
-              key: const Key('reset-back'),
-              onTap: onBack,
-              behavior: HitTestBehavior.opaque,
-              child: const AppIcon(AppIconKind.chevronLeft),
-            ),
-          )),
+          Positioned(left: _backLeft, top: _backTop, child: BackChevron(buttonKey: const Key('reset-back'), onTap: onBack)),
         ]);
       }),
     ),
