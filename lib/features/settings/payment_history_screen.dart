@@ -15,6 +15,9 @@ class PaymentHistoryScreen extends StatelessWidget {
   static const title = 'История платежей';
   static const helpNote =
       'Чтобы отвязать карту - свяжитесь с администратором';
+  /// The last number is the exported status x for that row.
+  static const statusLefts = [192.0, 176.0, 231.0, 176.0, 176.0];
+
   static const rows = <List<String>>[
     ['01/05/2026', 'Шаг за шагом', '27 BYN', 'В обработке'],
     ['01/04/2026', 'Шаг за шагом', '27 BYN', 'Подтвержден'],
@@ -65,7 +68,8 @@ class PaymentHistoryScreen extends StatelessWidget {
             for (var i = 0; i < rows.length; i++) ...[
               if (i > 0) const SizedBox(height: 8),
               PaymentRow(date: rows[i][0], plan: rows[i][1],
-                  price: rows[i][2], status: rows[i][3]),
+                  price: rows[i][2], status: rows[i][3],
+                  statusLeft: statusLefts[i]),
             ],
             const SizedBox(height: 160),
           ])),

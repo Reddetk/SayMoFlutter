@@ -33,6 +33,15 @@ void main() {
     expect(at('В обработке'), const Offset(180, 96));
   });
 
+  testWidgets('screen uses the exported status x per row', (tester) async {
+    await pumpScreen(tester, const PaymentHistoryScreen());
+    final statuses = find.text('Подтвержден');
+    // The card starts at x=12, so the exported offsets land at +12.
+    expect(tester.getRect(statuses.at(0)).left, 188);
+    expect(tester.getRect(statuses.at(1)).left, 188);
+    expect(tester.getRect(find.text('Отклонен')).left, 243);
+  });
+
   testWidgets('screen: header, five rows and the exported texts', (tester) async {
     await pumpScreen(tester, const PaymentHistoryScreen());
     expect(find.text('История платежей'), findsOneWidget);
