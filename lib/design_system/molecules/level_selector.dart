@@ -6,7 +6,8 @@ import '../typography/app_text.dart';
 
 /// Difficulty picker: an accent card with a label and three white options.
 ///
-/// Frame 509:3084: 300x298, radius 4, padding 16, label 24/32, options 270x54
+/// Frame 509:3084: 300x298, radius 20 (604:1221), padding 16, label 24/32,
+/// options 270x54
 /// with 24 between them. The frame has no selected variant, so none is drawn.
 class LevelSelector extends StatelessWidget {
   const LevelSelector({super.key, required this.options, this.selected,
@@ -27,7 +28,7 @@ class LevelSelector extends StatelessWidget {
     width: width,
     decoration: BoxDecoration(
       color: FigmaTokens.colorBrandSecondary,
-      borderRadius: BorderRadius.circular(FigmaTokens.radiusSm),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
     ),
     padding: const EdgeInsets.all(AppSpacing.md),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start,

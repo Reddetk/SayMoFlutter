@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../typography/app_text.dart';
@@ -58,18 +60,54 @@ class LessonMapBody extends StatefulWidget {
   final ValueChanged<String>? onLesson;
   final VoidCallback? onHelp;
 
+  /// How far the sheet follows the finger before it starts resisting.
+  static const panLimit = 40.0;
+  /// Hard stop of the rubber band.
+  static const panMax = 64.0;
+
   @override
   State<LessonMapBody> createState() => _LessonMapBodyState();
 }
 
-class _LessonMapBodyState extends State<LessonMapBody> {
+class _LessonMapBodyState extends State<LessonMapBody>
+    with SingleTickerProviderStateMixin {
   final GlobalKey<LessonRouteState> _routeKey = GlobalKey<LessonRouteState>();
   double _originX = 0;
   bool _moving = false;
 
+  /// The map is one sheet: a drag moves the road, the circles, the heading and
+  /// the help button together, then the sheet eases back to the frame layout.
+  double _raw = 0;
+  double _pan = 0;
+  double _panAtRelease = 0;
+  late final AnimationController _settle = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 260));
+
+  /// How far the sheet follows the finger before it starts resisting.
+  static const panLimit = LessonMapBody.panLimit;
+  /// Hard stop of the rubber band.
+  static const panMax = LessonMapBody.panMax;
+
+  @override
+  void initState() {
+    super.initState();
+    _settle.addListener(() {
+      setState(() => _pan = _panAtRelease * (1 - _settle.value));
+    });
+  }
+
+  @override
+  void dispose() {
+    _settle.dispose();
+    super.dispose();
+  }
+
   void _down(PointerDownEvent event) {
     _originX = event.position.dx;
     _moving = false;
+    _settle.stop();
+    // A new touch continues from where the sheet currently stands.
+    _raw = _pan;
   }
 
   void _move(PointerMoveEvent event) {
@@ -77,11 +115,32 @@ class _LessonMapBodyState extends State<LessonMapBody> {
     _moving = true;
     _routeKey.currentState?.beginDrag();
     _routeKey.currentState?.dragBy(event.delta.dx);
+    setState(() {
+      _raw += event.delta.dx;
+      _pan = _rubber(_raw);
+    });
+  }
+
+  /// Follows the finger up to [panLimit], then gives only a third of the rest.
+  static double _rubber(double raw) {
+    final sign = raw.isNegative ? -1.0 : 1.0;
+    final distance = raw.abs();
+    if (distance <= panLimit) return raw;
+    final eased = panLimit + (distance - panLimit) / 3;
+    return sign * math.min(eased, panMax);
   }
 
   void _end([PointerEvent? _]) {
     if (_moving) _routeKey.currentState?.endDrag();
     _moving = false;
+    if (_pan == 0) return;
+    _panAtRelease = _pan;
+    _settle
+      ..value = 0
+      ..animateTo(1, curve: Curves.easeOutCubic).whenCompleteOrCancel(() {
+        if (mounted) setState(() => _pan = 0);
+      });
+    _raw = 0;
   }
 
   @override
@@ -94,7 +153,10 @@ class _LessonMapBodyState extends State<LessonMapBody> {
       onPointerMove: _move,
       onPointerUp: _end,
       onPointerCancel: _end,
-      child: ClipRect(child: Stack(clipBehavior: Clip.hardEdge, children: [
+      child: ClipRect(child: Transform.translate(
+        key: const Key('lesson-map-sheet'),
+        offset: Offset(_pan, 0),
+        child: Stack(clipBehavior: Clip.hardEdge, children: [
         Positioned.fill(child: LessonRoute(key: _routeKey, stops: widget.stops)),
         const Positioned(left: 22, top: LessonMap.headingTop,
           child: AppText('Занятия', variant: AppTextVariant.h2,
@@ -118,7 +180,7 @@ class _LessonMapBodyState extends State<LessonMapBody> {
           child: LessonNode(kind: LessonKind.locked, number: '5',
               label: 'Это занятие откроется через Х дней',
               onTap: () => widget.onLesson?.call('5'))),
-      ])),
+      ]))),
     ),
   );
 }

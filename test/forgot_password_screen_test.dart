@@ -56,7 +56,9 @@ void main() {
   testWidgets('gradient and back match the other auth frames', (tester) async {
     var backs = 0;
     await pumpScreen(tester, ForgotPasswordScreen(onBack: () => backs++));
-    final box = tester.widget<DecoratedBox>(find.byKey(const Key('forgot-background')));
+    final box = tester.widget<DecoratedBox>(find.descendant(
+        of: find.byKey(const Key('forgot-background')),
+        matching: find.byType(DecoratedBox)).first);
     final gradient = (box.decoration as BoxDecoration).gradient! as LinearGradient;
     expect(gradient.colors,
         [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface]);

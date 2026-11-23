@@ -93,6 +93,9 @@ class _AppTextFieldState extends State<AppTextField> {
           keyboardType: widget.keyboardType, textInputAction: widget.textInputAction,
           inputFormatters: widget.inputFormatters,
           maxLines: 1, style: valueStyle,
+          // Frame 227:2013 draws the masked value as eight U+25CF bullets at
+          // 18 px; Material's default U+2022 dot is half that size.
+          obscuringCharacter: '●',
           textAlign: AppInputPolicy.textAlignFor(widget.kind),
           cursorColor: FigmaTokens.colorBorderFocus,
           decoration: InputDecoration.collapsed(

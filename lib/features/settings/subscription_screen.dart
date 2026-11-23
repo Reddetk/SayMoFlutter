@@ -5,6 +5,7 @@ import '../../design_system/molecules/settings_header.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/foundation/glow_pulse.dart';
 import '../../design_system/typography/app_text.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 519:3161, 390 x 844.
 ///
@@ -42,14 +43,7 @@ class SubscriptionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('subscription-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: SingleChildScrollView(child: SizedBox(
+    body: AppBackground(key: const Key('subscription-background'), child: SingleChildScrollView(child: SizedBox(
         height: 844,
         child: Stack(children: [
           Positioned(left: _left, top: _top, child: SizedBox(width: _width,
@@ -100,8 +94,7 @@ class SubscriptionScreen extends StatelessWidget {
             _Option(label: cancel, onTap: onCancel),
           ])),
         ]),
-      )),
-    ),
+      ))),
   );
 }
 

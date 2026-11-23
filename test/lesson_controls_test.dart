@@ -22,13 +22,14 @@ Future<void> pumpScreen(WidgetTester tester, Widget screen) async {
 void main() {
   testWidgets('lesson 01 carries hint and attach at the frame offsets', (tester) async {
     await pumpScreen(tester, const TrialLessonScreen(
-        number: 'Занятие №1', body: TrialLessonScreen.taskOne));
+        number: 'Занятие №1', runs: trialLessonOne));
     final hint = tester.getRect(find.byType(LessonHintButton));
     expect(hint.topLeft, const Offset(322, 32));
     expect(hint.size, const Size(44, 44));
     final attach = tester.getRect(find.byType(LessonAttachButton));
     expect(attach.topLeft, const Offset(305, 762));
-    expect(attach.size, const Size(67, 67));
+    // Frame 531:1210 is 67 wide and 65 tall.
+    expect(attach.size, const Size(67, 65));
   });
 
   testWidgets('the creative screen has the hint but no attach', (tester) async {
@@ -47,7 +48,7 @@ void main() {
   testWidgets('both controls report taps', (tester) async {
     var hint = 0, attach = 0;
     await pumpScreen(tester, TrialLessonScreen(
-        number: 'Занятие №1', body: TrialLessonScreen.taskOne,
+        number: 'Занятие №1', runs: trialLessonOne,
         onHint: () => hint++, onAttach: () => attach++));
     await tester.tap(find.byKey(const Key('lesson-hint')));
     await tester.tap(find.byKey(const Key('lesson-attach')));

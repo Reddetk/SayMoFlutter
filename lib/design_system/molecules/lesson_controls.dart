@@ -1,17 +1,17 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../icons/app_icon.dart';
+import '../typography/app_text.dart';
 import 'back_chevron.dart';
 
-/// The two header controls the Trial frames export but Figma will not give us.
+/// The two header controls of the Trial frames: `Button/Lightbulb`
+/// (531:1214, 44x44 at 322/32) and `Button/Attach` (531:1210, 67x65 circle at
+/// 305/762).
 ///
-/// `Button/Lightbulb` (531:1214, 44x44 at 322/32) and `Button/Attach`
-/// (531:1210, 67x65 circle at 305/762) cannot be exported: both node ids and a
-/// name walk return null in the live file (see docs/qa/icon-export-gap.md), and
-/// their parent frames are not reachable either, so no raster crop is possible.
-///
-/// The glyphs below are Material's closest equivalents, drawn at the exported
-/// frames as a documented substitution until the plugin export happens.
+/// Both glyphs are the file's own SVGs, exported through the plugin console
+/// (`node.exportAsync`), so no shape is substituted.
 class LessonHintButton extends StatelessWidget {
   const LessonHintButton({super.key, this.onTap});
   final VoidCallback? onTap;
@@ -25,31 +25,60 @@ class LessonHintButton extends StatelessWidget {
       key: const Key('lesson-hint'),
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: const SizedBox(width: size, height: size, child: Icon(
-        Icons.lightbulb_outline, size: size, color: FigmaTokens.colorTextPrimary)),
+      child: const SizedBox(width: size, height: size,
+        child: AppIcon(AppIconKind.lightbulb, size: size,
+            tone: AppIconTone.accent)),
     ),
   );
 }
 
 class LessonAttachButton extends StatelessWidget {
-  const LessonAttachButton({super.key, this.onTap});
+  const LessonAttachButton({super.key, this.onTap, this.expanded = false,
+      this.buttonKey = const Key('lesson-attach')});
   final VoidCallback? onTap;
+  /// The lesson page uses `lesson-attach`; the walkthrough overlay draws a
+  /// second, non-interactive copy and needs its own key.
+  final Key buttonKey;
 
-  static const size = 67.0;
+  /// True once the answer is attached: the 67x65 clip grows into the 246x56
+  /// "Занятие выполнено" action of frames 509:911 / 509:755. The frame has no
+  /// expanded variant of `Button/Attach`, so the geometry is the exported wide
+  /// button, anchored to the clip's right edge.
+  final bool expanded;
+
+  static const width = 67.0;
+  static const height = 65.0;
+  static const expandedWidth = 246.0;
+  static const expandedHeight = 56.0;
+  static const doneLabel = 'Занятие выполнено';
+  /// The morph of the clip into the action, and back.
+  static const morph = Duration(milliseconds: 220);
 
   @override
   Widget build(BuildContext context) => Semantics(
-    button: true, label: 'Прикрепить фото',
+    button: true, label: expanded ? doneLabel : 'Прикрепить фото',
     child: GestureDetector(
-      key: const Key('lesson-attach'),
+      key: buttonKey,
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: Container(
-        width: size, height: size,
-        decoration: const BoxDecoration(
-          color: FigmaTokens.colorButtonBgDefault, shape: BoxShape.circle),
-        child: const Center(child: Icon(Icons.attach_file,
-            size: 32, color: FigmaTokens.colorButtonText)),
+      child: AnimatedContainer(
+        duration: morph, curve: Curves.easeOutCubic,
+        width: expanded ? expandedWidth : width,
+        height: expanded ? expandedHeight : height,
+        decoration: BoxDecoration(
+          color: FigmaTokens.colorButtonBgDefault,
+          borderRadius: BorderRadius.circular(
+              expanded ? AppRadius.control : FigmaTokens.radiusFull),
+        ),
+        child: Center(child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 140),
+          child: expanded
+              ? const AppText(doneLabel, key: Key('lesson-attach-done'),
+                  variant: AppTextVariant.label, tone: AppTextTone.inverse,
+                  maxLines: 1)
+              : const AppIcon(AppIconKind.paperClip, size: 62,
+                  tone: AppIconTone.inverse),
+        )),
       ),
     ),
   );

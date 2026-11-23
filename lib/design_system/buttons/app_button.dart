@@ -11,24 +11,31 @@ export 'app_button_policy.dart' show AppButtonVariant;
 class AppButton extends StatelessWidget {
   const AppButton({super.key, required this.label, required this.onPressed,
     this.variant = AppButtonVariant.primary, this.isLoading = false,
-    this.fullWidth = false, this.showShadow = true, this.focusNode});
+    this.fullWidth = false, this.showShadow = true, this.focusNode,
+    this.height = AppControlSize.buttonHeight, this.maxLines = 1});
   /// Named geometry preset; backward-compatible with inverse + showShadow:false.
   const AppButton.inverseLaunch({super.key, required this.label, required this.onPressed,
     this.isLoading = false, this.fullWidth = false, this.focusNode})
-      : variant = AppButtonVariant.inverse, showShadow = false;
+      : variant = AppButtonVariant.inverse, showShadow = false,
+        height = AppControlSize.buttonHeight, maxLines = 1;
   final String label;
   final VoidCallback? onPressed;
   final AppButtonVariant variant;
   final bool isLoading, fullWidth, showShadow;
   final FocusNode? focusNode;
+  /// Frame 604:1740 has a 144x80 two-line action, so the height is a parameter.
+  final double height;
+  /// 2 for the two-line action above; every other button is a single line.
+  final int maxLines;
 
   AppControlState _state(Set<WidgetState> states) => AppControlState.resolve(states, isLoading: isLoading);
 
   /// Buttons in this design are a single line of 18/24 text: a wrapped label
   /// would break the exported 56 px height, so the text overflows instead of
   /// wrapping (frame 227:1974 puts 258 px of text in a 254 px content box).
+  /// The plan-change action is the one exported two-line button.
   Text _label(String text) => Text(text, textAlign: TextAlign.center,
-      maxLines: 1, softWrap: false, overflow: TextOverflow.visible);
+      maxLines: maxLines, softWrap: maxLines > 1, overflow: TextOverflow.visible);
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -46,7 +53,7 @@ class AppButton extends StatelessWidget {
           foregroundColor: WidgetStateProperty.resolveWith((s) => AppButtonPolicy.palette(variant, _state(s)).foreground),
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
           textStyle: WidgetStatePropertyAll(AppTypography.label),
-          minimumSize: const WidgetStatePropertyAll(Size(0, AppControlSize.buttonHeight)),
+          minimumSize: WidgetStatePropertyAll(Size(0, height)),
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(
             horizontal: AppControlSize.buttonPaddingH, vertical: AppControlSize.buttonPaddingV)),
           shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.control))),

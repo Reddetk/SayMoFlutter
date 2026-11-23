@@ -1,10 +1,10 @@
 # Экраны SayMo
 
-Снимки всех 36 маршрутов приложения и 34 фреймов Figma для
+Снимки всех 44 маршрутов приложения и 38 фреймов Figma для
 сравнения. Приложение — слева, макет — справа; клик открывает картинку в полном
 размере.
 
-Обновлено: 2026-11-23 12:21 UTC, коммит `0762386`.
+Обновлено: 2026-11-23 20:32 UTC, коммит `ac97070`.
 
 Каждый коммит, меняющий `lib/` или `assets/`, пересобирает эти снимки
 (GitHub Actions, `.github/workflows/screens.yml`), поэтому историю изменений
@@ -39,9 +39,15 @@ node tool/screens/gallery.mjs
 | Экран | Приложение | Figma |
 |---|---|---|
 | Главная<br><code>/home</code> | <a href="app/home.png"><img src="app/home.png" width="240" alt="Главная"></a> | <a href="figma/home-new-user.png"><img src="figma/home-new-user.png" width="240" alt="Главная (Figma)"></a> |
+| Главная: тариф завершен<br><code>/home/expired</code> | <a href="app/home-expired.png"><img src="app/home-expired.png" width="240" alt="Главная: тариф завершен"></a> | <a href="figma/home-expired.png"><img src="figma/home-expired.png" width="240" alt="Главная: тариф завершен (Figma)"></a> |
+| Выбор тарифа<br><code>/subscription</code> | <a href="app/subscription-choise.png"><img src="app/subscription-choise.png" width="240" alt="Выбор тарифа"></a> | <a href="figma/subscription-choise.png"><img src="figma/subscription-choise.png" width="240" alt="Выбор тарифа (Figma)"></a> |
 | Пробный урок 1<br><code>/trial/lesson-01</code> | <a href="app/trial-lesson-01.png"><img src="app/trial-lesson-01.png" width="240" alt="Пробный урок 1"></a> | <a href="figma/trial-lesson-01.png"><img src="figma/trial-lesson-01.png" width="240" alt="Пробный урок 1 (Figma)"></a> |
+| Урок 1: подсказка<br><code>/trial/lesson-01</code> | <a href="app/trial-lesson-hint.png"><img src="app/trial-lesson-hint.png" width="240" alt="Урок 1: подсказка"></a> | — |
+| Урок 1: лист с фото<br><code>/trial/lesson-01</code> | <a href="app/trial-attach-popup.png"><img src="app/trial-attach-popup.png" width="240" alt="Урок 1: лист с фото"></a> | <a href="figma/trial-attach-popup.png"><img src="figma/trial-attach-popup.png" width="240" alt="Урок 1: лист с фото (Figma)"></a> |
+| Урок 1: задание выполнено<br><code>/trial/lesson-01</code> | <a href="app/trial-lesson-done.png"><img src="app/trial-lesson-done.png" width="240" alt="Урок 1: задание выполнено"></a> | — |
 | Пробный урок 2<br><code>/trial/lesson-02</code> | <a href="app/trial-lesson-02.png"><img src="app/trial-lesson-02.png" width="240" alt="Пробный урок 2"></a> | <a href="figma/trial-lesson-02.png"><img src="figma/trial-lesson-02.png" width="240" alt="Пробный урок 2 (Figma)"></a> |
 | Пробный урок 3<br><code>/trial/lesson-03</code> | <a href="app/trial-lesson-03.png"><img src="app/trial-lesson-03.png" width="240" alt="Пробный урок 3"></a> | <a href="figma/trial-lesson-03.png"><img src="figma/trial-lesson-03.png" width="240" alt="Пробный урок 3 (Figma)"></a> |
+| Урок 3: пробы закончились<br><code>/trial/lesson-03</code> | <a href="app/trial-finished-popup.png"><img src="app/trial-finished-popup.png" width="240" alt="Урок 3: пробы закончились"></a> | <a href="figma/trial-finished-popup.png"><img src="figma/trial-finished-popup.png" width="240" alt="Урок 3: пробы закончились (Figma)"></a> |
 | Оценка сложности<br><code>/trial/difficulty</code> | <a href="app/trial-difficulty.png"><img src="app/trial-difficulty.png" width="240" alt="Оценка сложности"></a> | <a href="figma/trial-difficulty.png"><img src="figma/trial-difficulty.png" width="240" alt="Оценка сложности (Figma)"></a> |
 | Отправка ответа<br><code>/trial/submit-answer</code> | <a href="app/trial-submit-answer.png"><img src="app/trial-submit-answer.png" width="240" alt="Отправка ответа"></a> | <a href="figma/trial-submit-answer.png"><img src="figma/trial-submit-answer.png" width="240" alt="Отправка ответа (Figma)"></a> |
 | Урок выполнен<br><code>/tutorial/lesson-completion</code> | <a href="app/tutorial-lesson-completion.png"><img src="app/tutorial-lesson-completion.png" width="240" alt="Урок выполнен"></a> | <a href="figma/tutorial-lesson-completion.png"><img src="figma/tutorial-lesson-completion.png" width="240" alt="Урок выполнен (Figma)"></a> |
@@ -67,7 +73,9 @@ node tool/screens/gallery.mjs
 | Переход на тариф дороже<br><code>/settings/subscription/upgrade</code> | <a href="app/settings-subscription-upgrade.png"><img src="app/settings-subscription-upgrade.png" width="240" alt="Переход на тариф дороже"></a> | <a href="figma/settings-subscription-upgrade.png"><img src="figma/settings-subscription-upgrade.png" width="240" alt="Переход на тариф дороже (Figma)"></a> |
 | Переход на тариф дешевле<br><code>/settings/subscription/downgrade</code> | <a href="app/settings-subscription-downgrade.png"><img src="app/settings-subscription-downgrade.png" width="240" alt="Переход на тариф дешевле"></a> | <a href="figma/settings-subscription-downgrade.png"><img src="figma/settings-subscription-downgrade.png" width="240" alt="Переход на тариф дешевле (Figma)"></a> |
 | Тариф оформлен<br><code>/settings/subscription/completed</code> | <a href="app/settings-subscription-completed.png"><img src="app/settings-subscription-completed.png" width="240" alt="Тариф оформлен"></a> | <a href="figma/settings-subscription-completed.png"><img src="figma/settings-subscription-completed.png" width="240" alt="Тариф оформлен (Figma)"></a> |
+| Тариф оформлен: попап<br><code>/settings/subscription/completed</code> | <a href="app/settings-subscription-activated.png"><img src="app/settings-subscription-activated.png" width="240" alt="Тариф оформлен: попап"></a> | — |
 | Тариф обновлён<br><code>/settings/subscription/updated</code> | <a href="app/settings-subscription-updated.png"><img src="app/settings-subscription-updated.png" width="240" alt="Тариф обновлён"></a> | <a href="figma/settings-subscription-updated.png"><img src="figma/settings-subscription-updated.png" width="240" alt="Тариф обновлён (Figma)"></a> |
+| Тариф обновлён: попап<br><code>/settings/subscription/updated</code> | <a href="app/settings-subscription-changed.png"><img src="app/settings-subscription-changed.png" width="240" alt="Тариф обновлён: попап"></a> | — |
 
 ## Состояния
 

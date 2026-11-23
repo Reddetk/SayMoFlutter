@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/home_header.dart';
-import '../../design_system/molecules/glass_bar.dart';
 import '../../design_system/molecules/info_banner.dart';
 import '../../design_system/molecules/lesson_map.dart';
 import '../../design_system/molecules/screen_switcher.dart';
 import '../../design_system/molecules/stat_chip.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Home, stage 1 of frame 660:1549 (390x844): header, tab switcher, tariff
 /// banner and the two counters.
@@ -17,15 +17,19 @@ import '../../design_system/molecules/stat_chip.dart';
 /// and is tracked in docs/plans/home-new-user.md.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, this.tab = HomeTab.main, this.onMenu,
-      this.onTabChanged, this.onBannerTap, this.onLesson, this.onHelp});
+      this.onTabChanged, this.onBannerTap, this.onLesson, this.onHelp,
+      this.expired = false});
   final HomeTab tab;
   final VoidCallback? onMenu;
   final ValueChanged<HomeTab>? onTabChanged;
   final VoidCallback? onBannerTap;
   final ValueChanged<String>? onLesson;
   final VoidCallback? onHelp;
+  /// Frame 660:1364: the same screen with the expired-subscription banner.
+  final bool expired;
 
   static const bannerText = 'Чтобы начать заниматься, \nвыберите тарифный план';
+  static const expiredBannerText = 'Ваш тариф завершен.\nПродолжите занятия';
 
   static const _contentTop = 30.0;
   static const _maxWidth = 390.0;
@@ -35,14 +39,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('home-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: LayoutBuilder(builder: (context, viewport) {
+    body: AppBackground(key: const Key('home-background'), child: LayoutBuilder(builder: (context, viewport) {
         return SingleChildScrollView(child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: viewport.maxHeight),
           child: Align(alignment: Alignment.topCenter, child: Padding(
@@ -60,7 +57,8 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: _logoToSwitcher),
                 ScreenSwitcher(selected: tab, onChanged: onTabChanged),
                 const SizedBox(height: _headerToBanner),
-                InfoBanner(text: bannerText, onTap: onBannerTap),
+                InfoBanner(text: expired ? expiredBannerText : bannerText,
+                    maxLines: 2, onTap: onBannerTap),
                 const SizedBox(height: _bannerToStats),
                 const Wrap(alignment: WrapAlignment.center, spacing: AppSpacing.xxxl,
                   runSpacing: AppSpacing.md, children: [
@@ -74,13 +72,10 @@ class HomeScreen extends StatelessWidget {
                 // Frame 660:1549: the art layer is absolute, top 475.
                 Positioned(left: 0, top: LessonMap.top - _contentTop,
                   child: LessonMap(onLesson: onLesson, onHelp: onHelp)),
-                // Frame 660:1634: glass strip over the banner, 18/305.
-                const Positioned(left: 18, top: 275, child: GlassBar()),
               ])),
             ),
           )),
         ));
-      }),
-    ),
+      })),
   );
 }

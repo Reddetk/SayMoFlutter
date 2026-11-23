@@ -1,39 +1,61 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
-import '../../design_system/molecules/back_chevron.dart';
+import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/molecules/tutorial_popup.dart';
-import '../../design_system/typography/app_text.dart';
+import 'lesson_hints.dart';
 import 'trial_lesson_screen.dart';
 
 /// Final Figma frame 485:6878, 390 x 844.
 ///
-/// The lesson-01 text plus the coach mark in its smaller exported form:
-/// 319x136 at 36/354 with the text at 56/386 and chevrons at 56/412 and 293/400.
-class LessonCompletionScreen extends StatelessWidget {
-  const LessonCompletionScreen({super.key, this.onBack, this.onPrevHint,
-      this.onNextHint});
-  final VoidCallback? onBack, onPrevHint, onNextHint;
+/// The lesson page under the same 50% scrim as the other coach marks, the
+/// 319x136 popup at 36/354 with a single right arrow (the frame hides the left
+/// one) and the paperclip at 305/762 above the scrim.
+class LessonCompletionScreen extends StatefulWidget {
+  const LessonCompletionScreen({super.key, this.onBack, this.onHint,
+      this.onNextHint, this.onAttach});
+  final VoidCallback? onBack, onHint, onNextHint, onAttach;
 
   static const lessonTitle = 'Занятие №1';
   static const popupText =
       'Просмотрите занятие, выполните задания, записав ответы на бумаге';
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: FigmaTokens.colorBackgroundPrimary,
-    body: SingleChildScrollView(child: SizedBox(width: 390, height: 844,
-      child: Stack(children: [
-      Positioned(left: 24, top: 32, child: BackChevron(buttonKey: const Key('completion-back'), onTap: onBack)),
-      const Positioned(left: 24, top: 80, child: SizedBox(width: 342,
-        child: AppText(lessonTitle, variant: AppTextVariant.h2))),
-      const Positioned(left: 25, top: 165, child: SizedBox(width: 343,
-        child: AppText(TrialLessonScreen.taskOne, variant: AppTextVariant.body))),
+  State<LessonCompletionScreen> createState() =>
+      _LessonCompletionScreenState();
+}
+
+class _LessonCompletionScreenState extends State<LessonCompletionScreen> {
+  bool _hintOpen = false;
+
+  void _openHint() {
+    if (widget.onHint != null) {
+      widget.onHint!();
+      return;
+    }
+    setState(() => _hintOpen = true);
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(children: [
+    TrialLessonPage(title: LessonCompletionScreen.lessonTitle,
+        runs: trialLessonOne, bodyTop: 165, onBack: widget.onBack,
+        onHint: _openHint, showAttach: false),
+    if (!_hintOpen) ...[
+      Positioned(left: -8, top: 0, child: IgnorePointer(child: Container(
+        key: const Key('completion-scrim'),
+        width: 406, height: 844,
+        color: FigmaTokens.colorStateLocked.withValues(alpha: 0.5),
+      ))),
       Positioned(left: 36, top: 354, child: TutorialPopup(
-        text: popupText, width: 319, height: 136,
+        text: LessonCompletionScreen.popupText, width: 319, height: 136,
         textLeft: 20, textTop: 32, textWidth: 221,
-        prevLeft: 20, nextLeft: 257, buttonTop: 58, nextTop: 46,
-        onPrev: onPrevHint, onNext: onNextHint)),
-    ]))),
-  );
+        nextLeft: 257, buttonTop: 58, nextTop: 46,
+        showPrev: false, onNext: widget.onNextHint)),
+      Positioned(left: 305, top: 762,
+        child: LessonAttachButton(onTap: widget.onAttach)),
+    ],
+    if (_hintOpen) LessonHintOverlay(
+        onClose: () => setState(() => _hintOpen = false)),
+  ]);
 }

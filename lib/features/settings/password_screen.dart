@@ -1,11 +1,11 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
 import '../../design_system/molecules/password_field.dart';
 import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 519:3237, 390 x 844.
 class PasswordScreen extends StatelessWidget {
@@ -32,14 +32,7 @@ class PasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('password-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: SingleChildScrollView(child: SizedBox(height: 844, child: Stack(children: [
+    body: AppBackground(key: const Key('password-background'), child: SingleChildScrollView(child: SizedBox(height: 844, child: Stack(children: [
         Positioned(left: _left, top: 30, child: SizedBox(width: _width,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
           SettingsHeader(onTap: onBack, buttonKey: const Key('password-back')),
@@ -67,7 +60,6 @@ class PasswordScreen extends StatelessWidget {
         ])),
         Positioned(left: _buttonLeft, top: _buttonTop,
           child: AppButton(label: confirmLabel, onPressed: onConfirm)),
-      ]))),
-    ),
+      ])))),
   );
 }

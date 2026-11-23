@@ -71,7 +71,9 @@ void main() {
   testWidgets('gradient, back and 2x scroll', (tester) async {
     var backs = 0;
     await pumpScreen(tester, ResetPasswordScreen(onBack: () => backs++));
-    final box = tester.widget<DecoratedBox>(find.byKey(const Key('reset-background')));
+    final box = tester.widget<DecoratedBox>(find.descendant(
+        of: find.byKey(const Key('reset-background')),
+        matching: find.byType(DecoratedBox)).first);
     final gradient = (box.decoration as BoxDecoration).gradient! as LinearGradient;
     expect(gradient.colors,
         [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface]);

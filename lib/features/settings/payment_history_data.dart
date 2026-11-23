@@ -25,7 +25,7 @@ const paymentHistory = <Payment>[
   Payment(date: '01/04/2026', plan: 'Шаг за шагом', amount: '27 BYN',
       status: 'Отклонен', statusLeft: 231, tone: PaymentTone.declined),
   Payment(date: '01/03/2026', plan: 'Шаг за шагом', amount: '27 BYN',
-      status: 'Подтвержден', statusLeft: 176),
+      status: 'Подтвержден', statusLeft: 176, tone: PaymentTone.confirmed),
   Payment(date: '01/02/2026', plan: 'Шаг за шагом', amount: '27 BYN',
-      status: 'Подтвержден', statusLeft: 176),
+      status: 'Подтвержден', statusLeft: 176, tone: PaymentTone.confirmed),
 ];

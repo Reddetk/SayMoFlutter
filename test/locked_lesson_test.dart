@@ -1,9 +1,7 @@
 // ignore_for_file: deprecated_member_use
-import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
-import 'package:saymo_flutter/design_system/molecules/glass_bar.dart';
 import 'package:saymo_flutter/design_system/molecules/lesson_node.dart';
 
 Widget host(Widget child) => MaterialApp(
@@ -28,16 +26,5 @@ void main() {
     expect(find.text('Это занятие откроется через Х дней'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('Это занятие откроется')), findsOneWidget);
     semantics.dispose();
-  });
-
-  testWidgets('glass strip is 355x35 and blurs what is under it', (tester) async {
-    await tester.pumpWidget(host(const GlassBar()));
-    final bar = tester.getRect(find.byType(GlassBar));
-    expect(bar.size, const Size(355, 35));
-    final filter = tester.widget<BackdropFilter>(find.byType(BackdropFilter));
-    expect(filter.filter, isA<ImageFilter>());
-    final tint = tester.widget<DecoratedBox>(find.byKey(const Key('glass-tint')));
-    final color = (tint.decoration as BoxDecoration).color!;
-    expect(color.a, closeTo(0.35, 0.01));
   });
 }

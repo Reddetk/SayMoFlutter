@@ -4,7 +4,7 @@ import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../foundation/app_control_state.dart';
 
-enum AppButtonVariant { primary, secondary, inverse, text }
+enum AppButtonVariant { primary, secondary, inverse, text, dark }
 
 abstract final class AppButtonPolicy {
   // Existing implementation timing; not an exported Figma variable.
@@ -28,6 +28,10 @@ abstract final class AppButtonPolicy {
       AppButtonVariant.inverse => (
         background: active ? FigmaTokens.colorButtonInverseBgHover : FigmaTokens.colorButtonInverseBgDefault,
         foreground: FigmaTokens.colorButtonInverseText),
+      // Subscription / Completed (300:4150) exports a black action.
+      AppButtonVariant.dark => (
+        background: FigmaTokens.colorTextPrimary,
+        foreground: FigmaTokens.colorTextInverse),
       AppButtonVariant.text => (background: Colors.transparent, foreground: FigmaTokens.colorTextSecondary),
     };
   }

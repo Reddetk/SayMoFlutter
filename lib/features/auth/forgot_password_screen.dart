@@ -1,10 +1,10 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/forgot_password_form.dart';
 import '../../design_system/typography/app_text.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 227:2064, 390 x 844. Geometry is measured, not Variables.
 class ForgotPasswordScreen extends StatelessWidget {
@@ -22,14 +22,7 @@ class ForgotPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('forgot-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: LayoutBuilder(builder: (context, viewport) {
+    body: AppBackground(key: const Key('forgot-background'), child: LayoutBuilder(builder: (context, viewport) {
         return Stack(children: [
           SingleChildScrollView(child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: viewport.maxHeight),
@@ -51,7 +44,6 @@ class ForgotPasswordScreen extends StatelessWidget {
           )),
           Positioned(left: _backLeft, top: _backTop, child: BackChevron(icon: AppIconKind.chevronLeftThin, buttonKey: const Key('forgot-back'), onTap: onBack)),
         ]);
-      }),
-    ),
+      })),
   );
 }

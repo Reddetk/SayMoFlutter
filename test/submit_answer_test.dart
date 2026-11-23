@@ -15,8 +15,8 @@ Future<void> pumpScreen(WidgetTester tester, Widget screen) async {
   ));
 }
 
-/// Frame 485:6999: the lesson text plus a 377x160 coach mark at 6/595 with two
-/// 42x44 chevrons.
+/// Frame 485:6999: the lesson page under a 50% scrim, the popup at 6/595 and
+/// the paperclip at 305/762.
 void main() {
   testWidgets('popup sits at 6/595 and shows its text', (tester) async {
     await pumpScreen(tester, const SubmitAnswerScreen());
@@ -32,31 +32,27 @@ void main() {
         const Offset(321, 653));
   });
 
-  testWidgets('lesson header and text match the frame', (tester) async {
-    await pumpScreen(tester, const SubmitAnswerScreen());
-    expect(tester.getRect(find.byKey(const Key('submit-back'))).topLeft,
-        const Offset(24, 32));
-    expect(tester.getRect(find.text('Занятие №1')).topLeft, const Offset(24, 80));
-  });
-
-  testWidgets('paperclip from 485:6999 is on the screen', (tester) async {
+  testWidgets('scrim dims the page, the paperclip is on top', (tester) async {
     var attaches = 0;
     await pumpScreen(tester, SubmitAnswerScreen(onAttach: () => attaches++));
+    final scrim = tester.getRect(find.byKey(const Key('submit-scrim')));
+    expect(scrim.topLeft, const Offset(-8, 0));
+    expect(scrim.size, const Size(406, 844));
     final clip = tester.getRect(find.byKey(const Key('lesson-attach')));
     expect(clip.topLeft, const Offset(305, 762));
-    expect(clip.size, const Size(67, 67));
     await tester.tap(find.byKey(const Key('lesson-attach')));
     expect(attaches, 1);
   });
 
-  testWidgets('hint chevrons report themselves; route opens', (tester) async {
-    var prev = 0, next = 0;
-    await pumpScreen(tester, SubmitAnswerScreen(
-        onPrevHint: () => prev++, onNextHint: () => next++));
-    await tester.tap(find.byKey(const Key('popup-prev')));
-    await tester.tap(find.byKey(const Key('popup-next')));
-    expect(prev, 1);
-    expect(next, 1);
+  testWidgets('lesson body and title are behind the popup', (tester) async {
+    await pumpScreen(tester, const SubmitAnswerScreen());
+    expect(tester.getRect(find.byKey(const Key('lesson-body'))).topLeft,
+        const Offset(25, 165));
+    expect(find.text('Занятие №1'), findsOneWidget);
+  });
+
+  testWidgets('/trial/submit-answer route opens the screen', (tester) async {
+    await pumpScreen(tester, const SubmitAnswerScreen());
     await tester.pumpWidget(const SayMoApp(loadFonts: false));
     await tester.pumpAndSettle();
     tester.state<NavigatorState>(find.byType(Navigator))

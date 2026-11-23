@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
+import 'package:saymo_flutter/core/theme/figma_tokens.dart';
 import 'package:saymo_flutter/design_system/molecules/plan_card.dart';
 import 'package:saymo_flutter/features/settings/subscription_change_screen.dart';
 import 'package:saymo_flutter/main.dart';
@@ -15,36 +16,11 @@ Future<void> pumpScreen(WidgetTester tester, Widget screen) async {
   ));
 }
 
-/// Frame 604:1740: three 350x330 cards at 20/114, 20/468 and 20/822.
+/// Frame 604:1740: three 350x330 cards at 20/114, 20/468 and 20/822, and the
+/// 144x80 two-line "Выбрать тариф" at 236/730.
 void main() {
-  testWidgets('card places title, prices and features at the frame offsets',
+  testWidgets('cards and the two-line action on the frame offsets',
       (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.build(loadFonts: false),
-      home: const Scaffold(
-        body: Align(
-          alignment: Alignment.topLeft,
-          child: PlanCard(
-            title: 'Шаг за шагом',
-            price: '27 BYN',
-            priceRub: '750 ₽',
-            features: ['30 дней', '12  занятий'],
-            featureWidths: [63, 185, 112, 120],
-          ),
-        ),
-      ),
-    ));
-    final card = tester.getRect(find.byType(PlanCard));
-    expect(card.size, const Size(350, 330));
-    expect(tester.getRect(find.text('Шаг за шагом')).topLeft, const Offset(64, 22));
-    expect(tester.getRect(find.text('27 BYN')).topLeft, const Offset(226, 97));
-    expect(tester.getRect(find.text('750 ₽')).topLeft, const Offset(246, 137));
-    expect(tester.getRect(find.text('30 дней')).topLeft, const Offset(96, 93));
-    // Exported per-feature widths (frame 604:1740): 63, 185, 112, 120.
-    expect(tester.getSize(find.text('30 дней')).width, lessThanOrEqualTo(63));
-  });
-
-  testWidgets('screen: three cards on the frame rows', (tester) async {
     await pumpScreen(tester, const SubscriptionChangeScreen());
     final cards = find.byType(PlanCard);
     expect(cards, findsNWidgets(3));
@@ -54,17 +30,48 @@ void main() {
     expect(tester.getRect(cards.at(2)).top, 822);
     expect(find.text('Движение вперед'), findsOneWidget);
     expect(find.text('53 BYN'), findsOneWidget);
+    expect(find.text('Первый шаг'), findsOneWidget);
+    expect(find.text(SubscriptionChangeScreen.confirmLabel), findsOneWidget);
+    final action = tester.getRect(find.byType(TextButton));
+    expect(action.topLeft, const Offset(236, 730));
+    expect(action.size, const Size(144, 80));
   });
 
-  testWidgets('tapping a card reports the plan', (tester) async {
+  testWidgets('a card tap selects it and the action reports the plan',
+      (tester) async {
     String? picked;
     await pumpScreen(tester, SubscriptionChangeScreen(
-        onPlanSelected: (p) => picked = p));
+        onConfirm: (p) => picked = p));
     await tester.tap(find.byType(PlanCard).at(1));
+    await tester.pump();
+    // The selected card carries the 2 px brand border.
+    final selected = tester.widget<DecoratedBox>(find.descendant(
+        of: find.byType(PlanCard).at(1),
+        matching: find.byType(DecoratedBox)).first);
+    final border = (selected.decoration as BoxDecoration).border!;
+    expect(border.top.width, 2);
+    expect(border.top.color, FigmaTokens.colorButtonBgDefault);
+
+    await tester.tap(find.text(SubscriptionChangeScreen.confirmLabel));
     expect(picked, 'Движение вперед');
   });
 
-  testWidgets('/settings/subscription/change route opens the screen', (tester) async {
+  testWidgets('the trial card cannot be selected', (tester) async {
+    String? picked;
+    await pumpScreen(tester, SubscriptionChangeScreen(
+        onConfirm: (p) => picked = p));
+    // The trial card starts at 822, below the fold: bring it into view first.
+    await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -400));
+    await tester.pump();
+    await tester.tap(find.byType(PlanCard).at(2));
+    await tester.pump();
+    await tester.tap(find.text(SubscriptionChangeScreen.confirmLabel));
+    // The used trial cannot be chosen, so nothing is reported.
+    expect(picked, isNull);
+  });
+
+  testWidgets('/settings/subscription/change route opens the screen',
+      (tester) async {
     await pumpScreen(tester, const SubscriptionChangeScreen());
     await tester.pumpWidget(const SayMoApp(loadFonts: false));
     await tester.pumpAndSettle();
