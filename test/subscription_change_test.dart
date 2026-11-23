@@ -29,6 +29,7 @@ void main() {
             price: '27 BYN',
             priceRub: '750 ₽',
             features: const ['30 дней', '12  занятий'],
+            featureWidths: const [63, 185, 112, 120],
           ),
         ),
       ),
@@ -39,6 +40,8 @@ void main() {
     expect(tester.getRect(find.text('27 BYN')).topLeft, const Offset(226, 97));
     expect(tester.getRect(find.text('750 ₽')).topLeft, const Offset(246, 137));
     expect(tester.getRect(find.text('30 дней')).topLeft, const Offset(96, 93));
+    // Exported per-feature widths (frame 604:1740): 63, 185, 112, 120.
+    expect(tester.getSize(find.text('30 дней')).width, lessThanOrEqualTo(63));
   });
 
   testWidgets('screen: three cards on the frame rows', (tester) async {

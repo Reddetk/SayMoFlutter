@@ -9,6 +9,9 @@ class SubscriptionChangeScreen extends StatelessWidget {
   const SubscriptionChangeScreen({super.key, this.onPlanSelected});
   final ValueChanged<String>? onPlanSelected;
 
+  /// Frame 604:1740: feature lines are 63/185/112/120 wide.
+  static const widths = [63.0, 185.0, 112.0, 120.0];
+
   static const plans = <List<Object>>[
     ['Шаг за шагом', '27 BYN', '750 ₽',
       ['30 дней', '12  занятий', '4 творческих занятия', 'Обмен баллов на подарки']],
@@ -37,6 +40,7 @@ class SubscriptionChangeScreen extends StatelessWidget {
               price: plans[i][1] as String,
               priceRub: plans[i][2] as String,
               features: (plans[i][3] as List).cast<String>(),
+              featureWidths: widths,
               onTap: () => onPlanSelected?.call(plans[i][0] as String),
             ),
           ],

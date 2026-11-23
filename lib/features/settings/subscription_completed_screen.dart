@@ -13,6 +13,9 @@ class SubscriptionCompletedScreen extends StatelessWidget {
   const SubscriptionCompletedScreen({super.key, this.onDone});
   final VoidCallback? onDone;
 
+  /// Frame 604:1740: feature lines are 63/185/112/120 wide.
+  static const widths = [63.0, 185.0, 112.0, 120.0];
+
   static const plans = <List<Object>>[
     ['Шаг за шагом', '27 BYN', '750 ₽',
       ['30 дней', '12  занятий', '4 творческих занятия', 'Обмен баллов на подарки']],
@@ -41,6 +44,7 @@ class SubscriptionCompletedScreen extends StatelessWidget {
               price: plans[i][1] as String,
               priceRub: plans[i][2] as String,
               features: (plans[i][3] as List).cast<String>(),
+              featureWidths: widths,
               onTap: onDone,
             ),
           ],

@@ -11,9 +11,11 @@ import '../typography/app_text.dart';
 /// boxes do not line up in a flow.
 class PlanCard extends StatelessWidget {
   const PlanCard({super.key, required this.title, required this.price,
-      required this.priceRub, required this.features, this.onTap});
+      required this.priceRub, required this.features, this.featureWidths, this.onTap});
   final String title, price, priceRub;
   final List<String> features;
+  /// Exported width per feature (63/185/112/120); null keeps one column.
+  final List<double>? featureWidths;
   final VoidCallback? onTap;
 
   static const width = 350.0;
@@ -38,12 +40,15 @@ class PlanCard extends StatelessWidget {
               variant: AppTextVariant.h3)),
           Positioned(left: 246, top: 137, child: AppText(priceRub,
               variant: AppTextVariant.body)),
-          Positioned(left: 96, top: 93, child: SizedBox(width: 190,
+          Positioned(left: 96, top: 93, child: SizedBox(width: 200,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min, children: [
-              for (final f in features) Padding(
+              for (var i = 0; i < features.length; i++) Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                child: AppText(f, variant: AppTextVariant.body)),
+                child: SizedBox(
+                  width: featureWidths != null && i < featureWidths!.length
+                      ? featureWidths![i] : null,
+                  child: AppText(features[i], variant: AppTextVariant.body))),
             ]))),
         ]),
       ),
