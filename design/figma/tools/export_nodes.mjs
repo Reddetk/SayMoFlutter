@@ -16,6 +16,10 @@ const repo = join(here, '..', '..', '..');
 const outDir = join(repo, 'assets', 'icons');
 
 const jobs = process.argv.slice(2).map((arg) => {
+  if (arg.startsWith('name=')) {
+    const [name, slug] = arg.slice(5).split(':');
+    return { id: '', name, slug };
+  }
   const at = arg.lastIndexOf(':');
   // Ids contain ':' (e.g. I229:2731;228:2177), so split on the last one that
   // is followed by a slug without colons.
@@ -103,8 +107,14 @@ for (const job of jobs) {
     // A slug ending in .png exports a raster (image fills, screenshots).
     const isPng = job.slug.endsWith('.png');
     const svg = await figmaEval(`(async () => {
+      await figma.loadAllPagesAsync();
       let node = await figma.getNodeByIdAsync(${JSON.stringify(job.id)});
-      if (!node) { await figma.loadAllPagesAsync(); node = figma.root.findOne((n) => n.id === ${JSON.stringify(job.id)}); }
+      if (!node) node = figma.root.findOne((n) => n.id === ${JSON.stringify(job.id)});
+      if (!node) {  // walk every page by name, like dump.mjs does
+        const want = ${JSON.stringify(job.name || '')};
+        const walk = (n) => { if (node) return; if (want && n.name === want) { node = n; return; } (n.children || []).forEach(walk); };
+        for (const pg of figma.root.children) { walk(pg); if (node) break; }
+      }
       if (!node) return null;
       const bytes = await node.exportAsync(${isPng
         ? "{ format: 'PNG', constraint: { type: 'SCALE', value: 2 } }"
