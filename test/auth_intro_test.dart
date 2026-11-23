@@ -1,7 +1,6 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_dimensions.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
@@ -49,5 +48,20 @@ void main() {
     final wordmark = tester.getRect(find.text('SAY   MO.'));
     final title = tester.getRect(find.text('С возвращением!'));
     expect(title.top - wordmark.bottom, AppSpacing.xxxl);
+  });
+
+  testWidgets('a 296 column does not clip the 304 wordmark', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.build(loadFonts: false),
+      home: const Scaffold(body: Center(child: SizedBox(
+          width: 296, child: AuthIntro(title: 'Регистрация')))),
+    ));
+    final wordmark = tester.getRect(find.byKey(const Key('auth-wordmark')));
+    // OverflowBox keeps the exported 304 and centres it in the 296 column.
+    expect(wordmark.width, 304);
+    expect(wordmark.center.dx, closeTo(195, 0.5));
   });
 }

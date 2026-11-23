@@ -47,7 +47,7 @@ class SignInScreen extends StatelessWidget {
               ),
             )),
           )),
-          Positioned(left: _backLeft, top: _backTop, child: BackChevron(buttonKey: const Key('sign-in-back'), onTap: onBack)),
+          Positioned(left: _backLeft, top: _backTop, child: BackChevron(icon: AppIconKind.chevronLeftThin, buttonKey: const Key('sign-in-back'), onTap: onBack)),
         ]);
       }),
     ),

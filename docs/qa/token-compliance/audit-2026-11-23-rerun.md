@@ -172,23 +172,68 @@ URL, `mailto:`, `tel:` — нет. Маршруты — только в `main.da
 
 ## Статус багов из первого отчёта
 
+Обновлено после правок ветки `fix/token-compliance-bugs` (2026-11-23):
+подробности и нативные снимки — в разделе «После правок» ниже.
+
 | ID | Статус | Что видно сейчас |
 |---|---|---|
-| BUG-01 обводка фокуса | открыт | `app_input_policy.dart:50` и `:56` — `strokeAlignCenter`, у узла `INSIDE` |
-| BUG-02 цвет значения | частично | ошибка теперь красная (`app_text_field.dart:73`), обычное значение всё ещё `colorTextPrimary`, а `Filled` (`229:2269`) привязан к `text/secondary` |
-| BUG-03 Input/Default | открыт | `AppTextField` по-прежнему даёт Label 18/24/600/ls 0.2 вместо 18/25.2/700/ls 0 |
-| BUG-04 стрелка 3 px | открыт, уточнён | auth-фреймы = 2, settings-фреймы (`473:6502`) = 3: нужны два ассета, один общий не подходит |
-| BUG-05 Launch 61.4 | открыт | `launch_screen.dart:49` |
-| BUG-06 wordmark 4 px | открыт, изменён | `AuthIntro` теперь `SizedBox(width: 304)` (строка 38), но колонка 296 зажимает его до 296 — сдвиг остался; нужен `OverflowBox`/`UnconstrainedBox` или 304-широкий родитель |
-| BUG-07 мёртвые токены | открыт | `app_colors.dart:21-22`, `app_dimensions.dart:12,27` |
+| BUG-01 обводка фокуса | **закрыт** | `BorderSide.strokeAlignInside` в `AppInputPolicy.decoration` (тест `app_text_field_frame_test`); на снимке рамка внутри бокса |
+| BUG-02 цвет значения | **закрыт** | значение — `colorTextSecondary` (узел 229:2269), ошибка — `colorTextError`; видно на `value-before-after.png` |
+| BUG-03 Input/Default | **закрыт** | `AppInputPolicy.typography(standard)` = 18/25.2/700/ls 0 (602:1104); тест на числа |
+| BUG-04 стрелка 3 px | **закрыт, уточнён** | два ассета: `chevronLeft` 3 px (settings/tutorial) и `chevronLeftThin` 2 px (auth); на снимке тоньше |
+| BUG-05 Launch 61.4 | **закрыт** | блоки на 98/450/601, текст в экспортном боксе 87, зазоры не выводятся из шрифта |
+| BUG-06 wordmark 4 px | **закрыт** | `OverflowBox` 304 внутри колонки 296, центр сохранён |
+| BUG-07 мёртвые токены | **закрыт** | удалены `xxl`, `card`, `lessonPath`, `disabledDark`, `scrim`, `AppStroke.lessonPath` |
+
+## После правок (ветка `fix/token-compliance-bugs`)
+
+Что проверено нативно (Chrome 390×844, 2x) и чем:
+
+| Находка | Первопричина | Правка | Доказательство |
+|---|---|---|---|
+| BUG-01 | `strokeAlignCenter` при Figma `INSIDE` | `strokeAlignInside` | `evidence/focus-before-after.png`, тест |
+| BUG-02 | атом красил значение primary | `valueColor(kind, error:)`; Filled = secondary | `evidence/value-before-after.png` |
+| BUG-03 | типографика одна на все варианты | `AppInputPolicy.typography(kind)` | `evidence/signup-before-after.png` |
+| BUG-04 | один SVG на два компонента | `chevronLeftThin` (2 px) | `evidence/chevron-before-after.png` |
+| BUG-05 | зазоры выводились из рендера текста | координаты фрейма 98/450/601 | `evidence/launch-before-after.png` |
+| BUG-06 | `SizedBox(304)` зажималась 296 | `OverflowBox` 304 | `evidence/signup-before-after.png` |
+| BUG-07 | значения без использования | удалены | `dart analyze` |
+| MAG-01 | гейт не смотрел `SizedBox`/`gap` | 28 литералов → `AppSpacing`; новый тест | гейт ловит `SizedBox(height: 32)` в подставном файле |
+| TYP-02 | нет третьего `AppInputKind` | `AppInputKind.settings`, карточка собирает атом | `evidence/program-before-after.png` |
+| TYP-03 | сырой `Text` + `!` | `AppText` с ролью | тесты |
+| TYP-04 | мёртвая обёртка | удалена | тесты |
+| TYP-01 | стили уроков вручную | `AppText(display)` + роль `lessonNumber` | тесты, `/home` без изменений |
+| SOLID-01 | контроллеры в билдере маршрута | stateful `_AuthErrorRoute` с `dispose` | тесты |
+
+Дополнительно найдено и исправлено (в отчёте этого не было, вскрылось при
+проверке подзаголовков):
+
+- **Program, подзаголовок был обрезан не из-за макета, а из-за роли**: код
+  ставил Onest 32/40 (`h2`) в бокс 262×64. В файле это Inter Bold 24/32 и цвет
+  `text/secondary` (509:3083) — роль `h3`. Теперь две строки помещаются,
+  предложение не режется.
+- **Difficulty, подзаголовок**: `label` (18/24 Semi Bold) вместо `body`
+  (16/24 Regular, 509:3111) — тоже обрезался. Исправлено.
+- **Input/Settings**: карточка 300×140 радиуса 20 (было 4), поле 268×52 с
+  квадратными углами (было 272×54 и радиус 16), значение по центру, 16/22.4.
+- **Auth / Error**: шеврон «назад» наезжал на wordmark; во фрейме 227:2013 его
+  нет — убран вместе с параметром `onBack`.
+
+Осталось открытым (осознанно, не «закрыто»):
+
+| ID | Почему |
+|---|---|
+| MAG-02 (92 `Positioned`) | экраны — абсолютные фреймы; переверстка в auto-layout делается экран за экраном, иначе теряется 1:1. Нужен отдельный план на экран. |
+| ATOM-01 (шапка ×10) | организм `SettingsHeader` спроектирован, но вынос 10 экранов — отдельная задача, чтобы не смешивать с визуальными правками. |
+| LNK-01/02 (ассеты, строковые иконки) | реестр `AppAssets` + типизированные иконки; сейчас добавлен гейт `assets_exist_test`, который ловит опечатки в путях. |
+| SOLID-02/03/05 | фикстуры в экранах, OCP для будущего четвёртого input, доступ к теме; не влияют на текущее поведение. |
+
 
 ## Приоритеты
 
-1. **P1**: BUG-01, BUG-02 (визуальные расхождения с фреймом), MAG-01 (19
-   токенов под видом чисел), TYP-02/ATOM-03 (второй input в обход атома).
-2. **P2**: ATOM-01 (шапка ×10), LNK-01 (ассеты ×31), MAG-02 (абсолютная вёрстка
-   вместо auto-layout), TYP-01 (роли для числовых стилей).
-3. **P3**: SOLID-01/02/03 (роутер, фикстуры), LNK-02 (строковые API).
+Состояние после ветки `fix/token-compliance-bugs`: P1 закрыт целиком
+(BUG-01, BUG-02, MAG-01, TYP-02/ATOM-03), из P2 закрыты TYP-01, TYP-03,
+TYP-04, SOLID-01; MAG-02, ATOM-01, LNK-01/02 остаются с планом.
 
 ## Что теперь автоматизировано
 
@@ -196,6 +241,9 @@ URL, `mailto:`, `tel:` — нет. Маршруты — только в `main.da
   `main.dart`; проверен на подставном нарушении.
 - `design/figma/tools/code_audit.mjs` — ссылки, ассеты, обходы типографики,
   слои, магические числа и дубли; `--json` для машинной обработки.
-
-Гейт по `TextStyle`/`SizedBox` сознательно не включён в `flutter test`: сейчас
-он был бы красным на 19 + 8 местах. Сначала правки, потом запрет.
+- `test/token_usage_test.dart` — теперь ловит и `SizedBox`/`gap`/`spacing`,
+  равные spacing-токену; проверен на подставном файле (`SizedBox(height: 32)`).
+- `test/assets_exist_test.dart` — каждый `assets/...` литерал обязан
+  существовать: опечатка в пути падает в `flutter test`, а не в рантайме.
+- `dart analyze lib test` — 0 (тесты больше не копят warning'и: убраны
+  дубли импортов, мёртвые импорты, `!` у non-nullable).

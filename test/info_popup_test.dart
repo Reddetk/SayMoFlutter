@@ -1,4 +1,4 @@
-// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
+// ignore_for_file: deprecated_member_use
 import 'dart:convert';
 import 'dart:io';
 

@@ -1,4 +1,4 @@
-// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
+// ignore_for_file: deprecated_member_use
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,8 +10,8 @@ import 'package:saymo_flutter/design_system/molecules/tutorial_popup.dart';
 /// Frame 485:6974 is a COMPONENT (`Popup/Tutorial`), not a screen. This test
 /// pins the molecule to the numbers exported for that component, so the
 /// component is covered even though no product page uses it alone.
-const WIDTH = 377.0;
-const HEIGHT = 160.0;
+const width = 377.0;
+const height = 160.0;
 
 void main() {
   testWidgets('molecule matches the exported component 485:6974', (tester) async {
@@ -34,8 +34,8 @@ void main() {
     }
     expect(component, isNotNull, reason: 'component 485:6974 is in the snapshot');
     expect(component!['type'], 'COMPONENT');
-    expect((component['w'] as num).toDouble(), WIDTH);
-    expect((component['h'] as num).toDouble(), HEIGHT);
+    expect((component['w'] as num).toDouble(), width);
+    expect((component['h'] as num).toDouble(), height);
 
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));

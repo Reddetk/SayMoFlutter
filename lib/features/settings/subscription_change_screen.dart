@@ -34,7 +34,7 @@ class SubscriptionChangeScreen extends StatelessWidget {
         padding: const EdgeInsets.only(left: AppSpacing.ml, top: 114),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           for (var i = 0; i < plans.length; i++) ...[
-            if (i > 0) const SizedBox(height: 24),
+            if (i > 0) const SizedBox(height: AppSpacing.lg),
             PlanCard(
               title: plans[i][0] as String,
               price: plans[i][1] as String,

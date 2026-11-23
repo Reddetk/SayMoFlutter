@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../core/theme/app_dimensions.dart';
 import '../../design_system/icons/app_icon.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
@@ -53,7 +54,7 @@ class SubscriptionScreen extends StatelessWidget {
         child: Stack(children: [
           Positioned(left: _left, top: _top, child: SizedBox(width: _width,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(height: 64, child: Stack(children: [
+            SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
               Positioned(left: 0, top: 0, child: Semantics(
                 button: true, label: 'Назад',
                 child: GestureDetector(
@@ -73,7 +74,7 @@ class SubscriptionScreen extends StatelessWidget {
                   colorFilter: const ColorFilter.mode(
                       FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
             ])),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xl),
             const SizedBox(width: _width, child: Center(child: AppText(title,
                 variant: AppTextVariant.h2, textAlign: TextAlign.center,
                 boxHeight: 44))),

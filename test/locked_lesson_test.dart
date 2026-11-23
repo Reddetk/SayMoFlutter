@@ -1,4 +1,4 @@
-// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
+// ignore_for_file: deprecated_member_use
 import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,7 +37,7 @@ void main() {
     final filter = tester.widget<BackdropFilter>(find.byType(BackdropFilter));
     expect(filter.filter, isA<ImageFilter>());
     final tint = tester.widget<DecoratedBox>(find.byKey(const Key('glass-tint')));
-    final color = (tint.decoration! as BoxDecoration).color!;
+    final color = (tint.decoration as BoxDecoration).color!;
     expect(color.a, closeTo(0.35, 0.01));
   });
 }

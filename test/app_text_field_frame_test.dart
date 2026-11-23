@@ -41,7 +41,8 @@ void main() {
     expect(tester.getSize(find.byType(AppTextField)).height, 57);
   });
 
-  testWidgets('hint and value use the button typography role', (tester) async {
+  testWidgets('hint and value use the component typography and colours',
+      (tester) async {
     await tester.pumpWidget(host(const AppTextField(hintText: 'Введите email')));
     final field = tester.widget<TextField>(find.byType(TextField));
     final hint = field.decoration!.hintStyle!;
@@ -49,6 +50,52 @@ void main() {
     expect(hint.fontWeight, AppTypography.semibold);
     expect(hint.letterSpacing, FigmaTokens.letterSpacingWide);
     expect(hint.color, FigmaTokens.colorTextSecondary);
+    // Filled variant 229:2269 paints the value with text/secondary.
+    expect(field.style!.color, FigmaTokens.colorTextSecondary);
+  });
+
+  testWidgets('error variant paints value and message with text/error',
+      (tester) async {
+    await tester.pumpWidget(host(const AppTextField(
+        hintText: 'Введите email', errorText: 'Неверный email')));
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.style!.color, FigmaTokens.colorTextError);
+  });
+
+  testWidgets('focus ring and error outline are painted inside the box',
+      (tester) async {
+    // Figma 227:2149 / 465:6106: strokeAlign INSIDE.
+    for (final decoration in [
+      AppInputPolicy.decoration(focused: true),
+      AppInputPolicy.decoration(focused: true, error: true),
+    ]) {
+      expect(decoration.border!.top.strokeAlign, BorderSide.strokeAlignInside);
+    }
+  });
+
+  testWidgets('standard variant uses the Input/Default typography',
+      (tester) async {
+    await tester.pumpWidget(host(const AppTextField(
+        hintText: 'Введите имя', kind: AppInputKind.standard)));
+    final field = tester.widget<TextField>(find.byType(TextField));
+    // 602:1104: Inter 18 / 25.2 (140%) / Bold / tracking 0.
+    expect(field.style!.fontSize, 18);
+    expect(field.style!.height, 1.4);
+    expect(field.style!.fontWeight, AppTypography.bold);
+    expect(field.style!.letterSpacing, 0);
+    expect(field.decoration!.hintStyle!.fontWeight, AppTypography.bold);
+    expect(field.decoration!.hintStyle!.height, 1.4);
+  });
+
+  testWidgets('settings variant is the 51-high centred card field',
+      (tester) async {
+    await tester.pumpWidget(host(const AppTextField(
+        hintText: 'Средний', kind: AppInputKind.settings)));
+    expect(tester.getSize(find.byType(AppTextField)).height, 51);
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textAlign, TextAlign.center);
+    expect(field.style!.fontSize, 16);
+    expect(field.style!.fontWeight, AppTypography.medium);
     expect(field.style!.color, FigmaTokens.colorTextPrimary);
   });
 

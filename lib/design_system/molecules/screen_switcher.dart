@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../typography/app_text.dart';
 
 /// The two home tabs the frame offers.
 enum HomeTab { main, more }
@@ -80,11 +81,10 @@ class _Segment extends StatelessWidget {
           color: active ? FigmaTokens.colorButtonBgDefault : FigmaTokens.colorBackgroundSurface,
           borderRadius: BorderRadius.circular(FigmaTokens.radiusMd),
         ),
-        child: Center(child: Text(label,
-          maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.labelLarge!.copyWith(
-            color: active ? FigmaTokens.colorButtonText : FigmaTokens.colorTextPrimary,
-          ))),
+        child: Center(child: AppText(label,
+          variant: AppTextVariant.label,
+          tone: active ? AppTextTone.inverse : AppTextTone.primary,
+          maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis)),
       ),
     ),
   );

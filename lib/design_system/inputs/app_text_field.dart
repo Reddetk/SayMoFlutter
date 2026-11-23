@@ -72,16 +72,16 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
-    // Frame 227:1974: hint and value are the button role (Inter 18/24, ls .2).
-    final label = Theme.of(context).textTheme.labelLarge ?? AppTypography.label;
     final error = widget.errorText != null;
-    final valueStyle = label.copyWith(
-        color: error ? FigmaTokens.colorTextError : FigmaTokens.colorTextPrimary);
-    final hintStyle = label.copyWith(color: FigmaTokens.colorTextSecondary);
+    final valueStyle = AppInputPolicy.typography(widget.kind,
+        color: AppInputPolicy.valueColor(widget.kind, error: error));
+    final hintStyle = AppInputPolicy.typography(widget.kind,
+        color: FigmaTokens.colorTextSecondary);
     final field = ListenableBuilder(listenable: _node, builder: (context, child) {
       final focused = widget.enabled && _node.hasFocus;
       final padded = DecoratedBox(
-        decoration: AppInputPolicy.decoration(focused: focused, error: error),
+        decoration: AppInputPolicy.decoration(focused: focused, error: error,
+            radius: AppInputPolicy.radiusFor(widget.kind)),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: AppInputPolicy.heightFor(widget.kind)),
           // DecoratedBox does not inject border width into the content padding.
@@ -97,7 +97,8 @@ class _AppTextFieldState extends State<AppTextField> {
               textCapitalization: TextCapitalization.none,
               keyboardType: widget.keyboardType, textInputAction: widget.textInputAction,
               inputFormatters: widget.inputFormatters,
-              maxLines: 1, style: valueStyle, textAlign: TextAlign.start,
+              maxLines: 1, style: valueStyle,
+              textAlign: AppInputPolicy.textAlignFor(widget.kind),
               cursorColor: FigmaTokens.colorBorderFocus,
               decoration: InputDecoration.collapsed(
                 hintText: widget.hintText, hintStyle: hintStyle,
@@ -120,7 +121,7 @@ class _AppTextFieldState extends State<AppTextField> {
       ]));
     });
     if (!error) return field;
-    final helper = Theme.of(context).textTheme.bodyMedium ?? AppTypography.body;
+    final helper = AppTypography.body;
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         field,

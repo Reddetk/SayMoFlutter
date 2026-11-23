@@ -45,7 +45,7 @@ class DifficultyScreen extends StatelessWidget {
               padding: const EdgeInsets.only(left: _left, top: _top),
               child: SizedBox(width: _width, child: Column(
                 mainAxisSize: MainAxisSize.min, children: [
-                SizedBox(height: 64, child: Stack(children: [
+                SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
                   Positioned(left: 0, top: 0, child: Semantics(
                     button: true, label: 'Назад',
                     child: GestureDetector(
@@ -70,11 +70,11 @@ class DifficultyScreen extends StatelessWidget {
                 const SizedBox(width: 315, child: AppText(title,
                     variant: AppTextVariant.h2, textAlign: TextAlign.center,
                     maxLines: 2, boxHeight: 72)),
-                const SizedBox(height: 64),
+                const SizedBox(height: AppSpacing.xxxl),
                 const SizedBox(width: 321, child: AppText(subtitle,
-                    variant: AppTextVariant.label, textAlign: TextAlign.center,
+                    variant: AppTextVariant.body, textAlign: TextAlign.center,
                     maxLines: 2)),
-                const SizedBox(height: 32),
+                const SizedBox(height: AppSpacing.xl),
                 LevelSelector(options: options, selected: level,
                     onChanged: onLevelChanged),
               ])),

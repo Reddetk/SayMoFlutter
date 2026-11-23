@@ -52,7 +52,7 @@ class VerificationCodeScreen extends StatelessWidget {
               ),
             )),
           )),
-          Positioned(left: _backLeft, top: _backTop, child: BackChevron(buttonKey: const Key('verification-back'), onTap: onBack)),
+          Positioned(left: _backLeft, top: _backTop, child: BackChevron(icon: AppIconKind.chevronLeftThin, buttonKey: const Key('verification-back'), onTap: onBack)),
         ]);
       }),
     ),

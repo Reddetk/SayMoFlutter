@@ -49,7 +49,7 @@ class ProgramScreen extends StatelessWidget {
               padding: const EdgeInsets.only(left: _contentLeft, top: _contentTop),
               child: SizedBox(width: _contentWidth, child: Column(
                 mainAxisSize: MainAxisSize.min, children: [
-                SizedBox(height: 64, child: Stack(children: [
+                SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
                   Positioned(left: 0, top: 0, child: Semantics(
                     button: true, label: 'Назад',
                     child: GestureDetector(
@@ -72,13 +72,17 @@ class ProgramScreen extends StatelessWidget {
                 const SizedBox(height: AppSpacing.lg),
                 const AppText(title, variant: AppTextVariant.h2,
                     textAlign: TextAlign.center, boxHeight: 44),
-                const SizedBox(height: 64),
+                const SizedBox(height: AppSpacing.xxxl),
                 // Exported 262x64 box, clipped as the frame clips it.
+                // Frame 509:3083: Inter Bold 24/32, text/secondary, two lines in
+                // a 262x64 box — the screen used the Onest h2 role, which is
+                // wider than the box and clipped the sentence.
                 const SizedBox(width: _subtitleWidth, height: _subtitleHeight,
-                  child: ClipRect(child: AppText(subtitle,
-                    variant: AppTextVariant.h2, textAlign: TextAlign.center))),
-                const SizedBox(height: 64),
-                SettingsInputCard(width: 300, fieldHeight: 54,
+                  child: AppText(subtitle,
+                    variant: AppTextVariant.h3, tone: AppTextTone.secondary,
+                    textAlign: TextAlign.center, maxLines: 2)),
+                const SizedBox(height: AppSpacing.xxxl),
+                SettingsInputCard(width: 300, fieldHeight: 52,
                   label: levelLabel, value: level),
               ])),
             ),

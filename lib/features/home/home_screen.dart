@@ -62,12 +62,12 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: _headerToBanner),
                 InfoBanner(text: bannerText, onTap: onBannerTap),
                 const SizedBox(height: _bannerToStats),
-                const Wrap(alignment: WrapAlignment.center, spacing: 64,
-                  runSpacing: 16, children: [
+                const Wrap(alignment: WrapAlignment.center, spacing: AppSpacing.xxxl,
+                  runSpacing: AppSpacing.md, children: [
                   StatChip(label: '6/16 занятий выполнено', width: 137),
                   StatChip(label: 'Уровень: средний', width: 103),
                 ]),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.md),
                 // Frame 660:1631: the white band the map art sits on.
                 Container(height: 320, color: FigmaTokens.colorWhite0),
               ]),

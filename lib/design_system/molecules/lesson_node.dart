@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../typography/app_text.dart';
 
 enum LessonKind { active, completed, locked }
 
@@ -36,21 +37,17 @@ class LessonNode extends StatelessWidget {
             color: FigmaTokens.colorStateLockedHover, shape: BoxShape.circle,
             boxShadow: AppShadows.control,
           ),
-          child: Center(child: Text(number, style: TextStyle(
-            fontFamily: AppTypography.inter, fontSize: FigmaTokens.fontSizeDisplay,
-            height: 1, fontWeight: AppTypography.bold,
-            letterSpacing: FigmaTokens.letterSpacingTight,
-            color: FigmaTokens.colorButtonInverseText))),
+          child: Center(child: AppText(number,
+            variant: AppTextVariant.display, tone: AppTextTone.primary)),
         ))),
     LessonKind.completed => Semantics(button: true, label: label, onTap: onTap,
         child: GestureDetector(onTap: onTap, child: Container(
           width: circleSize, height: circleSize,
           decoration: const BoxDecoration(
             color: FigmaTokens.colorButtonSecondaryBgDefault, shape: BoxShape.circle),
-          child: Center(child: Text(number, style: TextStyle(
-            fontFamily: AppTypography.inter, fontSize: FigmaTokens.fontSizeH2,
-            height: 1, fontWeight: AppTypography.bold,
-            color: FigmaTokens.colorButtonSecondaryText)))))),
+          child: Center(child: Text(number,
+            style: AppTypography.lessonNumber.copyWith(
+                color: FigmaTokens.colorButtonSecondaryText)))))),
     LessonKind.locked => Semantics(button: true, label: label, onTap: onTap,
         child: GestureDetector(onTap: onTap, child: Container(
           key: const Key('lesson-locked-circle'),
@@ -58,9 +55,8 @@ class LessonNode extends StatelessWidget {
           decoration: const BoxDecoration(
             color: FigmaTokens.colorStateLocked, shape: BoxShape.circle,
             boxShadow: AppShadows.control),
-          child: Center(child: Text(number, style: TextStyle(
-            fontFamily: AppTypography.inter, fontSize: FigmaTokens.fontSizeH2,
-            height: 1, fontWeight: AppTypography.bold,
-            color: FigmaTokens.colorButtonLockedText)))))),
+          child: Center(child: Text(number,
+            style: AppTypography.lessonNumber.copyWith(
+                color: FigmaTokens.colorButtonLockedText)))))),
   };
 }

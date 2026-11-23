@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/plan_card.dart';
 
@@ -38,7 +39,7 @@ class SubscriptionCompletedScreen extends StatelessWidget {
         padding: const EdgeInsets.only(left: 21, top: 114),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           for (var i = 0; i < plans.length; i++) ...[
-            if (i > 0) const SizedBox(height: 24),
+            if (i > 0) const SizedBox(height: AppSpacing.lg),
             PlanCard(
               title: plans[i][0] as String,
               price: plans[i][1] as String,

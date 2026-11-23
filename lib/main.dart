@@ -90,15 +90,7 @@ class SayMoApp extends StatelessWidget {
       // Documentation: success message, then the user signs in again.
       onSubmit: () => _to(context, '/sign-in'),
     ),
-    '/auth-error': (context) => AuthErrorScreen(
-      onBack: () => _back(context),
-      onSubmit: () => _to(context, '/home'),
-      onForgotPassword: () => _to(context, '/forgot-password'),
-      onGoogle: () => _pending(context, 'Вход через Google'),
-      // The exported values, so the route reproduces the frame exactly.
-      emailController: TextEditingController(text: AuthErrorScreen.demoEmail),
-      passwordController: TextEditingController(text: AuthErrorScreen.demoPassword),
-    ),
+    '/auth-error': (context) => const _AuthErrorRoute(),
     '/trial/lesson-01': (context) => TrialLessonScreen(
       number: 'Занятие №1', body: TrialLessonScreen.taskOne,
       onBack: () => _back(context),
@@ -260,6 +252,39 @@ class SayMoApp extends StatelessWidget {
       // trial starts at its first exercise.
       onTryFree: () => _to(context, '/trial/lesson-01'),
     )),
+  );
+}
+
+/// The error frame is pre-filled with demo values. The controllers belong to the
+/// route, not to its builder: a controller created in `build` is recreated on
+/// every rebuild and never disposed.
+class _AuthErrorRoute extends StatefulWidget {
+  const _AuthErrorRoute();
+
+  @override
+  State<_AuthErrorRoute> createState() => _AuthErrorRouteState();
+}
+
+class _AuthErrorRouteState extends State<_AuthErrorRoute> {
+  late final TextEditingController _email =
+      TextEditingController(text: AuthErrorScreen.demoEmail);
+  late final TextEditingController _password =
+      TextEditingController(text: AuthErrorScreen.demoPassword);
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AuthErrorScreen(
+    onSubmit: () => _to(context, '/home'),
+    onForgotPassword: () => _to(context, '/forgot-password'),
+    onGoogle: () => _pending(context, 'Вход через Google'),
+    emailController: _email,
+    passwordController: _password,
   );
 }
 

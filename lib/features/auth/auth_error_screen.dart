@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
-import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/auth_intro.dart';
 import '../../design_system/molecules/sign_in_form.dart';
 
@@ -12,10 +11,10 @@ import '../../design_system/molecules/sign_in_form.dart';
 /// exported values live in [demoEmail] / [demoPassword] so the screen itself
 /// stays value-agnostic.
 class AuthErrorScreen extends StatelessWidget {
-  const AuthErrorScreen({super.key, this.onBack, this.onSubmit,
+  const AuthErrorScreen({super.key, this.onSubmit,
       this.onForgotPassword, this.onGoogle, this.emailController,
       this.passwordController});
-  final VoidCallback? onBack, onSubmit, onForgotPassword, onGoogle;
+  final VoidCallback? onSubmit, onForgotPassword, onGoogle;
   final TextEditingController? emailController, passwordController;
 
   static const title = 'С возвращением!';
@@ -28,8 +27,6 @@ class AuthErrorScreen extends StatelessWidget {
 
   static const _contentWidth = 318.0;
   static const _contentTop = 61.5;
-  static const _backLeft = 34.0;
-  static const _backTop = 32.0;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -64,7 +61,6 @@ class AuthErrorScreen extends StatelessWidget {
               ),
             )),
           )),
-          Positioned(left: _backLeft, top: _backTop, child: BackChevron(buttonKey: const Key('auth-error-back'), onTap: onBack)),
         ]);
       }),
     ),

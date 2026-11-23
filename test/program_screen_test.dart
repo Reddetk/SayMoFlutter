@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
+import 'package:saymo_flutter/core/theme/figma_tokens.dart';
 import 'package:saymo_flutter/design_system/buttons/app_button.dart';
 import 'package:saymo_flutter/design_system/molecules/settings_input_card.dart';
 import 'package:saymo_flutter/features/settings/program_screen.dart';
@@ -28,19 +29,27 @@ void main() {
     expect(subtitle.top, 226);
     final card = tester.getRect(find.byType(SettingsInputCard));
     expect(card.topLeft, const Offset(45, 354));
-    expect(card.size, const Size(300, 142));
+    // Frame 509:3079: 300x140 with a 52-high field.
+    expect(card.size, const Size(300, 140));
     expect(find.text('Средний'), findsOneWidget);
     final button = tester.getRect(find.byType(AppButton));
     expect(button.topLeft, const Offset(118, 730));
   });
 
-  testWidgets('subtitle keeps the exported 262x64 box and is clipped', (tester) async {
+  testWidgets('subtitle is the 262x64 box, h3 and text/secondary',
+      (tester) async {
     await pumpScreen(tester, const ProgramScreen());
     final box = tester.getRect(find.ancestor(
         of: find.text(ProgramScreen.subtitle),
-        matching: find.byType(ClipRect)).first);
+        matching: find.byType(SizedBox)).first);
     expect(box.width, 262);
     expect(box.height, 64);
+    // Frame 509:3083: Inter Bold 24/32, secondary colour, two lines that fit.
+    final text = tester.widget<Text>(find.text(ProgramScreen.subtitle));
+    expect(text.style!.fontSize, 24);
+    expect(text.style!.fontFamily, 'Inter');
+    expect(text.style!.color, FigmaTokens.colorTextSecondary);
+    expect(text.maxLines, 2);
   });
 
   testWidgets('/settings/program route opens the screen', (tester) async {

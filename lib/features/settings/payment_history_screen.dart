@@ -41,7 +41,7 @@ class PaymentHistoryScreen extends StatelessWidget {
           child: SizedBox(width: 366, child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min, children: [
-            SizedBox(height: 64, child: Stack(children: [
+            SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
               Positioned(left: 0, top: 0, child: Semantics(
                 button: true, label: 'Назад',
                 child: GestureDetector(
@@ -61,12 +61,12 @@ class PaymentHistoryScreen extends StatelessWidget {
                   colorFilter: const ColorFilter.mode(
                       FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
             ])),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xl),
             const AppText(title, variant: AppTextVariant.h2,
                 textAlign: TextAlign.center, boxHeight: 44),
-            const SizedBox(height: 32),
+            const SizedBox(height: AppSpacing.xl),
             for (var i = 0; i < rows.length; i++) ...[
-              if (i > 0) const SizedBox(height: 8),
+              if (i > 0) const SizedBox(height: AppSpacing.xs),
               PaymentRow(date: rows[i][0], plan: rows[i][1],
                   price: rows[i][2], status: rows[i][3],
                   statusLeft: statusLefts[i]),

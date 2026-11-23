@@ -1,4 +1,4 @@
-// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
+// ignore_for_file: deprecated_member_use
 import 'dart:convert';
 import 'dart:io';
 
@@ -40,7 +40,9 @@ void main() {
       if (t is Map && (t['characters'] as String?)?.contains('Новый тариф') == true) {
         text = t['characters'] as String;
       }
-      for (final child in (node['children'] as List? ?? const [])) walk(child);
+      for (final child in (node['children'] as List? ?? const [])) {
+        walk(child);
+      }
     }
 
     Map<String, dynamic>? frame;

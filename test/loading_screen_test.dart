@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/design_system/molecules/app_spinner.dart';
 import 'package:saymo_flutter/features/loading/loading_screen.dart';
-import 'package:saymo_flutter/main.dart';
 
 Future<void> pumpScreen(WidgetTester tester, Widget screen) async {
   await tester.binding.setSurfaceSize(const Size(390, 844));

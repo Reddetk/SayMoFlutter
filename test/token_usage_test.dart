@@ -33,6 +33,41 @@ List<File> _dartFiles(String dir) => Directory(dir)
 bool _allowed(string) => string == 'Colors.transparent';
 
 void main() {
+  test('spacing tokens are never written as SizedBox or gap literals', () {
+    final spacing = <double>{};
+    for (final match in RegExp(r'static const double spacing\d+ = ([\d.]+);')
+        .allMatches(File(_tokensPath).readAsStringSync())) {
+      spacing.add(double.parse(match.group(1)!));
+    }
+    expect(spacing, isNotEmpty);
+
+    final files = [
+      ..._dartFiles('$_root/design_system'),
+      ..._dartFiles('$_root/features'),
+    ];
+    final violations = <String>[];
+    for (final file in files) {
+      final lines = file.readAsLinesSync();
+      for (var i = 0; i < lines.length; i++) {
+        final line = lines[i];
+        for (final pattern in [
+          RegExp(r'SizedBox\(\s*(?:height|width):\s*([\d.]+)'),
+          RegExp(r'SizedBox\.square\(\s*size:\s*([\d.]+)'),
+          RegExp(r'\b(?:spacing|runSpacing|gap):\s*([\d.]+)'),
+        ]) {
+          for (final match in pattern.allMatches(line)) {
+            final value = double.parse(match.group(1)!);
+            if (spacing.contains(value)) {
+              violations.add('${file.path}:${i + 1}  ${match.group(0)} is a '
+                  'spacing token; use AppSpacing');
+            }
+          }
+        }
+      }
+    }
+    expect(violations, isEmpty, reason: 'spacing literals found:\n${violations.join('\n')}');
+  });
+
   test('no design literal bypasses the token layer', () {
     final numbers = _tokenNumbers();
     final roots = [_root, '$_root/core/theme'].map((p) => p).toList();

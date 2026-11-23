@@ -8,8 +8,6 @@ abstract final class AppSpacing {
   static const double ml = FigmaTokens.spacing5;
   static const double lg = FigmaTokens.spacing6;
   static const double xl = FigmaTokens.spacing7;
-  // Application convenience value, not an exported variable.
-  static const double xxl = 48;
   static const double xxxl = FigmaTokens.spacing8;
   static const double s96 = FigmaTokens.spacing9;
   static const double s128 = FigmaTokens.spacing10;
@@ -23,8 +21,6 @@ abstract final class AppRadius {
   static const double control = md;
   static const double block = lg;
   static const double pill = full;
-  // Measured Card/Subscription radius. Input/Settings uses sm and md.
-  static const double card = 14;
 }
 /// Measured component dimensions, separate from Variables.
 abstract final class AppControlSize {
@@ -38,6 +34,10 @@ abstract final class AppControlSize {
   static const double inputHeightStandard = 57;
   static const double inputPaddingStandardH = 32;
   static const double inputPaddingStandardV = 16;
+  // Input/Settings (602:993): the 268x51 white field of the accent card.
+  static const double inputHeightSettings = 51;
+  /// Settings header block: a 64 px back circle and the wordmark beside it.
+  static const double headerHeight = 64;
   static const double lessonCircle = 68;
   static const double lessonCircleActive = 193;
 }
@@ -45,5 +45,4 @@ abstract final class AppStroke {
   static const double thin = 1;
   static const double input = 2;
   static const double icon = 3;
-  static const double lessonPath = 4;
 }

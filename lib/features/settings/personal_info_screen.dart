@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../core/theme/app_dimensions.dart';
 import '../../design_system/icons/app_icon.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
@@ -53,7 +54,7 @@ class PersonalInfoScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min, children: [
                 // Header row: 64 round back on the left, the logo on the right.
-                SizedBox(height: 64, child: Stack(children: [
+                SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
                   Positioned(left: 0, top: 0, child: Semantics(
                     button: true, label: 'Назад',
                     child: GestureDetector(
@@ -73,7 +74,7 @@ class PersonalInfoScreen extends StatelessWidget {
                       colorFilter: const ColorFilter.mode(
                           FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
                 ])),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.lg),
                 SizedBox(width: _contentWidth, child: AppText(editing ? editTitle : title,
                     variant: AppTextVariant.h2, textAlign: TextAlign.center,
                     maxLines: editing ? 2 : 1, softWrap: editing,

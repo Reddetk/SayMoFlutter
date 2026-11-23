@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/app_shadows.dart';
+import '../../core/theme/app_typography.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../foundation/app_control_state.dart';
 import 'app_button_policy.dart';
@@ -44,7 +45,7 @@ class AppButton extends StatelessWidget {
           backgroundColor: WidgetStateProperty.resolveWith((s) => AppButtonPolicy.palette(variant, _state(s)).background),
           foregroundColor: WidgetStateProperty.resolveWith((s) => AppButtonPolicy.palette(variant, _state(s)).foreground),
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-          textStyle: WidgetStatePropertyAll(Theme.of(context).textTheme.labelLarge),
+          textStyle: WidgetStatePropertyAll(AppTypography.label),
           minimumSize: const WidgetStatePropertyAll(Size(0, AppControlSize.buttonHeight)),
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(
             horizontal: AppControlSize.buttonPaddingH, vertical: AppControlSize.buttonPaddingV)),

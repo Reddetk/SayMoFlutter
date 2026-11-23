@@ -31,7 +31,7 @@ void main() {
     final border = decoration(tester).border as Border;
     expect(border.top.color, FigmaTokens.colorBorderFocus);
     expect(border.top.width, 2);
-    expect(border.top.strokeAlign, BorderSide.strokeAlignCenter);
+    expect(border.top.strokeAlign, BorderSide.strokeAlignInside);
     expect(tester.getRect(find.byType(EditableText)), before);
     node.unfocus();
     await tester.pump();

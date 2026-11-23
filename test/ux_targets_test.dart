@@ -50,7 +50,7 @@ void main() {
         onBack: () {}),
     '/forgot-password': ForgotPasswordScreen(onSubmit: () {}, onBack: () {}),
     '/reset-password': ResetPasswordScreen(onSubmit: () {}, onBack: () {}),
-    '/auth-error': AuthErrorScreen(onSubmit: () {}, onGoogle: () {}, onBack: () {}),
+    '/auth-error': AuthErrorScreen(onSubmit: () {}, onGoogle: () {}),
     '/home': HomeScreen(onMenu: () {}, onBannerTap: () {}, onLesson: (_) {},
         onHelp: () {}, onTabChanged: (_) {}),
     '/settings': SettingsScreen(onBack: () {}, onPersonalData: () {},

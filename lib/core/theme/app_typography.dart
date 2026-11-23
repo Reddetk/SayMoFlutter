@@ -40,4 +40,21 @@ abstract final class AppTypography {
     fontSize: FigmaTokens.fontSizeBody,
     height: FigmaTokens.lineHeightBody / FigmaTokens.fontSizeBody,
     fontWeight: regular, letterSpacing: FigmaTokens.letterSpacingNormal);
+
+  /// Numbers inside the home map circles (660:1637, 660:1640): Inter Bold 32 on
+  /// a 32 px line, tighter than the Onest h2 role. Measured, not a style from
+  /// the Figma styles list, so it lives here instead of in a screen.
+  static final lessonNumber = TextStyle(fontFamily: inter,
+    fontSize: FigmaTokens.fontSizeH2,
+    height: 1,
+    fontWeight: bold,
+    letterSpacing: FigmaTokens.letterSpacingTight);
+
+  /// Value of `Input/Settings` inside the accent card (509:3082): Inter Medium
+  /// 16 on a 22.4 line, tighter than the body role.
+  static final inputSettings = TextStyle(fontFamily: inter,
+    fontSize: FigmaTokens.fontSizeBody,
+    height: 1.4,
+    fontWeight: medium,
+    letterSpacing: FigmaTokens.letterSpacingNormal);
 }

@@ -2250,6 +2250,11 @@
    "note": "Linear/Chevron-left, cleaned by hand"
   },
   {
+   "file": "assets/icons/linear_chevron_left_thin.svg",
+   "source": "manual",
+   "note": "Linear/Chevron-left with the auth stroke (2 px); settings/tutorial frames use 3 px"
+  },
+  {
    "file": "assets/icons/saymo_launch_logo.svg",
    "source": "branding",
    "note": "Launch Screen logotype"

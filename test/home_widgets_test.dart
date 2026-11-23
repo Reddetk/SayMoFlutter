@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
-import 'package:saymo_flutter/design_system/buttons/app_button.dart';
 import 'package:saymo_flutter/design_system/molecules/home_header.dart';
 import 'package:saymo_flutter/design_system/molecules/info_banner.dart';
 import 'package:saymo_flutter/design_system/molecules/screen_switcher.dart';
