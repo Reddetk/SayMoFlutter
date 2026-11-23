@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../buttons/app_button.dart';
+import '../foundation/glow_pulse.dart';
 import '../inputs/app_text_field.dart';
 import 'password_field.dart';
 import 'text_link.dart';
@@ -73,7 +74,12 @@ class _SignInFormState extends State<SignInForm> {
       )),
       const SizedBox(height: AppSpacing.s96),
       Column(mainAxisSize: MainAxisSize.min, children: [
-        AppButton(label: 'Вход', onPressed: widget.onSubmit),
+        GlowPulse(
+          color: FigmaTokens.colorButtonBgDefault,
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          blurRadius: 20, spreadRadius: 2, maxAlpha: 0.16,
+          child: AppButton(label: 'Вход', onPressed: widget.onSubmit),
+        ),
         const SizedBox(height: AppSpacing.xl),
         AppButton(
           label: 'Войти через Google аккаунт',

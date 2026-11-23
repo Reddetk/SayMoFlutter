@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../design_system/molecules/settings_header.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../../design_system/foundation/glow_pulse.dart';
 import '../../design_system/typography/app_text.dart';
 
 /// Final Figma frame 519:3161, 390 x 844.
@@ -64,10 +65,14 @@ class SubscriptionScreen extends StatelessWidget {
           Positioned(left: _left, top: _cardTop, child: _Card(height: _card1Height,
             children: [
               // Frame 616:1337: 167x40 green pill at 169/69 inside the card.
-      Positioned(left: 169, top: 69, child: Container(key: const Key('price-pill'),
-        width: 167, height: 40,
-        decoration: BoxDecoration(color: FigmaTokens.colorBrandSecondary,
-          borderRadius: BorderRadius.circular(AppRadius.pricePill)))),
+      Positioned(left: 169, top: 69, child: GlowPulse(
+        color: FigmaTokens.colorBrandSecondary,
+        borderRadius: BorderRadius.circular(AppRadius.pricePill),
+        minAlpha: 0.12, maxAlpha: 0.30, blurRadius: 18, spreadRadius: 2,
+        child: Container(key: const Key('price-pill'),
+          width: 167, height: 40,
+          decoration: BoxDecoration(color: FigmaTokens.colorBrandSecondary,
+            borderRadius: BorderRadius.circular(AppRadius.pricePill))))),
       const Positioned(left: 34, top: 27, child: AppText(currentPlanLabel,
                   variant: AppTextVariant.h3)),
               const Positioned(left: 34, top: 77, child: AppText(planName,

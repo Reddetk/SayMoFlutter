@@ -20,8 +20,7 @@ void main() {
     await tester.pumpWidget(host(const LessonNode(
         kind: LessonKind.active, number: '4')));
     expect(tester.getSize(find.byType(LessonNode)), const Size(193, 193));
-    final circle = tester.widget<DecoratedBox>(find.descendant(
-        of: find.byType(LessonNode), matching: find.byType(DecoratedBox)).first);
+    final circle = tester.widget<Container>(find.byKey(const Key('lesson-active')));
     expect((circle.decoration as BoxDecoration).color, const Color(0xFF868AAF));
     final number = tester.widget<Text>(find.text('4'));
     expect(number.style!.fontSize, 128);

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../foundation/glow_pulse.dart';
 import '../typography/app_text.dart';
 
 enum LessonKind { active, completed, locked }
@@ -30,15 +31,20 @@ class LessonNode extends StatelessWidget {
   Widget build(BuildContext context) => switch (kind) {
     LessonKind.active => Semantics(button: true, label: 'Занятие $number',
         onTap: onTap,
-        child: GestureDetector(onTap: onTap, child: Container(
-          key: const Key('lesson-active'),
-          width: activeSize, height: activeSize,
-          decoration: const BoxDecoration(
-            color: FigmaTokens.colorStateLockedHover, shape: BoxShape.circle,
-            boxShadow: AppShadows.control,
+        child: GestureDetector(onTap: onTap, child: GlowPulse(
+          color: FigmaTokens.colorStateLockedHover,
+          borderRadius: BorderRadius.circular(activeSize / 2),
+          blurRadius: 30, spreadRadius: 2, maxAlpha: 0.16,
+          child: Container(
+            key: const Key('lesson-active'),
+            width: activeSize, height: activeSize,
+            decoration: const BoxDecoration(
+              color: FigmaTokens.colorStateLockedHover, shape: BoxShape.circle,
+              boxShadow: AppShadows.control,
+            ),
+            child: Center(child: AppText(number,
+              variant: AppTextVariant.display, tone: AppTextTone.primary)),
           ),
-          child: Center(child: AppText(number,
-            variant: AppTextVariant.display, tone: AppTextTone.primary)),
         ))),
     LessonKind.completed => Semantics(button: true, label: label, onTap: onTap,
         child: GestureDetector(onTap: onTap, child: Container(
