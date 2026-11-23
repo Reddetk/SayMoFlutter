@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/icons/app_icon.dart';
+import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/molecules/tutorial_popup.dart';
 import '../../design_system/typography/app_text.dart';
 import 'trial_lesson_screen.dart';
@@ -9,8 +10,8 @@ import 'trial_lesson_screen.dart';
 /// Final Figma frame 485:6999, 390 x 844.
 class SubmitAnswerScreen extends StatelessWidget {
   const SubmitAnswerScreen({super.key, this.onBack, this.onPrevHint,
-      this.onNextHint});
-  final VoidCallback? onBack, onPrevHint, onNextHint;
+      this.onNextHint, this.onHint});
+  final VoidCallback? onBack, onPrevHint, onNextHint, onHint;
 
   static const lessonTitle = 'Занятие №1';
   static const popupText = 'Когда выполните задание, сфотографируйте его, '
@@ -33,6 +34,7 @@ class SubmitAnswerScreen extends StatelessWidget {
           child: const AppIcon(AppIconKind.chevronLeft),
         ),
       )),
+      Positioned(left: 322, top: 32, child: LessonHintButton(onTap: onHint)),
       const Positioned(left: 24, top: 80, child: SizedBox(width: 342,
         child: AppText(lessonTitle, variant: AppTextVariant.h2))),
       // Frame: the task text is 343 wide at 25/165 and runs past the viewport.

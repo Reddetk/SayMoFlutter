@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
 import '../../design_system/icons/app_icon.dart';
+import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/typography/app_text.dart';
 
 /// Final Figma frame 509:860, 390 x 844.
@@ -37,6 +38,7 @@ class TutorialCreativeScreen extends StatelessWidget {
       )),
       // Hint bulb (531:1358) is not exported yet: the node is not reachable via
       // getNodeByIdAsync in the current Figma session, so the control is absent.
+      Positioned(left: 322, top: 32, child: LessonHintButton(onTap: onHint)),
       const Positioned(left: 24, top: 80, child: SizedBox(width: 342,
         child: AppText(lessonTitle, variant: AppTextVariant.h2))),
       const Positioned(left: 98, top: 123, child: SizedBox(width: 195,
