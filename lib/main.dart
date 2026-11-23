@@ -85,6 +85,10 @@ class SayMoApp extends StatelessWidget {
       onBack: () => Navigator.of(context).maybePop(),
       onAnswer: (answer) => _pending(context, answer),
     ),
+    '/trial/lesson-03': (context) => TutorialCreativeScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onDone: () => _pending(context, 'Занятие завершено'),
+    ),
     '/tutorial/creative': (context) => TutorialCreativeScreen(
       onBack: () => Navigator.of(context).maybePop(),
     ),

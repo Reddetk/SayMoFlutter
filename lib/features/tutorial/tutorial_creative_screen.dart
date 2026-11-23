@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../../design_system/buttons/app_button.dart';
 import '../../design_system/icons/app_icon.dart';
 import '../../design_system/typography/app_text.dart';
 
@@ -9,14 +10,15 @@ import '../../design_system/typography/app_text.dart';
 /// The exercises are the exported screenshots (`tutorial_1..4.png`, nodes
 /// 531:1349..531:1354), not redrawn shapes.
 class TutorialCreativeScreen extends StatelessWidget {
-  const TutorialCreativeScreen({super.key, this.onBack, this.onHint});
-  final VoidCallback? onBack, onHint;
+  const TutorialCreativeScreen({super.key, this.onBack, this.onHint, this.onDone});
+  final VoidCallback? onBack, onHint, onDone;
 
   static const lessonTitle = 'Занятие №3';
   static const lessonKind = 'Творческое';
   static const intro = 'Расставьте буквы в соответствии с цифрами. '
       'Какие слова получились?';
   static const task = 'Дорисуйте домики так, чтобы они стали одинаковые.';
+  static const doneLabel = 'Занятие выполнено';
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -47,6 +49,10 @@ class TutorialCreativeScreen extends StatelessWidget {
       const Positioned(left: 20, top: 685, child: SizedBox(width: 350,
         child: AppText(task, variant: AppTextVariant.body, boxHeight: 64))),
       _image('tutorial_4', top: 765, height: 101),
+      // Frame 509:911 adds the completion action at 72/767.
+      if (onDone != null) Positioned(left: 72, top: 767, child: SizedBox(
+        width: 246, height: 56, child: AppButton(
+          label: doneLabel, fullWidth: true, onPressed: onDone))),
     ]))),
   );
 
