@@ -39,19 +39,49 @@ class TrialLessonScreen extends StatefulWidget {
   State<TrialLessonScreen> createState() => _TrialLessonScreenState();
 }
 
-class _TrialLessonScreenState extends State<TrialLessonScreen> {
-  bool _attachOpen = false;
+class _TrialLessonScreenState extends State<TrialLessonScreen>
+    with SingleTickerProviderStateMixin {
   bool _hintOpen = false;
+  /// The clip has grown into the "Занятие выполнено" action.
+  bool _attached = false;
+  late final AnimationController _sheet = AnimationController(
+      vsync: this, duration: sheetSlide);
+  bool get _sheetOpen => _sheet.value > 0;
 
+  /// Frame 264 is 407x408: as a bottom sheet it rests at 436..844 and slides in
+  /// from below the screen.
+  static const sheetHeight = AttachPopup.height;
+  static const sheetTop = 844.0 - sheetHeight;
+  /// 360 ms total: the 220 ms morph runs first, the sheet starts at 30% and
+  /// lands at the end.
+  static const sheetSlide = Duration(milliseconds: 360);
+  @override
+  void dispose() {
+    _sheet.dispose();
+    super.dispose();
+  }
+
+  /// One tap: the clip morphs into the action and the photo sheet rises.
   void _openAttach() {
     if (widget.onAttach != null) {
       widget.onAttach!();
       return;
     }
-    setState(() => _attachOpen = true);
+    setState(() => _attached = true);
+    _sheet.forward();
   }
 
-  void _closeAttach() => setState(() => _attachOpen = false);
+  void _closeAttach() => _sheet.reverse();
+
+  /// Decided at tap time, not at build time: the action is not rebuilt by the
+  /// sheet animation, so a captured closure would keep the old branch.
+  void _onActionTap() {
+    if (_sheetOpen || _sheet.isAnimating) {
+      _closeAttach();
+      return;
+    }
+    _openAttach();
+  }
 
   /// The bulb is the walkthrough, not a snackbar: it works on every lesson.
   void _openHint() {
@@ -70,25 +100,49 @@ class _TrialLessonScreenState extends State<TrialLessonScreen> {
       title: widget.number, runs: widget.runs,
       bodyLeft: widget.bodyLeft, bodyTop: widget.bodyTop,
       onBack: widget.onBack, onHint: _openHint,
-      onAttach: _openAttach,
+      // The screen draws the morphing clip itself, under the sheet.
+      showAttach: false,
     ),
-    if (_attachOpen) ...[
-      Positioned.fill(child: IgnorePointer(child: Container(
-        key: const Key('attach-scrim'),
-        color: FigmaTokens.colorBlack900.withValues(alpha: 0.25)))),
-      Center(child: Container(
-        key: const Key('attach-popup'),
-        decoration: const BoxDecoration(boxShadow: AppShadows.card),
-        child: AttachPopup(
-          onClose: _closeAttach,
-          onDone: () {
-            _closeAttach();
-            widget.onUploadDone?.call();
-          },
-        ),
-      )),
-    ],
-    if (_hintOpen) LessonHintOverlay(onClose: _closeHint),
+    // The action: 67x65 clip at 305/762 or the 246x56 button at 126/767, both
+    // anchored to the right edge so it grows leftwards. It sits below the sheet:
+    // once the sheet covers the bottom, the sheet's own action is the one on
+    // screen, and the pill is back as soon as the sheet is dismissed.
+    AnimatedPositioned(
+      duration: LessonAttachButton.morph, curve: Curves.easeOutCubic,
+      right: 18, bottom: _attached ? 21 : 17,
+      child: LessonAttachButton(
+        expanded: _attached,
+        onTap: _onActionTap,
+      ),
+    ),
+    AnimatedBuilder(animation: _sheet, builder: (context, child) {
+      // The morph of the action goes first (0..220 ms), the sheet follows after
+      // a short beat, so the button is seen growing before the sheet covers it.
+      final t = Curves.easeOutCubic
+          .transform(const Interval(0.3, 1).transform(_sheet.value));
+      if (t == 0) return const SizedBox.shrink();
+      return Stack(children: [
+        Positioned.fill(child: GestureDetector(
+          key: const Key('attach-scrim'),
+          behavior: HitTestBehavior.opaque,
+          onTap: _closeAttach,
+          child: ColoredBox(color: FigmaTokens.colorBlack900
+              .withValues(alpha: 0.25 * t)))),
+        Positioned(left: -8, top: sheetTop + sheetHeight * (1 - t), child: child!),
+      ]);
+    }, child: Container(
+      key: const Key('attach-popup'),
+      decoration: const BoxDecoration(boxShadow: AppShadows.card),
+      child: AttachPopup(
+        onClose: _closeAttach,
+        onDone: () {
+          _closeAttach();
+          widget.onUploadDone?.call();
+        },
+      ),
+    )),
+    if (_hintOpen) LessonHintOverlay(
+        attachExpanded: _attached, onClose: _closeHint),
   ]);
 }
 

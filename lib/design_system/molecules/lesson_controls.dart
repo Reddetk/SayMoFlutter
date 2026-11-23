@@ -1,7 +1,9 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../icons/app_icon.dart';
+import '../typography/app_text.dart';
 import 'back_chevron.dart';
 
 /// The two header controls of the Trial frames: `Button/Lightbulb`
@@ -31,30 +33,52 @@ class LessonHintButton extends StatelessWidget {
 }
 
 class LessonAttachButton extends StatelessWidget {
-  const LessonAttachButton({super.key, this.onTap,
+  const LessonAttachButton({super.key, this.onTap, this.expanded = false,
       this.buttonKey = const Key('lesson-attach')});
   final VoidCallback? onTap;
   /// The lesson page uses `lesson-attach`; the walkthrough overlay draws a
   /// second, non-interactive copy and needs its own key.
   final Key buttonKey;
 
+  /// True once the answer is attached: the 67x65 clip grows into the 246x56
+  /// "Занятие выполнено" action of frames 509:911 / 509:755. The frame has no
+  /// expanded variant of `Button/Attach`, so the geometry is the exported wide
+  /// button, anchored to the clip's right edge.
+  final bool expanded;
+
   static const width = 67.0;
   static const height = 65.0;
+  static const expandedWidth = 246.0;
+  static const expandedHeight = 56.0;
+  static const doneLabel = 'Занятие выполнено';
+  /// The morph of the clip into the action, and back.
+  static const morph = Duration(milliseconds: 220);
 
   @override
   Widget build(BuildContext context) => Semantics(
-    button: true, label: 'Прикрепить фото',
+    button: true, label: expanded ? doneLabel : 'Прикрепить фото',
     child: GestureDetector(
       key: buttonKey,
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: Container(
-        width: width, height: height,
-        decoration: const BoxDecoration(
+      child: AnimatedContainer(
+        duration: morph, curve: Curves.easeOutCubic,
+        width: expanded ? expandedWidth : width,
+        height: expanded ? expandedHeight : height,
+        decoration: BoxDecoration(
           color: FigmaTokens.colorButtonBgDefault,
-          borderRadius: BorderRadius.all(Radius.circular(9999))),
-        child: const Center(child: AppIcon(AppIconKind.paperClip, size: 62,
-            tone: AppIconTone.inverse)),
+          borderRadius: BorderRadius.circular(
+              expanded ? AppRadius.control : FigmaTokens.radiusFull),
+        ),
+        child: Center(child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 140),
+          child: expanded
+              ? const AppText(doneLabel, key: Key('lesson-attach-done'),
+                  variant: AppTextVariant.label, tone: AppTextTone.inverse,
+                  maxLines: 1)
+              : const AppIcon(AppIconKind.paperClip, size: 62,
+                  tone: AppIconTone.inverse),
+        )),
       ),
     ),
   );

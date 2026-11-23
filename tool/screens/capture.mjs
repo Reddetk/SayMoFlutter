@@ -29,10 +29,14 @@ for (const screen of screens) {
     // Let Google Fonts arrive and the first frame settle. A screen whose
     // overlay appears on a timer can shorten or extend this.
     await page.waitForTimeout(screen.wait ?? 2500);
-    // A stateful screen: the entry's click opens its popup before the shot.
+    // A stateful screen: the entry's click (or clicks) opens its popup before
+    // the shot. Several clicks run in order.
     if (screen.click) {
-      await page.mouse.click(screen.click[0], screen.click[1]);
-      await page.waitForTimeout(600);
+      const clicks = Array.isArray(screen.click[0]) ? screen.click : [screen.click];
+      for (const [x, y] of clicks) {
+        await page.mouse.click(x, y);
+        await page.waitForTimeout(600);
+      }
     }
     await page.screenshot({ path: join(outDir, `${screen.file}.png`) });
     console.log('ok', screen.route, '->', screen.file);

@@ -30,9 +30,13 @@ const lessonHints = <LessonHint>[
 /// step hides the back arrow (485:6878) and the last forward arrow closes the
 /// walkthrough.
 class LessonHintOverlay extends StatefulWidget {
-  const LessonHintOverlay({super.key, required this.onClose, this.startAt = 0});
+  const LessonHintOverlay({super.key, required this.onClose, this.startAt = 0,
+      this.attachExpanded = false});
   final VoidCallback onClose;
   final int startAt;
+  /// Mirrors the lesson's action: once the clip has grown into "Занятие
+  /// выполнено", the walkthrough points at that button instead of the clip.
+  final bool attachExpanded;
 
   @override
   State<LessonHintOverlay> createState() => _LessonHintOverlayState();
@@ -72,7 +76,9 @@ class _LessonHintOverlayState extends State<LessonHintOverlay> {
       onNext: _forward,
     )),
     // The paperclip the second step points at, above the scrim.
-    const Positioned(left: 305, top: 762, child: IgnorePointer(
-      child: LessonAttachButton(buttonKey: Key('hint-attach')))),
+    Positioned(right: 18, bottom: widget.attachExpanded ? 21 : 17,
+      child: IgnorePointer(child: LessonAttachButton(
+          buttonKey: const Key('hint-attach'),
+          expanded: widget.attachExpanded))),
   ]);
 }

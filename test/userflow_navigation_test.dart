@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/design_system/buttons/app_button.dart';
+import 'package:saymo_flutter/design_system/molecules/lesson_controls.dart';
 import 'package:saymo_flutter/design_system/molecules/screen_switcher.dart';
 import 'package:saymo_flutter/features/auth/forgot_password_screen.dart';
 import 'package:saymo_flutter/features/auth/reset_password_screen.dart';
@@ -242,15 +243,18 @@ void main() {
     await tapText(tester, 'Попробовать бесплатно');
     expect(spy.current, '/trial/lesson-01');
 
-    // The paperclip opens the frame-264 photo popup without leaving the screen.
+    // The paperclip grows into the action and the sheet rises from the bottom.
     await tester.tap(find.byKey(const Key('lesson-attach')));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const Key('attach-popup')), findsOneWidget);
-    expect(find.text('Занятие выполнено'), findsOneWidget);
+    expect(find.text(LessonAttachButton.doneLabel), findsWidgets);
     expect(spy.current, '/trial/lesson-01');
 
     // Frame 485:7083 navigates to Trial / Difficulty selection.
-    await tapText(tester, 'Занятие выполнено');
+    await tester.tap(find.widgetWithText(AppButton, LessonAttachButton.doneLabel));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(spy.current, '/trial/difficulty');
 
     await tester.tap(find.byType(AppButton).last);
@@ -261,7 +265,10 @@ void main() {
     // Lesson 02 upload -> Tutorial / Creative Lesson (509:836).
     await tester.tap(find.byKey(const Key('lesson-attach')));
     await tester.pump();
-    await tapText(tester, 'Занятие выполнено');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.widgetWithText(AppButton, LessonAttachButton.doneLabel));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(spy.current, '/trial/lesson-03');
 
     // Frame 509:954 opens Popup/Buttons over the lesson.
