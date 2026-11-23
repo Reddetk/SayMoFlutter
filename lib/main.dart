@@ -19,6 +19,7 @@ import 'features/settings/security_code_screen.dart';
 import 'features/settings/security_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/tutorial/trial_difficulty_screen.dart';
+import 'features/tutorial/submit_answer_screen.dart';
 import 'features/tutorial/trial_lesson_screen.dart';
 import 'features/tutorial/tutorial_creative_screen.dart';
 import 'features/settings/subscription_change_screen.dart';
@@ -84,6 +85,9 @@ class SayMoApp extends StatelessWidget {
     '/trial/difficulty': (context) => TrialDifficultyScreen(
       onBack: () => Navigator.of(context).maybePop(),
       onAnswer: (answer) => _pending(context, answer),
+    ),
+    '/trial/submit-answer': (context) => SubmitAnswerScreen(
+      onBack: () => Navigator.of(context).maybePop(),
     ),
     '/trial/lesson-03': (context) => TutorialCreativeScreen(
       onBack: () => Navigator.of(context).maybePop(),
