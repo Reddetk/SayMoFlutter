@@ -15,10 +15,10 @@ class TutorialPopupPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: FigmaTokens.colorBackgroundPrimary,
-    body: const Align(
+    body: Align(
       alignment: Alignment.topLeft,
       child: Padding(
-        padding: EdgeInsets.only(left: 6, top: 100),
+        padding: const EdgeInsets.only(left: 6, top: 100),
         child: TutorialPopup(text: TutorialPopup.defaultText),
       ),
     ),
