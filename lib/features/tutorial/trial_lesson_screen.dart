@@ -7,6 +7,7 @@ import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/typography/app_text.dart';
 import 'attach_popup.dart';
+import 'lesson_hints.dart';
 import 'trial_lesson_content.dart';
 
 export 'trial_lesson_content.dart';
@@ -40,6 +41,7 @@ class TrialLessonScreen extends StatefulWidget {
 
 class _TrialLessonScreenState extends State<TrialLessonScreen> {
   bool _attachOpen = false;
+  bool _hintOpen = false;
 
   void _openAttach() {
     if (widget.onAttach != null) {
@@ -51,12 +53,23 @@ class _TrialLessonScreenState extends State<TrialLessonScreen> {
 
   void _closeAttach() => setState(() => _attachOpen = false);
 
+  /// The bulb is the walkthrough, not a snackbar: it works on every lesson.
+  void _openHint() {
+    if (widget.onHint != null) {
+      widget.onHint!();
+      return;
+    }
+    setState(() => _hintOpen = true);
+  }
+
+  void _closeHint() => setState(() => _hintOpen = false);
+
   @override
   Widget build(BuildContext context) => Stack(children: [
     TrialLessonPage(
       title: widget.number, runs: widget.runs,
       bodyLeft: widget.bodyLeft, bodyTop: widget.bodyTop,
-      onBack: widget.onBack, onHint: widget.onHint,
+      onBack: widget.onBack, onHint: _openHint,
       onAttach: _openAttach,
     ),
     if (_attachOpen) ...[
@@ -75,6 +88,7 @@ class _TrialLessonScreenState extends State<TrialLessonScreen> {
         ),
       )),
     ],
+    if (_hintOpen) LessonHintOverlay(onClose: _closeHint),
   ]);
 }
 

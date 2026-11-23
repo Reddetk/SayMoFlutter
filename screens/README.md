@@ -1,10 +1,10 @@
 # Экраны SayMo
 
-Снимки всех 42 маршрутов приложения и 38 фреймов Figma для
+Снимки всех 43 маршрутов приложения и 38 фреймов Figma для
 сравнения. Приложение — слева, макет — справа; клик открывает картинку в полном
 размере.
 
-Обновлено: 2026-11-23 19:15 UTC, коммит `e990f50`.
+Обновлено: 2026-11-23 19:40 UTC, коммит `016bf5f`.
 
 Каждый коммит, меняющий `lib/` или `assets/`, пересобирает эти снимки
 (GitHub Actions, `.github/workflows/screens.yml`), поэтому историю изменений
@@ -42,6 +42,7 @@ node tool/screens/gallery.mjs
 | Главная: тариф завершен<br><code>/home/expired</code> | <a href="app/home-expired.png"><img src="app/home-expired.png" width="240" alt="Главная: тариф завершен"></a> | <a href="figma/home-expired.png"><img src="figma/home-expired.png" width="240" alt="Главная: тариф завершен (Figma)"></a> |
 | Выбор тарифа<br><code>/subscription</code> | <a href="app/subscription-choise.png"><img src="app/subscription-choise.png" width="240" alt="Выбор тарифа"></a> | <a href="figma/subscription-choise.png"><img src="figma/subscription-choise.png" width="240" alt="Выбор тарифа (Figma)"></a> |
 | Пробный урок 1<br><code>/trial/lesson-01</code> | <a href="app/trial-lesson-01.png"><img src="app/trial-lesson-01.png" width="240" alt="Пробный урок 1"></a> | <a href="figma/trial-lesson-01.png"><img src="figma/trial-lesson-01.png" width="240" alt="Пробный урок 1 (Figma)"></a> |
+| Урок 1: подсказка<br><code>/trial/lesson-01</code> | <a href="app/trial-lesson-hint.png"><img src="app/trial-lesson-hint.png" width="240" alt="Урок 1: подсказка"></a> | — |
 | Урок 1: попап фото<br><code>/trial/lesson-01</code> | <a href="app/trial-attach-popup.png"><img src="app/trial-attach-popup.png" width="240" alt="Урок 1: попап фото"></a> | <a href="figma/trial-attach-popup.png"><img src="figma/trial-attach-popup.png" width="240" alt="Урок 1: попап фото (Figma)"></a> |
 | Пробный урок 2<br><code>/trial/lesson-02</code> | <a href="app/trial-lesson-02.png"><img src="app/trial-lesson-02.png" width="240" alt="Пробный урок 2"></a> | <a href="figma/trial-lesson-02.png"><img src="figma/trial-lesson-02.png" width="240" alt="Пробный урок 2 (Figma)"></a> |
 | Пробный урок 3<br><code>/trial/lesson-03</code> | <a href="app/trial-lesson-03.png"><img src="app/trial-lesson-03.png" width="240" alt="Пробный урок 3"></a> | <a href="figma/trial-lesson-03.png"><img src="figma/trial-lesson-03.png" width="240" alt="Пробный урок 3 (Figma)"></a> |

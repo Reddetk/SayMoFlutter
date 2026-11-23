@@ -14,6 +14,7 @@ export const screens = [
   { route: '/home/expired', file: 'home-expired', title: 'Главная: тариф завершен', group: 'Главная и уроки', figma: 'home-expired' },
   { route: '/subscription', file: 'subscription-choise', title: 'Выбор тарифа', group: 'Главная и уроки', figma: 'subscription-choise' },
   { route: '/trial/lesson-01', file: 'trial-lesson-01', title: 'Пробный урок 1', group: 'Главная и уроки', figma: 'trial-lesson-01' },
+  { route: '/trial/lesson-01', file: 'trial-lesson-hint', title: 'Урок 1: подсказка', group: 'Главная и уроки', figma: null, click: [344, 54] },
   { route: '/trial/lesson-01', file: 'trial-attach-popup', title: 'Урок 1: попап фото', group: 'Главная и уроки', figma: 'trial-attach-popup', click: [338, 795] },
   { route: '/trial/lesson-02', file: 'trial-lesson-02', title: 'Пробный урок 2', group: 'Главная и уроки', figma: 'trial-lesson-02' },
   { route: '/trial/lesson-03', file: 'trial-lesson-03', title: 'Пробный урок 3', group: 'Главная и уроки', figma: 'trial-lesson-03' },

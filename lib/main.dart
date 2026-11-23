@@ -95,7 +95,6 @@ class SayMoApp extends StatelessWidget {
     '/trial/lesson-01': (context) => TrialLessonScreen(
       number: 'Занятие №1', runs: trialLessonOne,
       onBack: () => _back(context),
-      onHint: () => _pending(context, 'Подсказка'),
       // Frame 264 "Занятие выполнено" -> Trial / Difficulty selection (509:756).
       onUploadDone: () => _to(context, '/trial/difficulty'),
     ),
@@ -104,7 +103,6 @@ class SayMoApp extends StatelessWidget {
       // Frame 531:1295 nudges the body to 23/156.
       bodyLeft: 23, bodyTop: 156,
       onBack: () => _back(context),
-      onHint: () => _pending(context, 'Подсказка'),
       // Frame 264 "Занятие выполнено" -> Tutorial / Creative Lesson (509:860).
       onUploadDone: () => _to(context, '/trial/lesson-03'),
     ),
@@ -130,14 +128,12 @@ class SayMoApp extends StatelessWidget {
       // right one forward to the restart hint.
       onPrevHint: () => _to(context, '/tutorial/lesson-completion'),
       onNextHint: () => _to(context, '/tutorial/restart'),
-      onHint: () => _pending(context, 'Подсказка'),
       onAttach: () => _pending(context, 'Загрузка фото'),
     ),
     '/tutorial/lesson-completion': (context) => LessonCompletionScreen(
       onBack: () => _back(context),
       // Frame 485:6878 draws a single right arrow to Submit Answer.
       onNextHint: () => _to(context, '/trial/submit-answer'),
-      onHint: () => _pending(context, 'Подсказка'),
       onAttach: () => _pending(context, 'Загрузка фото'),
     ),
     '/tutorial/restart': (context) => RestartTutorialScreen(
@@ -145,7 +141,6 @@ class SayMoApp extends StatelessWidget {
       // Frame 485:7026: back to Submit Answer, forward to the first lesson.
       onPrevHint: () => _to(context, '/trial/submit-answer'),
       onNextHint: () => _to(context, '/trial/lesson-01'),
-      onHint: () => _pending(context, 'Подсказка'),
       onAttach: () => _pending(context, 'Загрузка фото'),
     ),
     '/loading': (context) => const LoadingScreen(),

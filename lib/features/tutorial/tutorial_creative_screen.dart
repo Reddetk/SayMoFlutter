@@ -6,6 +6,7 @@ import '../../design_system/buttons/app_button.dart';
 import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/typography/app_text.dart';
+import 'lesson_hints.dart';
 import 'trial_finished_popup.dart';
 
 /// Final Figma frame 509:860 / 509:911, 390 x 844.
@@ -51,6 +52,17 @@ class _TutorialCreativeScreenState extends State<TutorialCreativeScreen> {
     setState(() => _finished = true);
   }
 
+  bool _hintOpen = false;
+
+  /// The bulb is the walkthrough of how lessons work (485:6878 chain).
+  void _openHint() {
+    if (widget.onHint != null) {
+      widget.onHint!();
+      return;
+    }
+    setState(() => _hintOpen = true);
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: FigmaTokens.colorBackgroundPrimary,
@@ -63,7 +75,7 @@ class _TutorialCreativeScreenState extends State<TutorialCreativeScreen> {
           color: FigmaTokens.colorBackgroundSurface)),
         // Header: bare chevron at 24/32, the hint bulb at 322/32.
         Positioned(left: 24, top: 32, child: BackChevron(buttonKey: const Key('tutorial-back'), onTap: widget.onBack)),
-        Positioned(left: 322, top: 32, child: LessonHintButton(onTap: widget.onHint)),
+        Positioned(left: 322, top: 32, child: LessonHintButton(onTap: _openHint)),
         const Positioned(left: 24, top: 80, child: SizedBox(width: 342,
           child: AppText(TutorialCreativeScreen.lessonTitle, variant: AppTextVariant.h2,
               textAlign: TextAlign.center))),
@@ -93,6 +105,8 @@ class _TutorialCreativeScreenState extends State<TutorialCreativeScreen> {
             onPressed: _onDone))),
       ]))),
       if (_finished) ..._finishedOverlay(),
+      if (_hintOpen) LessonHintOverlay(
+          onClose: () => setState(() => _hintOpen = false)),
     ]),
   );
 

@@ -31,8 +31,12 @@ class LessonHintButton extends StatelessWidget {
 }
 
 class LessonAttachButton extends StatelessWidget {
-  const LessonAttachButton({super.key, this.onTap});
+  const LessonAttachButton({super.key, this.onTap,
+      this.buttonKey = const Key('lesson-attach')});
   final VoidCallback? onTap;
+  /// The lesson page uses `lesson-attach`; the walkthrough overlay draws a
+  /// second, non-interactive copy and needs its own key.
+  final Key buttonKey;
 
   static const width = 67.0;
   static const height = 65.0;
@@ -41,7 +45,7 @@ class LessonAttachButton extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: true, label: 'Прикрепить фото',
     child: GestureDetector(
-      key: const Key('lesson-attach'),
+      key: buttonKey,
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(

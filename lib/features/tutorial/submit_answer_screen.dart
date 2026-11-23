@@ -3,13 +3,16 @@ import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/molecules/tutorial_popup.dart';
+import 'lesson_hints.dart';
 import 'trial_lesson_screen.dart';
 
 /// Final Figma frame 485:6999, 390 x 844.
 ///
 /// The lesson page under a 50% `stateLocked` scrim, the coach mark at 6/595 and
-/// the paperclip at 305/762 — the control the popup asks the user to press.
-class SubmitAnswerScreen extends StatelessWidget {
+/// the paperclip at 305/762 — the control the popup asks the user to press. The
+/// bulb opens the same walkthrough the coach mark is part of, so the hint is
+/// never a dead control.
+class SubmitAnswerScreen extends StatefulWidget {
   const SubmitAnswerScreen({super.key, this.onBack, this.onPrevHint,
       this.onNextHint, this.onHint, this.onAttach, this.runs = trialLessonOne});
   final VoidCallback? onBack, onPrevHint, onNextHint, onHint, onAttach;
@@ -20,17 +23,38 @@ class SubmitAnswerScreen extends StatelessWidget {
       'нажмите на значок скрепки и отправьте фото ответа';
 
   @override
+  State<SubmitAnswerScreen> createState() => _SubmitAnswerScreenState();
+}
+
+class _SubmitAnswerScreenState extends State<SubmitAnswerScreen> {
+  bool _hintOpen = false;
+
+  void _openHint() {
+    if (widget.onHint != null) {
+      widget.onHint!();
+      return;
+    }
+    setState(() => _hintOpen = true);
+  }
+
+  @override
   Widget build(BuildContext context) => Stack(children: [
-    TrialLessonPage(title: lessonTitle, runs: runs, bodyTop: 165,
-        onBack: onBack, onHint: onHint, showAttach: false),
-    Positioned(left: -8, top: 0, child: IgnorePointer(child: Container(
-      key: const Key('submit-scrim'),
-      width: 406, height: 844,
-      color: FigmaTokens.colorStateLocked.withValues(alpha: 0.5),
-    ))),
-    Positioned(left: 6, top: 595, child: TutorialPopup(
-      text: popupText, onPrev: onPrevHint, onNext: onNextHint)),
-    Positioned(left: 305, top: 762,
-      child: LessonAttachButton(onTap: onAttach)),
+    TrialLessonPage(title: SubmitAnswerScreen.lessonTitle, runs: widget.runs,
+        bodyTop: 165, onBack: widget.onBack, onHint: _openHint,
+        showAttach: false),
+    if (!_hintOpen) ...[
+      Positioned(left: -8, top: 0, child: IgnorePointer(child: Container(
+        key: const Key('submit-scrim'),
+        width: 406, height: 844,
+        color: FigmaTokens.colorStateLocked.withValues(alpha: 0.5),
+      ))),
+      Positioned(left: 6, top: 595, child: TutorialPopup(
+        text: SubmitAnswerScreen.popupText,
+        onPrev: widget.onPrevHint, onNext: widget.onNextHint)),
+      Positioned(left: 305, top: 762,
+        child: LessonAttachButton(onTap: widget.onAttach)),
+    ],
+    if (_hintOpen) LessonHintOverlay(
+        onClose: () => setState(() => _hintOpen = false)),
   ]);
 }
