@@ -103,7 +103,8 @@ for (const job of jobs) {
     // A slug ending in .png exports a raster (image fills, screenshots).
     const isPng = job.slug.endsWith('.png');
     const svg = await figmaEval(`(async () => {
-      const node = await figma.getNodeByIdAsync(${JSON.stringify(job.id)});
+      let node = await figma.getNodeByIdAsync(${JSON.stringify(job.id)});
+      if (!node) { await figma.loadAllPagesAsync(); node = figma.root.findOne((n) => n.id === ${JSON.stringify(job.id)}); }
       if (!node) return null;
       const bytes = await node.exportAsync(${isPng
         ? "{ format: 'PNG', constraint: { type: 'SCALE', value: 2 } }"
