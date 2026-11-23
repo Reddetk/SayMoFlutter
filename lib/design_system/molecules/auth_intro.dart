@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../typography/app_text.dart';
+import '../assets/app_assets.dart';
 
 /// Auth header: the SayMo wordmark above the screen title.
 ///
@@ -59,7 +60,7 @@ class AuthIntro extends StatelessWidget {
               // The export puts the bird mark over the characters, not next to.
               Positioned(left: markLeft, top: markTop,
                 width: markWidth, height: markHeight,
-                child: SvgPicture.asset('assets/icons/wordmark_mark.svg',
+                child: SvgPicture.asset(AppAssets.wordmarkMark,
                   width: markWidth, height: markHeight,
                   colorFilter: const ColorFilter.mode(
                       FigmaTokens.colorTextPrimary, BlendMode.srcIn)),

@@ -1,8 +1,7 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../design_system/icons/app_icon.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import '../../design_system/molecules/settings_header.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/typography/app_text.dart';
 
@@ -54,26 +53,7 @@ class SubscriptionScreen extends StatelessWidget {
         child: Stack(children: [
           Positioned(left: _left, top: _top, child: SizedBox(width: _width,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
-              Positioned(left: 0, top: 0, child: Semantics(
-                button: true, label: 'Назад',
-                child: GestureDetector(
-                  key: const Key('subscription-back'),
-                  onTap: onBack,
-                  behavior: HitTestBehavior.opaque,
-                  child: Container(width: 64, height: 64,
-                    decoration: const BoxDecoration(
-                      color: FigmaTokens.colorButtonInverseBgDefault,
-                      shape: BoxShape.circle),
-                    child: const Center(child: AppIcon(AppIconKind.chevronLeft))),
-                ),
-              )),
-              Positioned(left: 192, top: 12,
-                child: SvgPicture.asset('assets/icons/logo_saymo_type.svg',
-                  width: 174, height: 40,
-                  colorFilter: const ColorFilter.mode(
-                      FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
-            ])),
+            SettingsHeader(onTap: onBack, buttonKey: const Key('subscription-back')),
             const SizedBox(height: AppSpacing.xl),
             const SizedBox(width: _width, child: Center(child: AppText(title,
                 variant: AppTextVariant.h2, textAlign: TextAlign.center,
@@ -87,7 +67,7 @@ class SubscriptionScreen extends StatelessWidget {
       Positioned(left: 169, top: 69, child: Container(key: const Key('price-pill'),
         width: 167, height: 40,
         decoration: BoxDecoration(color: FigmaTokens.colorBrandSecondary,
-          borderRadius: BorderRadius.circular(FigmaTokens.radiusSm)))),
+          borderRadius: BorderRadius.circular(AppRadius.pricePill)))),
       const Positioned(left: 34, top: 27, child: AppText(currentPlanLabel,
                   variant: AppTextVariant.h3)),
               const Positioned(left: 34, top: 77, child: AppText(planName,

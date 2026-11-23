@@ -16,7 +16,8 @@ import '../typography/app_text.dart';
 /// with its own focus, error and typography.
 class SettingsInputCard extends StatefulWidget {
   const SettingsInputCard({super.key, required this.label, this.value, this.width = 304,
-      this.fieldHeight = 51, this.fieldKind = AppInputKind.settings, this.controller,
+      this.fieldHeight = 51, this.fieldKind = AppInputKind.settings,
+      this.cardRadius = 0, this.controller,
       this.onChanged});
   final String label;
   /// Frame width: 304 on the view screen, 300 on the edit and program screens.
@@ -30,6 +31,9 @@ class SettingsInputCard extends StatefulWidget {
   /// settings is the rounded, left-aligned field of the personal card;
   /// settingsCentered is the square, centred field of the program card.
   final AppInputKind fieldKind;
+
+  /// 0 on the personal card (square box), 20 on the program card (509:3079).
+  final double cardRadius;
 
   static const defaultWidth = 304.0;
 
@@ -83,7 +87,7 @@ class _SettingsInputCardState extends State<SettingsInputCard> {
     // set's older variant.
     decoration: BoxDecoration(
       color: FigmaTokens.colorBackgroundAccent,
-      borderRadius: BorderRadius.circular(AppRadius.lg),
+      borderRadius: BorderRadius.circular(widget.cardRadius),
     ),
     padding: const EdgeInsets.all(AppSpacing.md),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

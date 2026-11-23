@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../assets/app_assets.dart';
 import '../typography/app_text.dart';
+
+/// The four entries of the settings list, so a screen never names an asset file.
+enum SettingsIcon { personal, program, security, subscription }
 
 /// One settings entry: a white 285x82 card with a 50x50 icon and an 18/24 label.
 ///
@@ -12,9 +16,16 @@ import '../typography/app_text.dart';
 class SettingsRow extends StatelessWidget {
   const SettingsRow({super.key, required this.icon, required this.label,
       this.onTap});
-  final String icon;
+  final SettingsIcon icon;
   final String label;
   final VoidCallback? onTap;
+
+  static String assetFor(SettingsIcon icon) => switch (icon) {
+    SettingsIcon.personal => AppAssets.settingsPersonal,
+    SettingsIcon.program => AppAssets.settingsProgram,
+    SettingsIcon.security => AppAssets.settingsSecurity,
+    SettingsIcon.subscription => AppAssets.settingsSubscription,
+  };
 
   static const width = 285.0;
   static const height = 82.0;
@@ -35,7 +46,7 @@ class SettingsRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.xl, vertical: AppSpacing.md),
         child: Row(children: [
-          SvgPicture.asset(icon, width: iconSize, height: iconSize,
+          SvgPicture.asset(assetFor(icon), width: iconSize, height: iconSize,
             colorFilter: const ColorFilter.mode(
                 FigmaTokens.colorButtonInverseText, BlendMode.srcIn)),
           const SizedBox(width: AppSpacing.ml),

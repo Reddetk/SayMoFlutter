@@ -5,6 +5,7 @@ import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/app_shadows.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../typography/app_text.dart';
+import '../assets/app_assets.dart';
 
 /// "Помощь" button with the exported paper-plane icon.
 ///
@@ -35,7 +36,7 @@ class HelpButton extends StatelessWidget {
           const Flexible(child: AppText('Помощь', variant: AppTextVariant.label,
               tone: AppTextTone.inverse, maxLines: 1,
               overflow: TextOverflow.ellipsis)),
-          SvgPicture.asset('assets/icons/icon_paper_plane.svg',
+          SvgPicture.asset(AppAssets.paperPlane,
             width: iconSize, height: iconSize,
             colorFilter: const ColorFilter.mode(
                 FigmaTokens.colorButtonText, BlendMode.srcIn)),

@@ -1,13 +1,14 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../design_system/icons/app_icon.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
 import '../../design_system/inputs/app_text_field.dart';
 import '../../design_system/molecules/password_field.dart';
+import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
+import '../../design_system/assets/app_assets.dart';
 
 /// Final Figma frame 519:3275, 390 x 844.
 class EmailScreen extends StatelessWidget {
@@ -29,7 +30,7 @@ class EmailScreen extends StatelessWidget {
   static const _fieldGap = 32.0;
 
   static Widget _messageIcon() => SvgPicture.asset(
-    'assets/icons/message_alt_fill.svg', width: 24, height: 24,
+    AppAssets.messageAlt, width: 24, height: 24,
     colorFilter: const ColorFilter.mode(
         FigmaTokens.colorTextSecondary, BlendMode.srcIn));
 
@@ -45,26 +46,7 @@ class EmailScreen extends StatelessWidget {
       child: SingleChildScrollView(child: SizedBox(height: 844, child: Stack(children: [
         Positioned(left: 12, top: 30, child: SizedBox(width: 366,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-          SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
-            Positioned(left: 0, top: 0, child: Semantics(
-              button: true, label: 'Назад',
-              child: GestureDetector(
-                key: const Key('email-back'),
-                onTap: onBack,
-                behavior: HitTestBehavior.opaque,
-                child: Container(width: 64, height: 64,
-                  decoration: const BoxDecoration(
-                    color: FigmaTokens.colorButtonInverseBgDefault,
-                    shape: BoxShape.circle),
-                  child: const Center(child: AppIcon(AppIconKind.chevronLeft))),
-              ),
-            )),
-            Positioned(left: 192, top: 12,
-              child: SvgPicture.asset('assets/icons/logo_saymo_type.svg',
-                width: 174, height: 40,
-                colorFilter: const ColorFilter.mode(
-                    FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
-          ])),
+          SettingsHeader(onTap: onBack, buttonKey: const Key('email-back')),
           const SizedBox(height: AppSpacing.xl),
           const AppText(title, variant: AppTextVariant.h2,
               textAlign: TextAlign.center, boxHeight: 44),

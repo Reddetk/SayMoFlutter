@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../../design_system/assets/app_assets.dart';
 import '../../design_system/buttons/app_button.dart';
 import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/lesson_controls.dart';
@@ -37,12 +38,12 @@ class TutorialCreativeScreen extends StatelessWidget {
         child: AppText(lessonKind, variant: AppTextVariant.body))),
       const Positioned(left: 21, top: 193, child: SizedBox(width: 348,
         child: AppText(intro, variant: AppTextVariant.body, boxHeight: 96))),
-      _image('tutorial_1', top: 305, height: 114),
-      _image('tutorial_2', top: 431, height: 109),
-      _image('tutorial_3', top: 552, height: 108),
+      _image(AppAssets.tutorial1, top: 305, height: 114),
+      _image(AppAssets.tutorial2, top: 431, height: 109),
+      _image(AppAssets.tutorial3, top: 552, height: 108),
       const Positioned(left: 20, top: 685, child: SizedBox(width: 350,
         child: AppText(task, variant: AppTextVariant.body, boxHeight: 64))),
-      _image('tutorial_4', top: 765, height: 101),
+      _image(AppAssets.tutorial4, top: 765, height: 101),
       // Frame 509:911 adds the completion action at 72/767.
       if (onDone != null) Positioned(left: 72, top: 767, child: SizedBox(
         width: 246, height: 56, child: AppButton(
@@ -50,7 +51,7 @@ class TutorialCreativeScreen extends StatelessWidget {
     ]))),
   );
 
-  static Widget _image(String name, {required double top, required double height}) =>
+  static Widget _image(String asset, {required double top, required double height}) =>
       Positioned(left: 20, top: top, child: SizedBox(width: 350, height: height,
-        child: Image.asset('assets/icons/$name.png', fit: BoxFit.fill)));
+        child: Image.asset(asset, fit: BoxFit.fill)));
 }

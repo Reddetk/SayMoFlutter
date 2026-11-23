@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../assets/app_assets.dart';
 
 /// Eye toggle that reveals the password.
 ///
@@ -33,7 +34,7 @@ class PasswordVisibilityToggle extends StatelessWidget {
         child: Align(
           alignment: Alignment.centerRight,
           child: SvgPicture.asset(
-            obscured ? 'assets/icons/visibility_off.svg' : 'assets/icons/visibility.svg',
+            obscured ? AppAssets.visibilityOff : AppAssets.visibility,
             width: glyphSize,
             height: glyphSize,
             colorFilter: const ColorFilter.mode(

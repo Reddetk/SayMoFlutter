@@ -164,6 +164,7 @@ class SayMoApp extends StatelessWidget {
       onChangePassword: () => _to(context, '/settings/security/password'),
     ),
     '/settings/subscription/completed': (context) => SubscriptionCompletedScreen(
+      onBack: () => _back(context),
       // Frame 300:4150 is a plan list, so a card tap returns to the home
       // screen; the frame has no confirmation mark of its own.
       onDone: () => _to(context, '/home'),
@@ -185,6 +186,7 @@ class SayMoApp extends StatelessWidget {
       onConfirm: () => _to(context, '/loading/payment'),
     ),
     '/settings/subscription/change': (context) => SubscriptionChangeScreen(
+      onBack: () => _back(context),
       // 27 BYN plans are the current one; the 53 BYN plan is the upgrade path.
       onPlanSelected: (plan) => _to(context, plan == 'Движение вперед'
           ? '/settings/subscription/upgrade'

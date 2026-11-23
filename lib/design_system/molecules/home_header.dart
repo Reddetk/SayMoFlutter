@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../assets/app_assets.dart';
 
 /// Home header: the exported SAYMO logo and the round menu button.
 ///
@@ -22,7 +23,7 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: rowWidth, height: rowHeight,
     child: Row(children: [
-      SvgPicture.asset('assets/icons/logo_saymo_type.svg',
+      SvgPicture.asset(AppAssets.wordmark,
         width: logoWidth, height: logoHeight,
         colorFilter: const ColorFilter.mode(
             FigmaTokens.colorTextPrimary, BlendMode.srcIn)),
@@ -39,7 +40,7 @@ class HomeHeader extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Center(child: SvgPicture.asset(
-              'assets/icons/linear_burger_menu_1.svg',
+              AppAssets.burger,
               width: iconSize, height: iconSize,
               colorFilter: const ColorFilter.mode(
                   FigmaTokens.colorButtonBgDefault, BlendMode.srcIn),

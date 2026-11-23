@@ -5,6 +5,7 @@ import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../buttons/app_button.dart';
 import '../inputs/app_text_field.dart';
+import '../assets/app_assets.dart';
 
 /// Forgot-password form: one email field with the message icon and the
 /// "Отправить код" button.
@@ -33,7 +34,7 @@ class ForgotPasswordForm extends StatelessWidget {
         keyboardType: TextInputType.emailAddress,
         textInputAction: TextInputAction.done,
         suffix: SvgPicture.asset(
-          'assets/icons/message_alt_fill.svg',
+          AppAssets.messageAlt,
           width: _trailingSize, height: _trailingSize,
           colorFilter: const ColorFilter.mode(
               FigmaTokens.colorTextSecondary, BlendMode.srcIn),

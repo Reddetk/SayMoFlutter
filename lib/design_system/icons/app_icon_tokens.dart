@@ -1,5 +1,6 @@
 import 'package:flutter/painting.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../assets/app_assets.dart';
 
 /// Two chevrons exist in the file: auth frames draw 2 px (227:1974), settings
 /// and tutorial frames draw 3 px (268:3146, 485:6999).
@@ -16,10 +17,10 @@ abstract final class AppIconTokens {
     _ => frameWidth,
   };
   static String asset(AppIconKind kind) => switch (kind) {
-    AppIconKind.menu => 'assets/icons/linear_menu.svg',
-    AppIconKind.close => 'assets/icons/linear_close.svg',
-    AppIconKind.chevronLeft => 'assets/icons/linear_chevron_left.svg',
-    AppIconKind.chevronLeftThin => 'assets/icons/linear_chevron_left_thin.svg',
+    AppIconKind.menu => AppAssets.menu,
+    AppIconKind.close => AppAssets.close,
+    AppIconKind.chevronLeft => AppAssets.chevronLeft,
+    AppIconKind.chevronLeftThin => AppAssets.chevronLeftThin,
   };
   static Color color(AppIconTone tone) => switch (tone) {
     AppIconTone.primary => FigmaTokens.colorTextPrimary,

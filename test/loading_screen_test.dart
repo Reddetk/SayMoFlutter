@@ -37,6 +37,24 @@ void main() {
         const Offset(143, 370));
     final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
     expect(scaffold.backgroundColor, const Color(0xFFCEE0C8));
+    // 649:3208: the payment state has a 293x32 caption at 49/245.
+    expect(find.text(LoadingScreen.paymentLabel), findsOneWidget);
+    final caption = tester.getRect(find.text(LoadingScreen.paymentLabel));
+    expect(caption.top, 245);
+    expect(caption.left, closeTo(49, 0.5));
+    expect(tester.widget<Text>(find.text(LoadingScreen.paymentLabel)).style!.fontSize, 24);
+  });
+
+  testWidgets('plain loading has no caption', (tester) async {
+    await pumpScreen(tester, const LoadingScreen(animate: false));
+    expect(find.text(LoadingScreen.paymentLabel), findsNothing);
+  });
+
+  testWidgets('spinner has eight rays', (tester) async {
+    await pumpScreen(tester, const LoadingScreen(animate: false));
+    final rays = find.descendant(
+        of: find.byType(AppSpinner), matching: find.byType(DecoratedBox));
+    expect(rays, findsNWidgets(8));
   });
 
 }

@@ -28,7 +28,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       theme: AppTheme.build(loadFonts: false),
       home: Scaffold(body: Center(child: SettingsRow(
-          icon: 'assets/icons/account_box.svg', label: 'Личные данные',
+          icon: SettingsIcon.personal, label: 'Личные данные',
           onTap: () => taps++))),
     ));
     expect(tester.getSize(find.byType(SettingsRow)), const Size(285, 82));

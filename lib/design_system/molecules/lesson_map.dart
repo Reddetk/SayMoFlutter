@@ -5,6 +5,7 @@ import '../../core/theme/figma_tokens.dart';
 import '../typography/app_text.dart';
 import 'help_button.dart';
 import 'lesson_node.dart';
+import '../assets/app_assets.dart';
 
 /// The lesson map of frame 660:1549, reproduced as absolute art below the
 /// counters: the exported path at -129, the heading at 22/74 and the lesson
@@ -40,7 +41,7 @@ class LessonMap extends StatelessWidget {
       // the frame coordinates (-129..462), so it is drawn at the map origin
       // without scaling.
       Positioned(left: 0, top: 0,
-        child: SvgPicture.asset('assets/icons/home_map_path.svg',
+        child: SvgPicture.asset(AppAssets.homeMapPath,
           width: 390, height: 372,
           colorFilter: const ColorFilter.mode(
               FigmaTokens.colorTextPrimary, BlendMode.srcIn))),

@@ -1,12 +1,13 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
-import '../../design_system/icons/app_icon.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
 import '../../design_system/inputs/app_text_field.dart';
 import '../../design_system/molecules/text_link.dart';
+import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
+import '../../design_system/assets/app_assets.dart';
 
 /// Final Figma frame 519:3690, 390 x 844.
 class SecurityCodeScreen extends StatelessWidget {
@@ -31,27 +32,7 @@ class SecurityCodeScreen extends StatelessWidget {
         stops: [0.471, 1],
       )),
       child: SingleChildScrollView(child: SizedBox(height: 844, child: Stack(children: [
-        Positioned(left: 12, top: 30, child: SizedBox(width: 366, height: 64,
-          child: Stack(children: [
-          Positioned(left: 0, top: 0, child: Semantics(
-            button: true, label: 'Назад',
-            child: GestureDetector(
-              key: const Key('security-code-back'),
-              onTap: onBack,
-              behavior: HitTestBehavior.opaque,
-              child: Container(width: 64, height: 64,
-                decoration: const BoxDecoration(
-                  color: FigmaTokens.colorButtonInverseBgDefault,
-                  shape: BoxShape.circle),
-                child: const Center(child: AppIcon(AppIconKind.chevronLeft))),
-            ),
-          )),
-          Positioned(left: 192, top: 12,
-            child: SvgPicture.asset('assets/icons/logo_saymo_type.svg',
-              width: 174, height: 40,
-              colorFilter: const ColorFilter.mode(
-                  FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
-        ]))),
+        Positioned(left: 12, top: 30, child: SettingsHeader(onTap: onBack, buttonKey: const Key('security-code-back'))),
         const Positioned(left: 38, top: 126, child: SizedBox(width: 315,
           child: AppText(title, variant: AppTextVariant.h2,
               textAlign: TextAlign.center, boxHeight: 160))),
@@ -60,7 +41,7 @@ class SecurityCodeScreen extends StatelessWidget {
             hintText: hint, keyboardType: TextInputType.number,
             onChanged: onChanged,
             onSubmitted: (_) => onConfirm?.call(),
-            suffix: SvgPicture.asset('assets/icons/https.svg',
+            suffix: SvgPicture.asset(AppAssets.https,
               width: 24, height: 24,
               colorFilter: const ColorFilter.mode(
                   FigmaTokens.colorTextSecondary, BlendMode.srcIn)),

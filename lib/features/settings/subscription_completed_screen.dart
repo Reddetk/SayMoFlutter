@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/plan_card.dart';
+import '../../design_system/molecules/settings_header.dart';
 
 /// Final Figma frame 300:4150, 390 x 844.
 ///
@@ -11,8 +12,8 @@ import '../../design_system/molecules/plan_card.dart';
 /// confirmation mark of its own, so the screen is the same composition at
 /// left 21.
 class SubscriptionCompletedScreen extends StatelessWidget {
-  const SubscriptionCompletedScreen({super.key, this.onDone});
-  final VoidCallback? onDone;
+  const SubscriptionCompletedScreen({super.key, this.onDone, this.onBack});
+  final VoidCallback? onDone, onBack;
 
   /// Frame 604:1740: feature lines are 63/185/112/120 wide.
   static const widths = [63.0, 185.0, 112.0, 120.0];
@@ -35,22 +36,28 @@ class SubscriptionCompletedScreen extends StatelessWidget {
         colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
         stops: [0.471, 1],
       )),
-      child: SingleChildScrollView(child: Padding(
-        padding: const EdgeInsets.only(left: 21, top: 114),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          for (var i = 0; i < plans.length; i++) ...[
-            if (i > 0) const SizedBox(height: AppSpacing.lg),
-            PlanCard(
-              title: plans[i][0] as String,
-              price: plans[i][1] as String,
-              priceRub: plans[i][2] as String,
-              features: (plans[i][3] as List).cast<String>(),
-              featureWidths: widths,
-              onTap: onDone,
-            ),
-          ],
-        ]),
-      )),
+      child: Stack(children: [
+        SingleChildScrollView(child: Padding(
+          padding: const EdgeInsets.only(left: 21, top: 114),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            for (var i = 0; i < plans.length; i++) ...[
+              if (i > 0) const SizedBox(height: AppSpacing.lg),
+              PlanCard(
+                title: plans[i][0] as String,
+                price: plans[i][1] as String,
+                priceRub: plans[i][2] as String,
+                features: (plans[i][3] as List).cast<String>(),
+                featureWidths: widths,
+                onTap: onDone,
+              ),
+            ],
+          ]),
+        )),
+        // Frame 300:4150 repeats the header of the plan list.
+        Positioned(left: AppSpacing.sm, top: 30,
+          child: SettingsHeader(onTap: onBack,
+              buttonKey: const Key('subscription-completed-back'))),
+      ]),
     ),
   );
 }

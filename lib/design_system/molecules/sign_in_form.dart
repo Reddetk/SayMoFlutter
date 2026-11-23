@@ -7,6 +7,7 @@ import '../buttons/app_button.dart';
 import '../inputs/app_text_field.dart';
 import 'password_field.dart';
 import 'text_link.dart';
+import '../assets/app_assets.dart';
 
 /// Sign-in form: email, password, "forgot password" and the two actions.
 ///
@@ -48,7 +49,7 @@ class _SignInFormState extends State<SignInForm> {
             textInputAction: TextInputAction.next,
             autofillHints: const [AutofillHints.username, AutofillHints.email],
             suffix: SvgPicture.asset(
-              'assets/icons/message_alt_fill.svg',
+              AppAssets.messageAlt,
               width: _trailingSize, height: _trailingSize,
               colorFilter: const ColorFilter.mode(
                   FigmaTokens.colorTextSecondary, BlendMode.srcIn),

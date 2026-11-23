@@ -21,6 +21,8 @@ abstract final class AppRadius {
   static const double control = md;
   static const double block = lg;
   static const double pill = full;
+  // Price plate of Settings / Subscription (616:1337), measured 14.
+  static const double pricePill = 14;
 }
 /// Measured component dimensions, separate from Variables.
 abstract final class AppControlSize {

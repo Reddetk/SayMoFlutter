@@ -1,11 +1,10 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../design_system/icons/app_icon.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/buttons/app_button.dart';
 import '../../design_system/molecules/settings_input_card.dart';
+import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
 
 /// Final Figma frame 509:2937, 390 x 844.
@@ -54,26 +53,7 @@ class PersonalInfoScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min, children: [
                 // Header row: 64 round back on the left, the logo on the right.
-                SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
-                  Positioned(left: 0, top: 0, child: Semantics(
-                    button: true, label: 'Назад',
-                    child: GestureDetector(
-                      key: const Key('personal-back'),
-                      onTap: onBack,
-                      behavior: HitTestBehavior.opaque,
-                      child: Container(width: 64, height: 64,
-                        decoration: const BoxDecoration(
-                          color: FigmaTokens.colorButtonInverseBgDefault,
-                          shape: BoxShape.circle),
-                        child: const Center(child: AppIcon(AppIconKind.chevronLeft))),
-                    ),
-                  )),
-                  Positioned(left: 192, top: 12,
-                    child: SvgPicture.asset('assets/icons/logo_saymo_type.svg',
-                      width: 174, height: 40,
-                      colorFilter: const ColorFilter.mode(
-                          FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
-                ])),
+                SettingsHeader(onTap: onBack, buttonKey: const Key('personal-back')),
                 const SizedBox(height: AppSpacing.lg),
                 SizedBox(width: _contentWidth, child: AppText(editing ? editTitle : title,
                     variant: AppTextVariant.h2, textAlign: TextAlign.center,

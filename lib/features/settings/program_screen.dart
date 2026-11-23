@@ -1,12 +1,11 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
-import '../../design_system/icons/app_icon.dart';
 import '../../design_system/buttons/app_button.dart';
 import '../../design_system/inputs/app_text_field.dart';
 import '../../design_system/molecules/settings_input_card.dart';
+import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
 
 /// Final Figma frame 509:3052, 390 x 844.
@@ -50,26 +49,7 @@ class ProgramScreen extends StatelessWidget {
               padding: const EdgeInsets.only(left: _contentLeft, top: _contentTop),
               child: SizedBox(width: _contentWidth, child: Column(
                 mainAxisSize: MainAxisSize.min, children: [
-                SizedBox(height: AppControlSize.headerHeight, child: Stack(children: [
-                  Positioned(left: 0, top: 0, child: Semantics(
-                    button: true, label: 'Назад',
-                    child: GestureDetector(
-                      key: const Key('program-back'),
-                      onTap: onBack,
-                      behavior: HitTestBehavior.opaque,
-                      child: Container(width: 64, height: 64,
-                        decoration: const BoxDecoration(
-                          color: FigmaTokens.colorButtonInverseBgDefault,
-                          shape: BoxShape.circle),
-                        child: const Center(child: AppIcon(AppIconKind.chevronLeft))),
-                    ),
-                  )),
-                  Positioned(left: 192, top: 12,
-                    child: SvgPicture.asset('assets/icons/logo_saymo_type.svg',
-                      width: 174, height: 40,
-                      colorFilter: const ColorFilter.mode(
-                          FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
-                ])),
+                SettingsHeader(onTap: onBack, buttonKey: const Key('program-back')),
                 const SizedBox(height: AppSpacing.lg),
                 const AppText(title, variant: AppTextVariant.h2,
                     textAlign: TextAlign.center, boxHeight: 44),
@@ -84,7 +64,7 @@ class ProgramScreen extends StatelessWidget {
                     textAlign: TextAlign.center, maxLines: 2)),
                 const SizedBox(height: AppSpacing.xxxl),
                 SettingsInputCard(width: 300, fieldHeight: 52,
-                  fieldKind: AppInputKind.settingsCentered,
+                  fieldKind: AppInputKind.settingsCentered, cardRadius: AppRadius.lg,
                   label: levelLabel, value: level),
               ])),
             ),

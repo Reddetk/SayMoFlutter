@@ -6,6 +6,7 @@ import '../../core/theme/figma_tokens.dart';
 import '../buttons/app_button.dart';
 import '../inputs/app_text_field.dart';
 import 'text_link.dart';
+import '../assets/app_assets.dart';
 
 /// Verification code form: one code field with the https icon, the confirm
 /// button and the resend link.
@@ -35,7 +36,7 @@ class VerificationCodeForm extends StatelessWidget {
         keyboardType: TextInputType.number,
         textInputAction: TextInputAction.done,
         suffix: SvgPicture.asset(
-          'assets/icons/https.svg',
+          AppAssets.https,
           width: _trailingSize, height: _trailingSize,
           colorFilter: const ColorFilter.mode(
               FigmaTokens.colorTextSecondary, BlendMode.srcIn),
