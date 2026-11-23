@@ -1,6 +1,8 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/app_shadows.dart';
+import '../../core/theme/app_typography.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../foundation/app_control_state.dart';
 import 'app_button_policy.dart';
@@ -22,6 +24,12 @@ class AppButton extends StatelessWidget {
 
   AppControlState _state(Set<WidgetState> states) => AppControlState.resolve(states, isLoading: isLoading);
 
+  /// Buttons in this design are a single line of 18/24 text: a wrapped label
+  /// would break the exported 56 px height, so the text overflows instead of
+  /// wrapping (frame 227:1974 puts 258 px of text in a 254 px content box).
+  Text _label(String text) => Text(text, textAlign: TextAlign.center,
+      maxLines: 1, softWrap: false, overflow: TextOverflow.visible);
+
   @override
   Widget build(BuildContext context) => SizedBox(
     width: fullWidth ? double.infinity : null,
@@ -37,7 +45,7 @@ class AppButton extends StatelessWidget {
           backgroundColor: WidgetStateProperty.resolveWith((s) => AppButtonPolicy.palette(variant, _state(s)).background),
           foregroundColor: WidgetStateProperty.resolveWith((s) => AppButtonPolicy.palette(variant, _state(s)).foreground),
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-          textStyle: WidgetStatePropertyAll(Theme.of(context).textTheme.labelLarge),
+          textStyle: WidgetStatePropertyAll(AppTypography.label),
           minimumSize: const WidgetStatePropertyAll(Size(0, AppControlSize.buttonHeight)),
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(
             horizontal: AppControlSize.buttonPaddingH, vertical: AppControlSize.buttonPaddingV)),
@@ -50,11 +58,11 @@ class AppButton extends StatelessWidget {
         child: isLoading ? Semantics(
           liveRegion: true, label: 'Загрузка: $label',
           child: ExcludeSemantics(child: Stack(alignment: Alignment.center, children: [
-            Opacity(opacity: 0, child: Text(label, textAlign: TextAlign.center)),
+            Opacity(opacity: 0, child: _label(label)),
             const SizedBox(width: AppSpacing.ml, height: AppSpacing.ml,
               child: CircularProgressIndicator(strokeWidth: AppStroke.input, color: FigmaTokens.colorTextPrimary)),
           ])),
-        ) : Text(label, textAlign: TextAlign.center),
+        ) : _label(label),
       ),
     ),
   );

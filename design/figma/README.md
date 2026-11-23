@@ -28,8 +28,12 @@ node design/figma/tools/figma-cdp.mjs patch     # бэкап + патч (нуж�
 node design/figma/tools/figma-cdp.mjs launch    # запуск с портом и файлом SayMo
 node design/figma/tools/cdp.mjs "figma.currentPage.name"   # разовая проверка
 node design/figma/tools/dump.mjs                # снять снапшот в raw/
+node design/figma/tools/layout.mjs 227:2064      # auto-layout контракт узла
+node design/figma/tools/token_check.mjs          # токены и литералы против снапшота
+node design/figma/tools/code_audit.mjs           # ссылки, ассеты, слои, дубли, магические числа
 node design/figma/tools/inventory.mjs           # манифест компонентов + docs/design_inventory.md
 node design/figma/tools/export_icons.mjs        # SVG всех используемых иконок
+node design/figma/tools/layout.mjs 227:1974     # auto-layout слоя: mode/gap/pad/align/sizing
 node design/figma/build_index.mjs               # пересобрать INDEX.md
 node design/figma/tools/figma-cdp.mjs restore   # вернуть сток
 ```

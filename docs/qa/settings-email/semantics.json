@@ -1,0 +1,95 @@
+{
+ "url": "http://127.0.0.1:7359/#/settings/security/email",
+ "consoleErrors": 0,
+ "errors": [],
+ "nodes": [
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадИзменить emailПодтвердить",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадИзменить emailПодтвердить",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадИзменить emailПодтвердить",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадИзменить emailПодтвердить",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "group",
+   "label": null,
+   "text": "НазадИзменить emailПодтвердить",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Назад",
+   "rect": [
+    12,
+    30,
+    64,
+    64
+   ]
+  },
+  {
+   "role": "button",
+   "label": "Показать пароль",
+   "text": "",
+   "rect": [
+    286,
+    453,
+    24,
+    24
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Подтвердить",
+   "rect": [
+    102,
+    730,
+    187,
+    56
+   ]
+  }
+ ]
+}

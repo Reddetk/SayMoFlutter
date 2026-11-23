@@ -1,0 +1,73 @@
+name: screens
+
+# Rebuilds the visual gallery in screens/ on every push that can change a screen.
+# The job commits only when an image actually changed, and the commit is skipped
+# by the push filter ([skip ci] + screens/ is not in paths).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'tool/screens/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screens
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - run: flutter build web --release --no-tree-shake-icons
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tool/screens/package-lock.json
+
+      - run: npm ci
+        working-directory: tool/screens
+
+      - name: Chrome
+        run: |
+          google-chrome --version || (sudo apt-get update && sudo apt-get install -y google-chrome-stable)
+
+      - name: Serve the build
+        run: python3 -m http.server 7359 --directory build/web &
+
+      - name: Capture every route
+        run: |
+          sleep 2
+          node tool/screens/capture.mjs
+
+      - name: Build the gallery
+        run: node tool/screens/gallery.mjs
+
+      - name: Commit changed screenshots
+        run: |
+          git config user.name "saymo-screens"
+          git config user.email "screens@users.noreply.github.com"
+          git add screens
+          if git diff --cached --quiet; then
+            echo "no visual changes"
+            exit 0
+          fi
+          git commit -m "chore(screens): refresh from ${GITHUB_SHA::7} [skip ci]"
+          git push

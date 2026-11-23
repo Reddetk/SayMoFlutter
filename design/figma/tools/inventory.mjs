@@ -114,6 +114,12 @@ const MANUAL = [
   { file: 'assets/icons/linear_close.svg', source: 'manual', note: 'close, cleaned by hand' },
   { file: 'assets/icons/linear_chevron_left.svg', source: 'manual', note: 'Linear/Chevron-left, cleaned by hand' },
   { file: 'assets/icons/saymo_launch_logo.svg', source: 'branding', note: 'Launch Screen logotype' },
+  // Exported by node id with tools/export_nodes.mjs, not by the icon driver.
+  { file: 'assets/icons/wordmark_mark.svg', source: 'node', note: 'Exclude mark of the auth wordmark, node 446:5597' },
+  { file: 'assets/icons/visibility_off.svg', source: 'node', note: 'Input/Password eye, node 228:2177' },
+  { file: 'assets/icons/visibility.svg', source: 'node', note: 'Input/Password eye, revealed state, node 229:2283' },
+  { file: 'assets/icons/logo_saymo_type.svg', source: 'node', note: 'Home header logo with the bird mark, group 660:1553' },
+  { file: 'assets/icons/home_map_path.svg', source: 'node', note: 'Home lesson map path, node 660:1632' },
 ];
 
 const icons = components.filter((c) => c.kind === 'icon');

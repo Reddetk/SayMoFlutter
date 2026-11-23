@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/theme/figma_tokens.dart';
@@ -9,12 +10,22 @@ enum AppTextTone { primary, secondary, inverse, error }
 class AppText extends StatelessWidget {
   const AppText(this.data, {super.key, this.variant = AppTextVariant.body,
     this.tone = AppTextTone.primary, this.textAlign, this.maxLines,
-    this.overflow = TextOverflow.clip, this.semanticsLabel});
+    this.softWrap, this.overflow = TextOverflow.clip, this.semanticsLabel,
+    this.boxHeight, this.boxAlignment, this.underline = false});
   final String data;
   final AppTextVariant variant;
   final AppTextTone tone;
   final TextAlign? textAlign;
   final int? maxLines;
+  final bool? softWrap;
+
+  /// Figma text boxes are not their line-height (the forgot-password title is a
+  /// 74 px box holding a 40 px line). When set, the widget occupies this height
+  /// and the line is centred inside it; the type role is untouched.
+  final double? boxHeight;
+  final AlignmentGeometry? boxAlignment;
+  /// Frames disagree per instance (227:1974 underlined, 229:2677 not).
+  final bool underline;
   final TextOverflow overflow;
   final String? semanticsLabel;
 
@@ -37,8 +48,20 @@ class AppText extends StatelessWidget {
       AppTextTone.error => FigmaTokens.colorTextError,
     };
     final heading = variant == AppTextVariant.h1 || variant == AppTextVariant.h2 || variant == AppTextVariant.h3;
-    return Semantics(header: heading, child: Text(data,
-      style: style.copyWith(color: color), textAlign: textAlign,
-      maxLines: maxLines, overflow: overflow, semanticsLabel: semanticsLabel));
+    final line = Text(data,
+      style: style.copyWith(color: color,
+          decoration: underline ? TextDecoration.underline : null,
+          decorationColor: color), textAlign: textAlign,
+      maxLines: maxLines, softWrap: softWrap, overflow: overflow, semanticsLabel: semanticsLabel);
+    if (boxHeight == null) return Semantics(header: heading, child: line);
+    return Semantics(header: heading, child: SizedBox(
+      height: boxHeight,
+      // Stack, not Align: the box fixes the height while the line keeps its
+      // own width, so the caller's horizontal alignment still decides where the
+      // text sits. The line may be taller than the exported box; it is centred
+      // and paints outside, exactly as the frame does.
+      child: Stack(alignment: boxAlignment ?? Alignment.center,
+          children: [line]),
+    ));
   }
 }

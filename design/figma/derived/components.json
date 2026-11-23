@@ -4,7 +4,7 @@
   "fileKey": "U4dwOGhwU1jwFI6IKu6IDg",
   "fileName": "SayMo",
   "snapshotExportedAt": "2026-11-22T19:29:20.673Z",
-  "generatedAt": "2026-11-22T19:30:57.022Z",
+  "generatedAt": "2026-11-22T23:08:08.557Z",
   "rule": "icon = используется инстансом, ≤96 px по большей стороне, есть векторные потомки"
  },
  "sets": [
@@ -2250,9 +2250,39 @@
    "note": "Linear/Chevron-left, cleaned by hand"
   },
   {
+   "file": "assets/icons/linear_chevron_left_thin.svg",
+   "source": "manual",
+   "note": "Linear/Chevron-left with the auth stroke (2 px); settings/tutorial frames use 3 px"
+  },
+  {
    "file": "assets/icons/saymo_launch_logo.svg",
    "source": "branding",
    "note": "Launch Screen logotype"
+  },
+  {
+   "file": "assets/icons/wordmark_mark.svg",
+   "source": "node",
+   "note": "Exclude mark of the auth wordmark, node 446:5597"
+  },
+  {
+   "file": "assets/icons/visibility_off.svg",
+   "source": "node",
+   "note": "Input/Password eye, node 228:2177"
+  },
+  {
+   "file": "assets/icons/visibility.svg",
+   "source": "node",
+   "note": "Input/Password eye, revealed state, node 229:2283"
+  },
+  {
+   "file": "assets/icons/logo_saymo_type.svg",
+   "source": "node",
+   "note": "Home header logo with the bird mark, group 660:1553"
+  },
+  {
+   "file": "assets/icons/home_map_path.svg",
+   "source": "node",
+   "note": "Home lesson map path, node 660:1632"
   },
   {
    "file": "assets/icons/icon_paper_plane.svg",

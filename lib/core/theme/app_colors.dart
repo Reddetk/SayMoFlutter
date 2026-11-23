@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import 'figma_tokens.dart';
 
@@ -15,8 +16,4 @@ abstract final class AppColors {
   static const Color textOnPrimary = FigmaTokens.colorTextInverse;
   static const Color error = FigmaTokens.colorStateError;
   static const Color disabled = FigmaTokens.colorBackgroundDisabled;
-  static const Color disabledDark = FigmaTokens.colorStateLockedHover;
-  // Existing measured/derived values, not exported Variables.
-  static const Color lessonPath = Color(0xFF333238);
-  static const Color scrim = Color(0x80B6B8CD);
 }

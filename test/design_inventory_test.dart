@@ -62,7 +62,7 @@ void main() {
   test('каждый SVG — валидный вектор без служебной рамки Figma', () {
     final generated = assets
         .cast<Map<String, dynamic>>()
-        .where((a) => a['source'] == 'component')
+        .where((a) => a['source'] == 'component' || a['source'] == 'node')
         .map((a) => (a['file'] as String).replaceAll('\\', '/'))
         .toSet();
 

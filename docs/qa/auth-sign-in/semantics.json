@@ -1,0 +1,128 @@
+{
+ "url": "http://127.0.0.1:7359/#/sign-in",
+ "consoleErrors": 0,
+ "errors": [],
+ "nodes": [
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадSAY   MO.С возвращением!Забыли паро",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадSAY   MO.С возвращением!Забыли паро",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадSAY   MO.С возвращением!Забыли паро",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадSAY   MO.С возвращением!Забыли паро",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Назад",
+   "rect": [
+    34,
+    32,
+    42,
+    44
+   ]
+  },
+  {
+   "role": "group",
+   "label": null,
+   "text": "SAY   MO.С возвращением!Забыли пароль?Вх",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "button",
+   "label": "Показать пароль",
+   "text": "",
+   "rect": [
+    286,
+    421,
+    24,
+    24
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Забыли пароль?",
+   "rect": [
+    190,
+    480,
+    150,
+    31
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Забыли пароль?",
+   "rect": [
+    190,
+    480,
+    150,
+    31
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Вход",
+   "rect": [
+    140,
+    607,
+    109,
+    56
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Войти через Google аккаунт",
+   "rect": [
+    36,
+    695,
+    318,
+    56
+   ]
+  }
+ ]
+}

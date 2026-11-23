@@ -1,5 +1,7 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:saymo_flutter/core/theme/app_dimensions.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
 import 'package:saymo_flutter/core/theme/figma_tokens.dart';
 import 'package:saymo_flutter/design_system/inputs/app_input_policy.dart';
@@ -12,9 +14,10 @@ BoxDecoration decoration(WidgetTester tester) => tester.widget<DecoratedBox>(
 ).decoration as BoxDecoration;
 
 void main() {
-  test('Input geometry references the supplied token values', () {
-    expect(AppInputPolicy.padding.horizontal, FigmaTokens.spacing7 * 2);
-    expect(AppInputPolicy.padding.vertical, FigmaTokens.spacing4 * 2);
+  test('input geometry references the frame values', () {
+    // Frame 227:1974 pads the input 15/30, not 16/32.
+    expect(AppInputPolicy.padding.horizontal, AppControlSize.inputPaddingH * 2);
+    expect(AppInputPolicy.padding.vertical, AppControlSize.inputPaddingV * 2);
     expect(AppInputPolicy.decoration(focused: false).color, FigmaTokens.colorBackgroundSurfaceRaised);
     expect(AppInputPolicy.decoration(focused: false).border, isNull);
   });
@@ -28,7 +31,7 @@ void main() {
     final border = decoration(tester).border as Border;
     expect(border.top.color, FigmaTokens.colorBorderFocus);
     expect(border.top.width, 2);
-    expect(border.top.strokeAlign, BorderSide.strokeAlignCenter);
+    expect(border.top.strokeAlign, BorderSide.strokeAlignInside);
     expect(tester.getRect(find.byType(EditableText)), before);
     node.unfocus();
     await tester.pump();
@@ -76,8 +79,8 @@ void main() {
   });
   testWidgets('Narrow width and large text do not overflow', (tester) async {
     await tester.pumpWidget(MaterialApp(theme: AppTheme.build(loadFonts: false),
-      home: Scaffold(body: MediaQuery(data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-        child: const Center(child: SizedBox(width: 240, child: AppTextField(hintText: 'Введите текст')))))));
+      home: const Scaffold(body: MediaQuery(data: MediaQueryData(textScaler: TextScaler.linear(2)),
+        child: Center(child: SizedBox(width: 240, child: AppTextField(hintText: 'Введите текст')))))));
     expect(tester.getSize(find.byType(AppTextField)).height, greaterThan(AppInputPolicy.minimumHeight));
     expect(tester.takeException(), isNull);
   });

@@ -1,0 +1,117 @@
+{
+ "url": "http://127.0.0.1:7359/#/settings/security",
+ "consoleErrors": 0,
+ "errors": [],
+ "nodes": [
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадБезопасностьИзменить emailИзменить ",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадБезопасностьИзменить emailИзменить ",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадБезопасностьИзменить emailИзменить ",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадБезопасностьИзменить emailИзменить ",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "group",
+   "label": null,
+   "text": "НазадБезопасностьИзменить emailИзменить ",
+   "rect": [
+    0,
+    0,
+    378,
+    614
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Назад",
+   "rect": [
+    12,
+    30,
+    64,
+    64
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Изменить email",
+   "rect": [
+    71,
+    298,
+    249,
+    76
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Изменить email",
+   "rect": [
+    71,
+    298,
+    249,
+    76
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Изменить пароль",
+   "rect": [
+    71,
+    438,
+    249,
+    76
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Изменить пароль",
+   "rect": [
+    71,
+    438,
+    249,
+    76
+   ]
+  }
+ ]
+}
