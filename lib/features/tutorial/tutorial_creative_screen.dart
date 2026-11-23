@@ -25,7 +25,7 @@ class TutorialCreativeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: FigmaTokens.colorBackgroundPrimary,
-    body: SingleChildScrollView(child: SizedBox(width: 390, height: 844,
+    body: SingleChildScrollView(child: SizedBox(width: 390, height: 866,
       child: Stack(children: [
       // Header: bare chevron at 24/32, the hint bulb at 322/32.
       Positioned(left: 24, top: 32, child: BackChevron(buttonKey: const Key('tutorial-back'), onTap: onBack)),

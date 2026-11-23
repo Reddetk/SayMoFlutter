@@ -39,6 +39,16 @@ void main() {
     expect(tester.getRect(find.text('Занятие №1')).topLeft, const Offset(24, 80));
   });
 
+  testWidgets('paperclip from 485:6999 is on the screen', (tester) async {
+    var attaches = 0;
+    await pumpScreen(tester, SubmitAnswerScreen(onAttach: () => attaches++));
+    final clip = tester.getRect(find.byKey(const Key('lesson-attach')));
+    expect(clip.topLeft, const Offset(305, 762));
+    expect(clip.size, const Size(67, 67));
+    await tester.tap(find.byKey(const Key('lesson-attach')));
+    expect(attaches, 1);
+  });
+
   testWidgets('hint chevrons report themselves; route opens', (tester) async {
     var prev = 0, next = 0;
     await pumpScreen(tester, SubmitAnswerScreen(

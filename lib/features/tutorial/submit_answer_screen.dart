@@ -10,8 +10,8 @@ import 'trial_lesson_screen.dart';
 /// Final Figma frame 485:6999, 390 x 844.
 class SubmitAnswerScreen extends StatelessWidget {
   const SubmitAnswerScreen({super.key, this.onBack, this.onPrevHint,
-      this.onNextHint, this.onHint});
-  final VoidCallback? onBack, onPrevHint, onNextHint, onHint;
+      this.onNextHint, this.onHint, this.onAttach});
+  final VoidCallback? onBack, onPrevHint, onNextHint, onHint, onAttach;
 
   static const lessonTitle = 'Занятие №1';
   static const popupText = 'Когда выполните задание, сфотографируйте его, '
@@ -34,6 +34,10 @@ class SubmitAnswerScreen extends StatelessWidget {
         child: AppText(TrialLessonScreen.taskOne, variant: AppTextVariant.body))),
       Positioned(left: _popupLeft, top: _popupTop, child: TutorialPopup(
         text: popupText, onPrev: onPrevHint, onNext: onNextHint)),
+      // Frame 485:6999 draws the paperclip at 305/762 — the very control the
+      // coach mark above tells the user to press. It was missing from the screen.
+      Positioned(left: 305, top: 762,
+        child: LessonAttachButton(onTap: onAttach)),
     ]))),
   );
 }

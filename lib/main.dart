@@ -126,6 +126,7 @@ class SayMoApp extends StatelessWidget {
       onPrevHint: () => _to(context, '/tutorial/restart'),
       onNextHint: () => _to(context, '/tutorial/lesson-completion'),
       onHint: () => _pending(context, 'Подсказка'),
+      onAttach: () => _pending(context, 'Загрузка фото'),
     ),
     '/tutorial/lesson-completion': (context) => LessonCompletionScreen(
       onBack: () => _back(context),

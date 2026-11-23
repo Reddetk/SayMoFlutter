@@ -26,6 +26,14 @@ void main() {
     expect(button.size, const Size(246, 56));
   });
 
+  testWidgets('the fourth screenshot is reachable by scrolling', (tester) async {
+    await pumpScreen(tester, const TutorialCreativeScreen());
+    // The frame's image 4 ends at 866, 22 px below the 844 viewport; the page
+    // used to be a fixed 844 box in a scroll view, so it could not scroll.
+    final scrollable = tester.state<ScrollableState>(find.byType(Scrollable));
+    expect(scrollable.position.maxScrollExtent, greaterThanOrEqualTo(22));
+  });
+
   testWidgets('the creative screen keeps no action without onDone', (tester) async {
     await pumpScreen(tester, const TutorialCreativeScreen());
     expect(find.byType(AppButton), findsNothing);
