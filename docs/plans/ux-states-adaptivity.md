@@ -75,7 +75,7 @@
 
 ## Факты (что вышло)
 
-Гейты: `dart analyze lib` — 0 issues, `flutter test` — 374 теста зелёные,
+Гейты: `dart analyze lib` — 0 issues, `flutter test` — 371 тест зелёный,
 `flutter build web --release` — собрано.
 
 1. **Цели 44×44 — на всех 32 экранах, не на 10.** `ux_targets_test` перебирает
