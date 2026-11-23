@@ -95,6 +95,8 @@ function normalise(svg) {
 }
 
 mkdirSync(outDir, { recursive: true });
+// Nodes on pages that are not open are invisible to getNodeByIdAsync.
+await figmaEval('figma.loadAllPagesAsync()');
 const failed = [];
 for (const job of jobs) {
   try {
