@@ -9,6 +9,7 @@ import '../../design_system/molecules/password_field.dart';
 import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
 import '../../design_system/assets/app_assets.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 519:3275, 390 x 844.
 class EmailScreen extends StatelessWidget {
@@ -36,14 +37,7 @@ class EmailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('email-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: SingleChildScrollView(child: SizedBox(height: 844, child: Stack(children: [
+    body: AppBackground(key: const Key('email-background'), child: SingleChildScrollView(child: SizedBox(height: 844, child: Stack(children: [
         Positioned(left: 12, top: 30, child: SizedBox(width: 366,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
           SettingsHeader(onTap: onBack, buttonKey: const Key('email-back')),
@@ -68,7 +62,6 @@ class EmailScreen extends StatelessWidget {
         ])),
         Positioned(left: 102, top: 730,
           child: AppButton(label: confirmLabel, onPressed: onConfirm)),
-      ]))),
-    ),
+      ])))),
   );
 }

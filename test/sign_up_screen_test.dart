@@ -41,8 +41,9 @@ void main() {
 
   testWidgets('gradient is the same exported two-stop gradient', (tester) async {
     await pumpScreen(tester, const SignUpScreen());
-    final box = tester.widget<DecoratedBox>(
-        find.byKey(const Key('sign-up-background')));
+    final box = tester.widget<DecoratedBox>(find.descendant(
+        of: find.byKey(const Key('sign-up-background')),
+        matching: find.byType(DecoratedBox)).first);
     final gradient = (box.decoration as BoxDecoration).gradient! as LinearGradient;
     expect(gradient.colors, [
       FigmaTokens.colorBackgroundPrimary,

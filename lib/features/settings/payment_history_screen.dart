@@ -1,11 +1,11 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/payment_row.dart';
 import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
 import 'payment_history_data.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 604:1849, 390 x 844 (the list scrolls past the viewport).
 class PaymentHistoryScreen extends StatelessWidget {
@@ -18,14 +18,7 @@ class PaymentHistoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('payments-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: SingleChildScrollView(child: SizedBox(width: 390, child: Stack(children: [
+    body: AppBackground(key: const Key('payments-background'), child: SingleChildScrollView(child: SizedBox(width: 390, child: Stack(children: [
         Padding(
           padding: const EdgeInsets.only(left: AppSpacing.sm, top: 30),
           child: SizedBox(width: 366, child: Column(
@@ -46,7 +39,6 @@ class PaymentHistoryScreen extends StatelessWidget {
             const SizedBox(height: 160),
           ])),
         ),
-      ]))),
-    ),
+      ])))),
   );
 }

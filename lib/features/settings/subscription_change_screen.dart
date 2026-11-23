@@ -1,9 +1,9 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/plan_card.dart';
 import '../../design_system/molecules/settings_header.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 604:1740, 390 x 844; the third card starts below the fold.
 class SubscriptionChangeScreen extends StatelessWidget {
@@ -25,14 +25,7 @@ class SubscriptionChangeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('subscription-change-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: Stack(children: [
+    body: AppBackground(key: const Key('subscription-change-background'), child: Stack(children: [
         SingleChildScrollView(child: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.ml, top: 114),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -53,7 +46,6 @@ class SubscriptionChangeScreen extends StatelessWidget {
         Positioned(left: AppSpacing.sm, top: 30,
           child: SettingsHeader(onTap: onBack,
               buttonKey: const Key('subscription-change-back'))),
-      ]),
-    ),
+      ])),
   );
 }

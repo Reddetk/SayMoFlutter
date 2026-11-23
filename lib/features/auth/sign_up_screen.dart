@@ -1,10 +1,10 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/auth_intro.dart';
 import '../../design_system/molecules/sign_up_form.dart';
+import '../../design_system/foundation/app_background.dart';
 export '../../design_system/molecules/sign_up_form.dart' show SignUpRole;
 
 /// Final Figma frame 229:2624, 390 x 844. Geometry is measured, not Variables.
@@ -22,15 +22,7 @@ class SignUpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('sign-up-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        // Same exported gradient as the sign-in frame: 0.471 stops.
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: LayoutBuilder(builder: (context, viewport) {
+    body: AppBackground(key: const Key('sign-up-background'), child: LayoutBuilder(builder: (context, viewport) {
         return Stack(children: [
           SingleChildScrollView(child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: viewport.maxHeight),
@@ -52,7 +44,6 @@ class SignUpScreen extends StatelessWidget {
           )),
           Positioned(left: _backLeft, top: _backTop, child: BackChevron(icon: AppIconKind.chevronLeftThin, buttonKey: const Key('sign-up-back'), onTap: onBack)),
         ]);
-      }),
-    ),
+      })),
   );
 }

@@ -1,10 +1,10 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/info_banner.dart';
 import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 519:3205, 390 x 844.
 class SecurityScreen extends StatelessWidget {
@@ -23,14 +23,7 @@ class SecurityScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('security-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: SingleChildScrollView(child: Padding(
+    body: AppBackground(key: const Key('security-background'), child: SingleChildScrollView(child: Padding(
         padding: const EdgeInsets.only(left: _left, top: 30),
         child: SizedBox(width: _width, child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -47,7 +40,6 @@ class SecurityScreen extends StatelessWidget {
             width: _bannerWidth, height: _bannerHeight),
           const SizedBox(height: 100),
         ])),
-      )),
-    ),
+      ))),
   );
 }

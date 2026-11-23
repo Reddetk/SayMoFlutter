@@ -8,6 +8,7 @@ import '../../design_system/molecules/text_link.dart';
 import '../../design_system/molecules/settings_header.dart';
 import '../../design_system/typography/app_text.dart';
 import '../../design_system/assets/app_assets.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 519:3690, 390 x 844.
 class SecurityCodeScreen extends StatelessWidget {
@@ -24,14 +25,7 @@ class SecurityCodeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('security-code-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: SingleChildScrollView(child: SizedBox(height: 844, child: Stack(children: [
+    body: AppBackground(key: const Key('security-code-background'), child: SingleChildScrollView(child: SizedBox(height: 844, child: Stack(children: [
         Positioned(left: 12, top: 30, child: SettingsHeader(onTap: onBack, buttonKey: const Key('security-code-back'))),
         const Positioned(left: 38, top: 126, child: SizedBox(width: 315,
           child: AppText(title, variant: AppTextVariant.h2,
@@ -51,7 +45,6 @@ class SecurityCodeScreen extends StatelessWidget {
         Positioned(left: 85, top: 512, child: SizedBox(width: 220,
           child: TextLink(label: resendLabel, onTap: onResend,
               alignment: Alignment.center))),
-      ]))),
-    ),
+      ])))),
   );
 }

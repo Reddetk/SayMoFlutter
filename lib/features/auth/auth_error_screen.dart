@@ -1,9 +1,9 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
-import '../../core/theme/figma_tokens.dart';
 import '../../design_system/molecules/auth_intro.dart';
 import '../../design_system/molecules/sign_in_form.dart';
+import '../../design_system/foundation/app_background.dart';
 
 /// Final Figma frame 227:2013, 390 x 844. Geometry is measured, not Variables.
 ///
@@ -30,14 +30,7 @@ class AuthErrorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: DecoratedBox(
-      key: const Key('auth-error-background'),
-      decoration: const BoxDecoration(gradient: LinearGradient(
-        begin: Alignment.topCenter, end: Alignment.bottomCenter,
-        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
-        stops: [0.471, 1],
-      )),
-      child: LayoutBuilder(builder: (context, viewport) {
+    body: AppBackground(key: const Key('auth-error-background'), child: LayoutBuilder(builder: (context, viewport) {
         return Stack(children: [
           SingleChildScrollView(child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: viewport.maxHeight),
@@ -62,7 +55,6 @@ class AuthErrorScreen extends StatelessWidget {
             )),
           )),
         ]);
-      }),
-    ),
+      })),
   );
 }
