@@ -1,0 +1,51 @@
+// ignore: deprecated_member_use (material_ui is not in SDK 3.50)
+import 'package:flutter/material.dart';
+import '../../core/theme/figma_tokens.dart';
+import '../../design_system/molecules/plan_card.dart';
+
+/// Final Figma frame 300:4150, 390 x 844.
+///
+/// The frame repeats the subscription cards of 604:1740 (the same
+/// `Card/Subscription01..03` instances) shifted by one pixel, and adds no
+/// confirmation mark of its own, so the screen is the same composition at
+/// left 21.
+class SubscriptionCompletedScreen extends StatelessWidget {
+  const SubscriptionCompletedScreen({super.key, this.onDone});
+  final VoidCallback? onDone;
+
+  static const plans = <List<Object>>[
+    ['Шаг за шагом', '27 BYN', '750 ₽',
+      ['30 дней', '12  занятий', '4 творческих занятия', 'Обмен баллов на подарки']],
+    ['Движение вперед', '53 BYN', '1450 ₽',
+      ['30 дней', '22 занятия', '8 творческих занятия', 'Обмен баллов на подарки']],
+    ['Новый старт', '27 BYN', '750 ₽',
+      ['30 дней', '12 занятий', '4 творческих занятия', 'Обмен баллов на подарки']],
+  ];
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: DecoratedBox(
+      key: const Key('subscription-completed-background'),
+      decoration: const BoxDecoration(gradient: LinearGradient(
+        begin: Alignment.topCenter, end: Alignment.bottomCenter,
+        colors: [FigmaTokens.colorBackgroundPrimary, FigmaTokens.colorBackgroundSurface],
+        stops: [0.471, 1],
+      )),
+      child: SingleChildScrollView(child: Padding(
+        padding: const EdgeInsets.only(left: 21, top: 114),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          for (var i = 0; i < plans.length; i++) ...[
+            if (i > 0) const SizedBox(height: 24),
+            PlanCard(
+              title: plans[i][0] as String,
+              price: plans[i][1] as String,
+              priceRub: plans[i][2] as String,
+              features: (plans[i][3] as List).cast<String>(),
+              onTap: onDone,
+            ),
+          ],
+        ]),
+      )),
+    ),
+  );
+}
