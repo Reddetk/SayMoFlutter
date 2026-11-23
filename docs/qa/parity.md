@@ -77,7 +77,7 @@ deviceScaleFactor 1. Для каждого маршрута — интеракт
 | Значение в поле входа/регистрации | чёрное | 	ext/secondary #1A4C3A (229:2269 Filled) |
 | Фокусная рамка поля | strokeAlignCenter | strokeAlignInside (227:2149, 465:6106) |
 | Input/Default (регистрация) | 18/24 Semi Bold ls .2 | 18/25.2 Bold ls 0 (602:1104) |
-| Input/Settings (программа/личные) | свой TextField, 272x54 r16 | атом AppInputKind.settings: 268x52 r0, значение по центру, 16/22.4 |
+| Input/Settings (программа/личные) | свой TextField, 272x54 r16 | два вида атома: 272x51 r16 слева (личные) и 268x52 r0 по центру (программа), 16/22.4 |
 | Карточка уровня | r4 | r20 (509:3079) |
 | Подзаголовок Program | Onest 32/40 чёрный, обрезан | Inter 24/32 зелёный (509:3083), две строки целиком |
 | Подзаголовок Difficulty | 18/24 Semi Bold, обрезан | 16/24 Regular (509:3111) |

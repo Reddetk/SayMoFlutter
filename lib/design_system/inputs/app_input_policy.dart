@@ -12,9 +12,11 @@ import '../../core/theme/figma_tokens.dart';
 /// Inter 18/24 Semi Bold, tracking 0.2.
 /// `standard` — `Input/Default` (602:1104): 290x57, padding 16/32,
 /// Inter 18/25.2 Bold, tracking 0 (the component sets line-height to 140%).
-/// `settings` — `Input/Settings` (602:993): a 268x51 white field inside the
-/// accent card, no inner padding, Inter 16 Medium on a 22.4 line, centred.
-enum AppInputKind { email, standard, settings }
+/// `settings` — `Input/Settings` on the personal card (602:1002): a 272x51
+/// rounded field, 32 px side padding, value left.
+/// `settingsCentered` — the program card (509:3081): a square 268x52 field
+/// with no padding and a centred value.
+enum AppInputKind { email, standard, settings, settingsCentered }
 
 abstract final class AppInputPolicy {
   static EdgeInsets paddingFor(AppInputKind kind) => switch (kind) {
@@ -24,18 +26,30 @@ abstract final class AppInputPolicy {
     AppInputKind.standard => const EdgeInsets.symmetric(
         horizontal: AppControlSize.inputPaddingStandardH,
         vertical: AppControlSize.inputPaddingStandardV),
-    // Input/Settings centres its value with no inset (602:977).
-    AppInputKind.settings => EdgeInsets.zero,
+    // Personal card: the value starts 32 px from the field edge (602:978).
+    // No vertical inset: the 51 px box centres the 22.4 line by itself.
+    AppInputKind.settings => const EdgeInsets.symmetric(
+        horizontal: AppControlSize.inputPaddingStandardH),
+    // Program card: the value is centred with no inset (509:3082).
+    AppInputKind.settingsCentered => EdgeInsets.zero,
   };
 
   static double heightFor(AppInputKind kind) => switch (kind) {
     AppInputKind.email => AppControlSize.inputHeight,
     AppInputKind.standard => AppControlSize.inputHeightStandard,
     AppInputKind.settings => AppControlSize.inputHeightSettings,
+    AppInputKind.settingsCentered => AppControlSize.inputHeightSettingsCentered,
   };
 
-  static TextAlign textAlignFor(AppInputKind kind) =>
-      kind == AppInputKind.settings ? TextAlign.center : TextAlign.start;
+  static TextAlign textAlignFor(AppInputKind kind) => switch (kind) {
+    AppInputKind.settingsCentered => TextAlign.center,
+    _ => TextAlign.start,
+  };
+
+  /// Only the settings frames are fixed-height boxes (51/52) with a centred
+  /// line; the auth fields keep a minimum height and grow with the text scale.
+  static bool isFixedHeight(AppInputKind kind) =>
+      kind == AppInputKind.settings || kind == AppInputKind.settingsCentered;
 
   /// Value and hint typography of the component. Both Inter components set the
   /// line height to 140% of the size (25.2 for 18, 22.4 for 16), so the ratio
@@ -48,22 +62,23 @@ abstract final class AppInputPolicy {
             fontWeight: AppTypography.bold,
             height: 1.4,
             letterSpacing: FigmaTokens.letterSpacingNormal),
-        AppInputKind.settings => AppTypography.inputSettings.copyWith(color: color),
+        AppInputKind.settings || AppInputKind.settingsCentered =>
+          AppTypography.inputSettings.copyWith(color: color),
       };
 
-  /// Input/Email and Input/Default are 16-radius white boxes; the field inside
-  /// Input/Settings is a square 268x51 frame (509:3081, radius 0).
+  /// Personal card fields are 16-radius boxes (602:1002); the program field is
+  /// a square 268x52 frame (509:3081, radius 0).
   static double radiusFor(AppInputKind kind) => switch (kind) {
-    AppInputKind.settings => 0,
+    AppInputKind.settingsCentered => 0,
     _ => FigmaTokens.radiusMd,
   };
 
   /// `Input/Email → Filled` (229:2269) paints the value with `text/secondary`;
   /// the error variant (465:6107) paints both value and message with
-  /// `text/error`. Input/Settings keeps `text/primary` (602:978).
+  /// `text/error`. Settings fields keep `text/primary` (602:978, 509:3082).
   static Color valueColor(AppInputKind kind, {required bool error}) => error
       ? FigmaTokens.colorTextError
-      : kind == AppInputKind.settings
+      : kind == AppInputKind.settings || kind == AppInputKind.settingsCentered
           ? FigmaTokens.colorTextPrimary
           : FigmaTokens.colorTextSecondary;
 

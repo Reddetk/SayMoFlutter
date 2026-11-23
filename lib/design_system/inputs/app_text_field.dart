@@ -79,38 +79,46 @@ class _AppTextFieldState extends State<AppTextField> {
         color: FigmaTokens.colorTextSecondary);
     final field = ListenableBuilder(listenable: _node, builder: (context, child) {
       final focused = widget.enabled && _node.hasFocus;
+      final row = Padding(
+          padding: AppInputPolicy.paddingFor(widget.kind), child: Row(children: [
+        Expanded(child: TextField(
+          controller: widget.controller, focusNode: _node,
+          onChanged: widget.onChanged, onSubmitted: widget.onSubmitted,
+          enabled: widget.enabled, readOnly: widget.readOnly,
+          obscureText: widget.obscureText,
+          autocorrect: !widget.obscureText && widget.keyboardType != TextInputType.emailAddress,
+          enableSuggestions: !widget.obscureText,
+          autofillHints: widget.autofillHints,
+          textCapitalization: TextCapitalization.none,
+          keyboardType: widget.keyboardType, textInputAction: widget.textInputAction,
+          inputFormatters: widget.inputFormatters,
+          maxLines: 1, style: valueStyle,
+          textAlign: AppInputPolicy.textAlignFor(widget.kind),
+          cursorColor: FigmaTokens.colorBorderFocus,
+          decoration: InputDecoration.collapsed(
+            hintText: widget.hintText, hintStyle: hintStyle,
+            border: InputBorder.none, filled: false, enabled: widget.enabled,
+          ),
+        )),
+        // The trailing control is overlaid, not laid out in this row: the
+        // eye needs a 44 px touch target, and a 44 px row child would grow
+        // the 54 px field to 74. The row only reserves its width.
+        if (widget.suffix != null) SizedBox(width: widget.suffixWidth),
+      ]));
+      // The settings field is a fixed 51 px frame with a 22.4 line and no
+      // vertical inset, so the frame height cannot come from the padding; the
+      // text fields keep growing with the system text scale instead.
+      final sized = AppInputPolicy.isFixedHeight(widget.kind)
+          ? SizedBox(height: AppInputPolicy.heightFor(widget.kind),
+              child: Center(child: row))
+          : ConstrainedBox(
+              constraints: BoxConstraints(
+                  minHeight: AppInputPolicy.heightFor(widget.kind)),
+              child: row);
       final padded = DecoratedBox(
         decoration: AppInputPolicy.decoration(focused: focused, error: error,
             radius: AppInputPolicy.radiusFor(widget.kind)),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: AppInputPolicy.heightFor(widget.kind)),
-          // DecoratedBox does not inject border width into the content padding.
-          child: Padding(padding: AppInputPolicy.paddingFor(widget.kind), child: Row(children: [
-            Expanded(child: TextField(
-              controller: widget.controller, focusNode: _node,
-              onChanged: widget.onChanged, onSubmitted: widget.onSubmitted,
-              enabled: widget.enabled, readOnly: widget.readOnly,
-              obscureText: widget.obscureText,
-              autocorrect: !widget.obscureText && widget.keyboardType != TextInputType.emailAddress,
-              enableSuggestions: !widget.obscureText,
-              autofillHints: widget.autofillHints,
-              textCapitalization: TextCapitalization.none,
-              keyboardType: widget.keyboardType, textInputAction: widget.textInputAction,
-              inputFormatters: widget.inputFormatters,
-              maxLines: 1, style: valueStyle,
-              textAlign: AppInputPolicy.textAlignFor(widget.kind),
-              cursorColor: FigmaTokens.colorBorderFocus,
-              decoration: InputDecoration.collapsed(
-                hintText: widget.hintText, hintStyle: hintStyle,
-                border: InputBorder.none, filled: false, enabled: widget.enabled,
-              ),
-            )),
-            // The trailing control is overlaid, not laid out in this row: the
-            // eye needs a 44 px touch target, and a 44 px row child would grow
-            // the 54 px field to 74. The row only reserves its width.
-            if (widget.suffix != null) SizedBox(width: widget.suffixWidth),
-          ])),
-        ),
+        child: sized,
       );
       if (widget.suffix == null) return Semantics(label: widget.semanticLabel, child: padded);
       return Semantics(label: widget.semanticLabel, child: Stack(children: [

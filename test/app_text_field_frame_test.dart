@@ -87,16 +87,26 @@ void main() {
     expect(field.decoration!.hintStyle!.height, 1.4);
   });
 
-  testWidgets('settings variant is the 51-high centred card field',
+  testWidgets('settings variants: personal field is rounded/left, program centred',
       (tester) async {
     await tester.pumpWidget(host(const AppTextField(
-        hintText: 'Средний', kind: AppInputKind.settings)));
+        hintText: 'Иван', kind: AppInputKind.settings)));
     expect(tester.getSize(find.byType(AppTextField)).height, 51);
-    final field = tester.widget<TextField>(find.byType(TextField));
-    expect(field.textAlign, TextAlign.center);
+    var field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textAlign, TextAlign.start);
     expect(field.style!.fontSize, 16);
     expect(field.style!.fontWeight, AppTypography.medium);
     expect(field.style!.color, FigmaTokens.colorTextPrimary);
+    expect(AppInputPolicy.paddingFor(AppInputKind.settings).left, 32);
+    expect(AppInputPolicy.radiusFor(AppInputKind.settings), 16);
+
+    await tester.pumpWidget(host(const AppTextField(
+        hintText: 'Средний', kind: AppInputKind.settingsCentered)));
+    expect(tester.getSize(find.byType(AppTextField)).height, 52);
+    field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textAlign, TextAlign.center);
+    expect(AppInputPolicy.paddingFor(AppInputKind.settingsCentered), EdgeInsets.zero);
+    expect(AppInputPolicy.radiusFor(AppInputKind.settingsCentered), 0);
   });
 
   testWidgets('suffix sits at the trailing edge and is not stretched', (tester) async {

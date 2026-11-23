@@ -36,6 +36,9 @@ abstract final class AppControlSize {
   static const double inputPaddingStandardV = 16;
   // Input/Settings (602:993): the 268x51 white field of the accent card.
   static const double inputHeightSettings = 51;
+  // The program card's field (509:3081) is 52 high (its field box is 2 px
+  // taller than the personal card's).
+  static const double inputHeightSettingsCentered = 52;
   /// Settings header block: a 64 px back circle and the wordmark beside it.
   static const double headerHeight = 64;
   static const double lessonCircle = 68;

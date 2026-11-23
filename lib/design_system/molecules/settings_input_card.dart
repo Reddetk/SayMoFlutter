@@ -16,7 +16,8 @@ import '../typography/app_text.dart';
 /// with its own focus, error and typography.
 class SettingsInputCard extends StatefulWidget {
   const SettingsInputCard({super.key, required this.label, this.value, this.width = 304,
-      this.fieldHeight = 51, this.controller, this.onChanged});
+      this.fieldHeight = 51, this.fieldKind = AppInputKind.settings, this.controller,
+      this.onChanged});
   final String label;
   /// Frame width: 304 on the view screen, 300 on the edit and program screens.
   final double width;
@@ -25,6 +26,10 @@ class SettingsInputCard extends StatefulWidget {
   final String? value;
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
+
+  /// settings is the rounded, left-aligned field of the personal card;
+  /// settingsCentered is the square, centred field of the program card.
+  final AppInputKind fieldKind;
 
   static const defaultWidth = 304.0;
 
@@ -90,7 +95,7 @@ class _SettingsInputCardState extends State<SettingsInputCard> {
         height: widget.fieldHeight,
         key: const Key('settings-input-field'),
         child: AppTextField(
-          kind: AppInputKind.settings,
+          kind: widget.fieldKind,
           controller: _controller,
           readOnly: !_editable,
           onChanged: widget.onChanged,

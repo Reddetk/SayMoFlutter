@@ -5,6 +5,7 @@ import '../../core/theme/app_dimensions.dart';
 import '../../core/theme/figma_tokens.dart';
 import '../../design_system/icons/app_icon.dart';
 import '../../design_system/buttons/app_button.dart';
+import '../../design_system/inputs/app_text_field.dart';
 import '../../design_system/molecules/settings_input_card.dart';
 import '../../design_system/typography/app_text.dart';
 
@@ -83,6 +84,7 @@ class ProgramScreen extends StatelessWidget {
                     textAlign: TextAlign.center, maxLines: 2)),
                 const SizedBox(height: AppSpacing.xxxl),
                 SettingsInputCard(width: 300, fieldHeight: 52,
+                  fieldKind: AppInputKind.settingsCentered,
                   label: levelLabel, value: level),
               ])),
             ),
