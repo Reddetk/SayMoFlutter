@@ -27,7 +27,7 @@ class LessonCompletionScreen extends StatelessWidget {
       Positioned(left: 24, top: 32, child: BackChevron(buttonKey: const Key('completion-back'), onTap: onBack)),
       const Positioned(left: 24, top: 80, child: SizedBox(width: 342,
         child: AppText(lessonTitle, variant: AppTextVariant.h2))),
-      const Positioned(left: 25, top: 165, child: SizedBox(width: 343,
+      Positioned(left: 25, top: 165, child: SizedBox(width: 343,
         child: AppText(TrialLessonScreen.taskOne, variant: AppTextVariant.body))),
       Positioned(left: 36, top: 354, child: TutorialPopup(
         text: popupText, width: 319, height: 136,

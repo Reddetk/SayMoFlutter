@@ -27,7 +27,7 @@ class RestartTutorialScreen extends StatelessWidget {
       Positioned(left: 25, top: 32, child: BackChevron(buttonKey: const Key('restart-back'), onTap: onBack)),
       const Positioned(left: 25, top: 80, child: SizedBox(width: 342,
         child: AppText(lessonTitle, variant: AppTextVariant.h2))),
-      const Positioned(left: 26, top: 165, child: SizedBox(width: 343,
+      Positioned(left: 26, top: 165, child: SizedBox(width: 343,
         child: AppText(TrialLessonScreen.taskTwo, variant: AppTextVariant.body))),
       // Frame 485:7036: the grey page overlay that dims the task behind.
       Positioned.fill(child: IgnorePointer(child: ColoredBox(

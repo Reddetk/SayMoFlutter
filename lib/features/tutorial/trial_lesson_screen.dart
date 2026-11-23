@@ -1,108 +1,137 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
+import '../../core/theme/app_shadows.dart';
+import '../../core/theme/app_typography.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../../design_system/molecules/back_chevron.dart';
 import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/typography/app_text.dart';
+import 'attach_popup.dart';
+import 'trial_lesson_content.dart';
 
-/// Frames 531:1205 (Lesson 01) and 531:1295 (Lesson 02): the same layout with a
-/// different task text. Back at 24/32, the number at 24/80, the task text in a
-/// 343-wide block at 25/157 (23/156 for lesson 02).
+export 'trial_lesson_content.dart';
+
+/// Trial lesson page of frames 531:1205 / 531:1295, 390x844.
 ///
-/// The hint bulb (531:1214) and the attach button (531:1210) are absent: their
-/// nodes do not resolve in the live file, so no icon could be exported.
-class TrialLessonScreen extends StatelessWidget {
-  const TrialLessonScreen({super.key, required this.number, required this.body,
-      this.bodyLeft = 25, this.bodyTop = 157, this.onBack, this.onHint,
-      this.onAttach});
-  final String number, body;
-  final double bodyLeft, bodyTop;
-  final VoidCallback? onBack, onHint, onAttach;
+/// Layout from the live file: a 143 px band of `surface`, the title centred at
+/// 24/80, the body text at 25/157 (343 wide) with 24/32 headings and 16/24
+/// lines, and the paperclip at 305/762. The body scrolls under the fixed band.
+/// The paperclip opens [AttachPopup] (frame 264) as an overlay.
+class TrialLessonScreen extends StatefulWidget {
+  const TrialLessonScreen({super.key, required this.number, required this.runs,
+      this.onBack, this.onHint, this.onAttach, this.onUploadDone});
+  final String number;
+  final List<TrialRun> runs;
+  final VoidCallback? onBack, onHint, onAttach, onUploadDone;
 
-  static const taskOne = 'Произнесите вслух и напишите на листе бумаги:\n'
-      'Сегодняшнее число, месяц и год: ______________________________\n'
-      'День недели: __________________\n'
-      'Время: _______________________\n'
-      'Продолжите цифровые ряды. Запишите ответы на бумаге:\n'
-      '1, 3, 5, 2, 4, 6,… 10, 20, 30,…\n'
-      'Раскрасьте одинаковые предметы в один цвет.\n'
-      '◯ ✩ □ △ ⬠ ⬡ △ ⬠ ◯ □ ✩ ⬡ ⬡ □ ⬠ △ ✩ ◯\n'
-      'В каждое слово вставьте указанную букву.\n'
-      'О И У\nД… М Л… С Л… К К…. Т П… К Д… Ш С… Н М… Г Ш… М\n'
-      'Выберите правильный ответ на вопрос:\n'
-      'Кто ухаживает за садом? учитель садовник\n'
-      'Что обрезают у деревьев? корни ветки\n'
-      'Чем копают землю вокруг дерева? лопатой косой\n'
-      'Чем поливают деревья? краской водой\n'
-      'Что растёт в саду? овощи фрукты\n'
-      'Что варят из фруктов? суп варенье';
+  static const bandHeight = 143.0;
+  static const contentTop = 147.0;
 
-  /// Lesson 02 exports one item per line, so the block is taller than lesson 01.
-  static const taskTwo = 'Произнесите вслух и напишите на листе бумаги:\n'
-      '\n'
-      'Сегодняшнее число, месяц и год:\n'
-      '______________________________\n'
-      'День недели: __________________\n'
-      'Время: _______________________\n'
-      '\n'
-      'Продолжите цифровые ряды. Запишите ответы на бумаге:\n'
-      '\n'
-      '1, 3, 5,\n'
-      '2, 4, 6,…\n'
-      '10, 20, 30,…\n'
-      '\n'
-      'Раскрасьте одинаковые предметы в один цвет.\n'
-      '\n'
-      '◯ ✩ □ △ ⬠ ⬡\n'
-      '△ ⬠ ◯ □ ✩ ⬡\n'
-      '⬡ □ ⬠ △ ✩ ◯\n'
-      '\n'
-      'В каждое слово вставьте указанную букву.\n'
-      '\n'
-      'О И У\n'
-      '\n'
-      'Д… М\n'
-      'Л… С\n'
-      'Л… К\n'
-      'К…. Т\n'
-      'П… К\n'
-      'Д… Ш\n'
-      'С… Н\n'
-      'М… Г\n'
-      'Ш… М\n'
-      '\n'
-      'Выберите правильный ответ на вопрос:\n'
-      '\n'
-      'Кто ухаживает за садом?\n'
-      'учитель садовник\n'
-      '\n'
-      'Что обрезают у деревьев?\n'
-      'корни ветки\n'
-      '\n'
-      'Чем копают землю вокруг дерева?\n'
-      'лопатой косой\n'
-      '\n'
-      'Чем поливают деревья?\n'
-      'краской водой\n'
-      '\n'
-      'Что растёт в саду?\n'
-      'овощи фрукты\n'
-      '\n'
-      'Что варят из фруктов?\n'
-      'суп варенье';
+  /// The same body as one plain string, for the frames that dim the page.
+  static final taskOne = trialLessonOne.map((run) => run.text).join();
+  static final taskTwo = trialLessonTwo.map((run) => run.text).join();
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: FigmaTokens.colorBackgroundPrimary,
-    body: SingleChildScrollView(child: SizedBox(width: 390, height: 844,
-      child: Stack(children: [
-      LessonBackButton(buttonKey: const Key('lesson-back'), onTap: onBack),
+  State<TrialLessonScreen> createState() => _TrialLessonScreenState();
+}
+
+class _TrialLessonScreenState extends State<TrialLessonScreen> {
+  bool _attachOpen = false;
+
+  void _openAttach() {
+    if (widget.onAttach != null) {
+      widget.onAttach!();
+      return;
+    }
+    setState(() => _attachOpen = true);
+  }
+
+  void _closeAttach() => setState(() => _attachOpen = false);
+
+  @override
+  Widget build(BuildContext context) => Stack(children: [
+    TrialLessonPage(
+      title: widget.number, runs: widget.runs,
+      onBack: widget.onBack, onHint: widget.onHint,
+      onAttach: _openAttach,
+    ),
+    if (_attachOpen) ...[
+      Positioned.fill(child: IgnorePointer(child: Container(
+        key: const Key('attach-scrim'),
+        color: FigmaTokens.colorBlack900.withValues(alpha: 0.25)))),
+      Center(child: Container(
+        key: const Key('attach-popup'),
+        decoration: const BoxDecoration(boxShadow: AppShadows.card),
+        child: AttachPopup(
+          onClose: _closeAttach,
+          onDone: () {
+            _closeAttach();
+            widget.onUploadDone?.call();
+          },
+        ),
+      )),
+    ],
+  ]);
+}
+
+/// The shared page: used as is by the lesson and under the scrim by the
+/// "submit answer" frame.
+class TrialLessonPage extends StatelessWidget {
+  const TrialLessonPage({super.key, required this.title, required this.runs,
+      this.onBack, this.onHint, this.onAttach, this.showAttach = true});
+  final String title;
+  final List<TrialRun> runs;
+  final VoidCallback? onBack, onHint, onAttach;
+
+  /// False when the caller draws its own paperclip above a scrim.
+  final bool showAttach;
+
+  @override
+  Widget build(BuildContext context) {
+    // The theme styles carry the GoogleFonts registration; the raw
+    // AppTypography styles name the family but never trigger its download.
+    // Figma sets the body runs to 16/24 with 8 px of paragraph spacing, and
+    // every line here is its own paragraph, so a 2.0 line box (32 px) matches
+    // the live pitch; Flutter has no paragraph spacing.
+    final textTheme = Theme.of(context).textTheme;
+    final heading = textTheme.titleLarge ?? AppTypography.headingH3;
+    final body = (textTheme.bodyMedium ?? AppTypography.body)
+        .copyWith(height: 2);
+    return Scaffold(
+    backgroundColor: FigmaTokens.colorBackgroundSurfaceRaised,
+    body: SizedBox(width: 390, height: 844, child: Stack(children: [
+      Positioned.fill(child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(top: TrialLessonScreen.contentTop + 10,
+              left: 25, right: 22),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text.rich(
+              key: const Key('lesson-body'),
+              TextSpan(style: body, children: [
+                for (final run in runs)
+                  TextSpan(text: run.text, style: run.heading ? heading : body),
+              ]),
+              textAlign: TextAlign.left,
+            ),
+            const SizedBox(height: 120),
+          ]),
+        ),
+      )),
+      // Frame 276: a 470-wide band that bleeds 40 px on each side.
+      Positioned(left: -40, top: 0, child: Container(
+        width: 470, height: TrialLessonScreen.bandHeight,
+        color: FigmaTokens.colorBackgroundSurface)),
       Positioned(left: 24, top: 80, child: SizedBox(width: 342,
-        child: AppText(number, variant: AppTextVariant.h2))),
-      Positioned(left: bodyLeft, top: bodyTop, child: SizedBox(width: 343,
-        child: AppText(body, variant: AppTextVariant.body))),
-      // The frame draws both controls over the task text, so they sit on top.
-      Positioned(left: 322, top: 32, child: LessonHintButton(onTap: onHint)),
-      Positioned(left: 305, top: 762, child: LessonAttachButton(onTap: onAttach)),
-    ]))),
+        child: AppText(title, variant: AppTextVariant.h2,
+            textAlign: TextAlign.center, boxHeight: 40))),
+      Positioned(left: 24, top: 32,
+        child: BackChevron(buttonKey: const Key('lesson-back'), onTap: onBack)),
+      Positioned(left: 322, top: 32,
+        child: LessonHintButton(onTap: onHint)),
+      // Frame 531:1210: the paperclip is always drawn, even without a handler.
+      if (showAttach) Positioned(left: 305, top: 762,
+        child: LessonAttachButton(onTap: onAttach)),
+    ])),
   );
+  }
 }

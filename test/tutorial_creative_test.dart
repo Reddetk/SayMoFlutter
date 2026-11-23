@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saymo_flutter/core/theme/app_theme.dart';
+import 'package:saymo_flutter/design_system/typography/app_text.dart';
 import 'package:saymo_flutter/features/tutorial/tutorial_creative_screen.dart';
 import 'package:saymo_flutter/main.dart';
 
@@ -25,9 +26,14 @@ void main() {
     expect(find.text(TutorialCreativeScreen.task), findsOneWidget);
     expect(tester.getRect(find.byKey(const Key('tutorial-back'))).topLeft,
         const Offset(24, 32));
-    expect(tester.getRect(find.text('Занятие №3')).topLeft, const Offset(24, 80));
-    expect(tester.getRect(find.text('Творческое')).topLeft, const Offset(98, 123));
-    expect(tester.getRect(find.text(TutorialCreativeScreen.intro)).top, 193);
+    final title = tester.getRect(find.ancestor(
+        of: find.text('Занятие №3'), matching: find.byType(AppText)));
+    expect(title.topLeft, const Offset(24, 80));
+    expect(title.width, 342);
+    final kind = tester.getRect(find.ancestor(
+        of: find.text('Творческое'), matching: find.byType(AppText)));
+    expect(kind.topLeft, const Offset(24, 123));
+    expect(kind.width, 342);    expect(tester.getRect(find.text(TutorialCreativeScreen.intro)).top, 193);
     expect(tester.getRect(find.text(TutorialCreativeScreen.task)).top, 685);
   });
 

@@ -12,8 +12,10 @@ export const screens = [
 
   { route: '/home', file: 'home', title: 'Главная', group: 'Главная и уроки', figma: 'home-new-user' },
   { route: '/trial/lesson-01', file: 'trial-lesson-01', title: 'Пробный урок 1', group: 'Главная и уроки', figma: 'trial-lesson-01' },
+  { route: '/trial/lesson-01', file: 'trial-attach-popup', title: 'Урок 1: попап фото', group: 'Главная и уроки', figma: 'trial-attach-popup', click: [338, 795] },
   { route: '/trial/lesson-02', file: 'trial-lesson-02', title: 'Пробный урок 2', group: 'Главная и уроки', figma: 'trial-lesson-02' },
   { route: '/trial/lesson-03', file: 'trial-lesson-03', title: 'Пробный урок 3', group: 'Главная и уроки', figma: 'trial-lesson-03' },
+  { route: '/trial/lesson-03', file: 'trial-finished-popup', title: 'Урок 3: пробы закончились', group: 'Главная и уроки', figma: 'trial-finished-popup', click: [195, 795] },
   { route: '/trial/difficulty', file: 'trial-difficulty', title: 'Оценка сложности', group: 'Главная и уроки', figma: 'trial-difficulty' },
   { route: '/trial/submit-answer', file: 'trial-submit-answer', title: 'Отправка ответа', group: 'Главная и уроки', figma: 'trial-submit-answer' },
   { route: '/tutorial/lesson-completion', file: 'tutorial-lesson-completion', title: 'Урок выполнен', group: 'Главная и уроки', figma: 'tutorial-lesson-completion' },

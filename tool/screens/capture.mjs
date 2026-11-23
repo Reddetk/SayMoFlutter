@@ -28,6 +28,11 @@ for (const screen of screens) {
     await page.waitForSelector('flutter-view', { timeout: 45000 });
     // Let Google Fonts arrive and the first frame settle.
     await page.waitForTimeout(2500);
+    // A stateful screen: the entry's click opens its popup before the shot.
+    if (screen.click) {
+      await page.mouse.click(screen.click[0], screen.click[1]);
+      await page.waitForTimeout(600);
+    }
     await page.screenshot({ path: join(outDir, `${screen.file}.png`) });
     console.log('ok', screen.route, '->', screen.file);
   } catch (error) {

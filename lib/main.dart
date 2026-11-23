@@ -92,18 +92,18 @@ class SayMoApp extends StatelessWidget {
     ),
     '/auth-error': (context) => const _AuthErrorRoute(),
     '/trial/lesson-01': (context) => TrialLessonScreen(
-      number: 'Занятие №1', body: TrialLessonScreen.taskOne,
+      number: 'Занятие №1', runs: trialLessonOne,
       onBack: () => _back(context),
       onHint: () => _pending(context, 'Подсказка'),
-      // Attach -> Submit Answer (Trial / Lesson 01 -> Frame 264).
-      onAttach: () => _to(context, '/trial/submit-answer'),
+      // Frame 264 "Занятие выполнено" -> Trial / Difficulty selection (509:756).
+      onUploadDone: () => _to(context, '/trial/difficulty'),
     ),
     '/trial/lesson-02': (context) => TrialLessonScreen(
-      number: 'Занятие №2', body: TrialLessonScreen.taskTwo,
-      bodyLeft: 23, bodyTop: 156,
+      number: 'Занятие №2', runs: trialLessonTwo,
       onBack: () => _back(context),
       onHint: () => _pending(context, 'Подсказка'),
-      onAttach: () => _to(context, '/trial/submit-answer'),
+      // Frame 264 "Занятие выполнено" -> Tutorial / Creative Lesson (509:860).
+      onUploadDone: () => _to(context, '/trial/lesson-03'),
     ),
     '/trial/difficulty': (context) => TrialDifficultyScreen(
       onBack: () => _back(context),
@@ -113,7 +113,9 @@ class SayMoApp extends StatelessWidget {
     ),
     '/trial/lesson-03': (context) => TutorialCreativeScreen(
       onBack: () => _back(context),
-      onDone: () => _to(context, '/tutorial/lesson-completion'),
+      // Frame 509:954 -> Popup/Buttons (509:957) over the lesson.
+      onRegister: () => _to(context, '/sign-up'),
+      onLater: () => _to(context, '/'),
     ),
     '/tutorial/creative': (context) => TutorialCreativeScreen(
       onBack: () => _back(context),

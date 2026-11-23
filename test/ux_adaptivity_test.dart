@@ -74,7 +74,7 @@ void main() {
         upgrade: false, onBack: () {}, onConfirm: () {}),
     '/settings/subscription/completed': SubscriptionCompletedScreen(onDone: () {}),
     '/trial/lesson-01': TrialLessonScreen(number: 'Занятие №1',
-        body: TrialLessonScreen.taskOne, onBack: () {}, onHint: () {}),
+        runs: trialLessonOne, onBack: () {}, onHint: () {}),
     '/trial/difficulty': TrialDifficultyScreen(onBack: () {}, onAnswer: (_) {}),
     '/trial/submit-answer': SubmitAnswerScreen(onBack: () {}, onHint: () {}),
     '/trial/lesson-03': TutorialCreativeScreen(onBack: () {}, onDone: () {}),

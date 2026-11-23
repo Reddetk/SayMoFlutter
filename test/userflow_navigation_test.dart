@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:saymo_flutter/design_system/buttons/app_button.dart';
 import 'package:saymo_flutter/design_system/molecules/screen_switcher.dart';
 import 'package:saymo_flutter/features/auth/forgot_password_screen.dart';
 import 'package:saymo_flutter/features/auth/reset_password_screen.dart';
@@ -15,7 +16,7 @@ import 'package:saymo_flutter/features/settings/security_code_screen.dart';
 import 'package:saymo_flutter/features/settings/security_screen.dart';
 import 'package:saymo_flutter/features/settings/subscription_change_screen.dart';
 import 'package:saymo_flutter/features/settings/subscription_screen.dart';
-import 'package:saymo_flutter/features/tutorial/submit_answer_screen.dart';
+import 'package:saymo_flutter/features/tutorial/trial_finished_popup.dart';
 import 'package:saymo_flutter/features/tutorial/trial_lesson_screen.dart';
 import 'package:saymo_flutter/main.dart';
 
@@ -232,20 +233,41 @@ void main() {
     expect(spy.current, '/trial/lesson-01');
   });
 
-  testWidgets('trial: attach -> submit answer -> completion', (tester) async {
+  testWidgets('trial: paperclip popup -> difficulty -> lesson 02 -> creative',
+      (tester) async {
     await pumpApp(tester);
     await tapText(tester, 'Попробовать бесплатно');
     expect(spy.current, '/trial/lesson-01');
 
+    // The paperclip opens the frame-264 photo popup without leaving the screen.
     await tester.tap(find.byKey(const Key('lesson-attach')));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(spy.current, '/trial/submit-answer');
-    expect(find.byType(SubmitAnswerScreen), findsOneWidget);
+    expect(find.byKey(const Key('attach-popup')), findsOneWidget);
+    expect(find.text('Занятие выполнено'), findsOneWidget);
+    expect(spy.current, '/trial/lesson-01');
 
-    await tester.tap(find.byKey(const Key('popup-next')));
+    // Frame 485:7083 navigates to Trial / Difficulty selection.
+    await tapText(tester, 'Занятие выполнено');
+    expect(spy.current, '/trial/difficulty');
+
+    await tester.tap(find.byType(AppButton).last);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(spy.current, '/tutorial/lesson-completion');
+    expect(spy.current, '/trial/lesson-02');
+
+    // Lesson 02 upload -> Tutorial / Creative Lesson (509:836).
+    await tester.tap(find.byKey(const Key('lesson-attach')));
+    await tester.pump();
+    await tapText(tester, 'Занятие выполнено');
+    expect(spy.current, '/trial/lesson-03');
+
+    // Frame 509:954 opens Popup/Buttons over the lesson.
+    await tapText(tester, 'Занятие выполнено');
+    expect(spy.current, '/trial/lesson-03');
+    expect(find.text(TrialFinishedPopup.title), findsOneWidget);
+    expect(find.text('Регистрация'), findsOneWidget);
+
+    await tapText(tester, 'Регистрация');
+    expect(spy.current, '/sign-up');
   });
 }

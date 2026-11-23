@@ -1,17 +1,15 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
+import '../icons/app_icon.dart';
 import 'back_chevron.dart';
 
-/// The two header controls the Trial frames export but Figma will not give us.
+/// The two header controls of the Trial frames: `Button/Lightbulb`
+/// (531:1214, 44x44 at 322/32) and `Button/Attach` (531:1210, 67x65 circle at
+/// 305/762).
 ///
-/// `Button/Lightbulb` (531:1214, 44x44 at 322/32) and `Button/Attach`
-/// (531:1210, 67x65 circle at 305/762) cannot be exported: both node ids and a
-/// name walk return null in the live file (see docs/qa/icon-export-gap.md), and
-/// their parent frames are not reachable either, so no raster crop is possible.
-///
-/// The glyphs below are Material's closest equivalents, drawn at the exported
-/// frames as a documented substitution until the plugin export happens.
+/// Both glyphs are the file's own SVGs, exported through the plugin console
+/// (`node.exportAsync`), so no shape is substituted.
 class LessonHintButton extends StatelessWidget {
   const LessonHintButton({super.key, this.onTap});
   final VoidCallback? onTap;
@@ -25,8 +23,9 @@ class LessonHintButton extends StatelessWidget {
       key: const Key('lesson-hint'),
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: const SizedBox(width: size, height: size, child: Icon(
-        Icons.lightbulb_outline, size: size, color: FigmaTokens.colorTextPrimary)),
+      child: const SizedBox(width: size, height: size,
+        child: AppIcon(AppIconKind.lightbulb, size: size,
+            tone: AppIconTone.accent)),
     ),
   );
 }
@@ -35,7 +34,8 @@ class LessonAttachButton extends StatelessWidget {
   const LessonAttachButton({super.key, this.onTap});
   final VoidCallback? onTap;
 
-  static const size = 67.0;
+  static const width = 67.0;
+  static const height = 65.0;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -45,11 +45,12 @@ class LessonAttachButton extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        width: size, height: size,
+        width: width, height: height,
         decoration: const BoxDecoration(
-          color: FigmaTokens.colorButtonBgDefault, shape: BoxShape.circle),
-        child: const Center(child: Icon(Icons.attach_file,
-            size: 32, color: FigmaTokens.colorButtonText)),
+          color: FigmaTokens.colorButtonBgDefault,
+          borderRadius: BorderRadius.all(Radius.circular(9999))),
+        child: const Center(child: AppIcon(AppIconKind.paperClip, size: 62,
+            tone: AppIconTone.inverse)),
       ),
     ),
   );

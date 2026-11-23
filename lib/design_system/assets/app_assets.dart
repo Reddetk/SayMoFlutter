@@ -13,6 +13,7 @@ abstract final class AppAssets {
   // Icons.
   static const menu = 'assets/icons/linear_menu.svg';
   static const close = 'assets/icons/linear_close.svg';
+  static const closeSquare = 'assets/icons/close_square.svg';
   static const burger = 'assets/icons/linear_burger_menu_1.svg';
   static const chevronLeft = 'assets/icons/linear_chevron_left.svg';
   static const chevronLeftThin = 'assets/icons/linear_chevron_left_thin.svg';
@@ -21,6 +22,11 @@ abstract final class AppAssets {
   static const paperPlane = 'assets/icons/icon_paper_plane.svg';
   static const visibility = 'assets/icons/visibility.svg';
   static const visibilityOff = 'assets/icons/visibility_off.svg';
+
+  // Trial lesson header and photo popup (531:1214, 531:1210, 509:755).
+  static const lightbulb = 'assets/icons/lightbulb.svg';
+  static const paperClip = 'assets/icons/paper_clip.svg';
+  static const photo = 'assets/icons/photo.svg';
 
   // Settings rows (Button/Settings in 268:3146).
   static const settingsPersonal = 'assets/icons/account_box.svg';
@@ -44,6 +50,7 @@ abstract final class AppAssets {
     wordmarkMark,
     menu,
     close,
+    closeSquare,
     burger,
     chevronLeft,
     chevronLeftThin,
@@ -52,6 +59,9 @@ abstract final class AppAssets {
     paperPlane,
     visibility,
     visibilityOff,
+    lightbulb,
+    paperClip,
+    photo,
     settingsPersonal,
     settingsProgram,
     settingsSecurity,
