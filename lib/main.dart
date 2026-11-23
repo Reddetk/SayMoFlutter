@@ -19,7 +19,7 @@ import 'features/settings/security_code_screen.dart';
 import 'features/settings/security_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/tutorial/trial_difficulty_screen.dart';
-import 'features/tutorial/trial_lesson_one_screen.dart';
+import 'features/tutorial/trial_lesson_screen.dart';
 import 'features/tutorial/tutorial_creative_screen.dart';
 import 'features/settings/subscription_change_screen.dart';
 import 'features/settings/subscription_completed_screen.dart';
@@ -72,7 +72,13 @@ class SayMoApp extends StatelessWidget {
       emailController: TextEditingController(text: AuthErrorScreen.demoEmail),
       passwordController: TextEditingController(text: AuthErrorScreen.demoPassword),
     ),
-    '/trial/lesson-01': (context) => TrialLessonOneScreen(
+    '/trial/lesson-01': (context) => TrialLessonScreen(
+      number: 'Занятие №1', body: TrialLessonScreen.taskOne,
+      onBack: () => Navigator.of(context).maybePop(),
+    ),
+    '/trial/lesson-02': (context) => TrialLessonScreen(
+      number: 'Занятие №2', body: TrialLessonScreen.taskTwo,
+      bodyLeft: 23, bodyTop: 156,
       onBack: () => Navigator.of(context).maybePop(),
     ),
     '/trial/difficulty': (context) => TrialDifficultyScreen(
