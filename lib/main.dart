@@ -12,6 +12,7 @@ import 'features/settings/personal_info_screen.dart';
 import 'features/settings/difficulty_screen.dart';
 import 'features/settings/program_screen.dart';
 import 'features/settings/email_screen.dart';
+import 'features/settings/info_popup_preview.dart';
 import 'features/settings/password_screen.dart';
 import 'features/settings/payment_history_screen.dart';
 import 'features/settings/plan_change_notice_screen.dart';
@@ -95,6 +96,7 @@ class SayMoApp extends StatelessWidget {
     '/tutorial/lesson-completion': (context) => LessonCompletionScreen(
       onBack: () => Navigator.of(context).maybePop(),
     ),
+    '/popup/default': (context) => const InfoPopupPreview(),
     '/tutorial/popup': (context) => const TutorialPopupPreview(),
     '/trial/submit-answer': (context) => SubmitAnswerScreen(
       onBack: () => Navigator.of(context).maybePop(),
