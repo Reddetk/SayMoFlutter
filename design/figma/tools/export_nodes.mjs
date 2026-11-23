@@ -98,16 +98,26 @@ mkdirSync(outDir, { recursive: true });
 const failed = [];
 for (const job of jobs) {
   try {
+    // A slug ending in .png exports a raster (image fills, screenshots).
+    const isPng = job.slug.endsWith('.png');
     const svg = await figmaEval(`(async () => {
       const node = await figma.getNodeByIdAsync(${JSON.stringify(job.id)});
       if (!node) return null;
-      const bytes = await node.exportAsync({ format: 'SVG', svgIdAttribute: false });
-      return new TextDecoder().decode(bytes);
+      const bytes = await node.exportAsync(${isPng
+        ? "{ format: 'PNG', constraint: { type: 'SCALE', value: 2 } }"
+        : "{ format: 'SVG', svgIdAttribute: false }"});
+      return ;
     })()`);
     if (!svg) throw new Error('node not found');
-    const file = join(outDir, `${job.slug}.svg`);
-    writeFileSync(file, normalise(svg));
-    console.log(`  ${job.slug}.svg  <-  ${job.id}`);
+    if (isPng) {
+      const pngFile = join(outDir, job.slug);
+      writeFileSync(pngFile, Buffer.from(svg));
+      console.log(`  ${job.slug}  <-  ${job.id}`);
+    } else {
+      const file = join(outDir, `${job.slug}.svg`);
+      writeFileSync(file, normalise(svg));
+      console.log(`  ${job.slug}.svg  <-  ${job.id}`);
+    }
   } catch (e) {
     failed.push(`${job.id}: ${e.message || e}`);
   }
