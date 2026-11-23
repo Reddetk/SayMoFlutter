@@ -100,6 +100,8 @@ class SayMoApp extends StatelessWidget {
     ),
     '/trial/lesson-02': (context) => TrialLessonScreen(
       number: 'Занятие №2', runs: trialLessonTwo,
+      // Frame 531:1295 nudges the body to 23/156.
+      bodyLeft: 23, bodyTop: 156,
       onBack: () => _back(context),
       onHint: () => _pending(context, 'Подсказка'),
       // Frame 264 "Занятие выполнено" -> Tutorial / Creative Lesson (509:860).

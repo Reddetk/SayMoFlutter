@@ -19,10 +19,13 @@ export 'trial_lesson_content.dart';
 /// The paperclip opens [AttachPopup] (frame 264) as an overlay.
 class TrialLessonScreen extends StatefulWidget {
   const TrialLessonScreen({super.key, required this.number, required this.runs,
-      this.onBack, this.onHint, this.onAttach, this.onUploadDone});
+      this.onBack, this.onHint, this.onAttach, this.onUploadDone,
+      this.bodyLeft = 25, this.bodyTop = 157});
   final String number;
   final List<TrialRun> runs;
   final VoidCallback? onBack, onHint, onAttach, onUploadDone;
+  /// Body text origin: 25/157 in 531:1205, 23/156 in 531:1295.
+  final double bodyLeft, bodyTop;
 
   static const bandHeight = 143.0;
   static const contentTop = 147.0;
@@ -52,6 +55,7 @@ class _TrialLessonScreenState extends State<TrialLessonScreen> {
   Widget build(BuildContext context) => Stack(children: [
     TrialLessonPage(
       title: widget.number, runs: widget.runs,
+      bodyLeft: widget.bodyLeft, bodyTop: widget.bodyTop,
       onBack: widget.onBack, onHint: widget.onHint,
       onAttach: _openAttach,
     ),
@@ -78,10 +82,12 @@ class _TrialLessonScreenState extends State<TrialLessonScreen> {
 /// "submit answer" frame.
 class TrialLessonPage extends StatelessWidget {
   const TrialLessonPage({super.key, required this.title, required this.runs,
-      this.onBack, this.onHint, this.onAttach, this.showAttach = true});
+      this.onBack, this.onHint, this.onAttach, this.showAttach = true,
+      this.bodyLeft = 25, this.bodyTop = 157});
   final String title;
   final List<TrialRun> runs;
   final VoidCallback? onBack, onHint, onAttach;
+  final double bodyLeft, bodyTop;
 
   /// False when the caller draws its own paperclip above a scrim.
   final bool showAttach;
@@ -102,8 +108,8 @@ class TrialLessonPage extends StatelessWidget {
     body: SizedBox(width: 390, height: 844, child: Stack(children: [
       Positioned.fill(child: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.only(top: TrialLessonScreen.contentTop + 10,
-              left: 25, right: 22),
+          padding: EdgeInsets.only(top: bodyTop,
+              left: bodyLeft, right: 390 - bodyLeft - 343),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text.rich(
               key: const Key('lesson-body'),

@@ -50,13 +50,14 @@ void main() {
     expect(find.byKey(const Key('attach-popup')), findsNothing);
   });
 
-  testWidgets('lesson 02 uses the same layout', (tester) async {
+  testWidgets('lesson 02 uses the same layout at 23/156', (tester) async {
     await pumpScreen(tester, const TrialLessonScreen(
-        number: 'Занятие №2', runs: trialLessonTwo));
+        number: 'Занятие №2', runs: trialLessonTwo,
+        bodyLeft: 23, bodyTop: 156));
     final title = tester.getRect(find.text('Занятие №2'));
     expect(title.top, 80);
     expect(tester.getRect(find.byKey(const Key('lesson-body'))).topLeft,
-        const Offset(25, 157));
+        const Offset(23, 156));
   });
 
   testWidgets('both routes open the screen', (tester) async {
