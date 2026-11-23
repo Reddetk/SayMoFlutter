@@ -90,19 +90,16 @@ class SubscriptionScreen extends StatelessWidget {
               Positioned(left: 267, top: 77, child: AppText(priceRub,
                   variant: AppTextVariant.label)),
             ])),
-          // Card 2: next payment; the 104x10 bar overlaps the date box in the
-          // frame, so it is placed at its own offset.
-          Positioned(left: _left, top: _card2Top, child: _Card(height: _card2Height,
+          // Card 2: next payment. Node 519:3203 has an empty fills list, so the
+          // frame paints no bar over the date.
+          const Positioned(left: _left, top: _card2Top, child: _Card(height: _card2Height,
             children: [
-              const Positioned(left: 34, top: 26, child: AppText(nextPaymentLabel,
+              Positioned(left: 34, top: 26, child: AppText(nextPaymentLabel,
                   variant: AppTextVariant.h3, maxLines: 2)),
-              const Positioned(left: 34, top: 109, child: AppText(nextPaymentDate,
+              Positioned(left: 34, top: 109, child: AppText(nextPaymentDate,
                   variant: AppTextVariant.h3)),
-              Positioned(left: 24, top: 116, child: Container(
-                key: const Key('payment-bar'), width: 104, height: 10,
-                decoration: BoxDecoration(
-                  color: FigmaTokens.colorBrandSecondary,
-                  borderRadius: BorderRadius.circular(FigmaTokens.radiusFull)))),
+              // Node 519:3203 has an empty fills list: the frame paints no bar
+              // over the date, so nothing is drawn here.
             ])),          Positioned(left: 60, top: _optionTop, child: Column(children: [
             _Option(label: changePlan, onTap: onChangePlan),
             const SizedBox(height: _optionGap),

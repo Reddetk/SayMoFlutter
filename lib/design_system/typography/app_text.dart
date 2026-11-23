@@ -11,7 +11,7 @@ class AppText extends StatelessWidget {
   const AppText(this.data, {super.key, this.variant = AppTextVariant.body,
     this.tone = AppTextTone.primary, this.textAlign, this.maxLines,
     this.softWrap, this.overflow = TextOverflow.clip, this.semanticsLabel,
-    this.boxHeight, this.boxAlignment});
+    this.boxHeight, this.boxAlignment, this.underline = false});
   final String data;
   final AppTextVariant variant;
   final AppTextTone tone;
@@ -24,6 +24,8 @@ class AppText extends StatelessWidget {
   /// and the line is centred inside it; the type role is untouched.
   final double? boxHeight;
   final AlignmentGeometry? boxAlignment;
+  /// Frames disagree per instance (227:1974 underlined, 229:2677 not).
+  final bool underline;
   final TextOverflow overflow;
   final String? semanticsLabel;
 
@@ -47,7 +49,9 @@ class AppText extends StatelessWidget {
     };
     final heading = variant == AppTextVariant.h1 || variant == AppTextVariant.h2 || variant == AppTextVariant.h3;
     final line = Text(data,
-      style: style.copyWith(color: color), textAlign: textAlign,
+      style: style.copyWith(color: color,
+          decoration: underline ? TextDecoration.underline : null,
+          decorationColor: color), textAlign: textAlign,
       maxLines: maxLines, softWrap: softWrap, overflow: overflow, semanticsLabel: semanticsLabel);
     if (boxHeight == null) return Semantics(header: heading, child: line);
     return Semantics(header: heading, child: SizedBox(

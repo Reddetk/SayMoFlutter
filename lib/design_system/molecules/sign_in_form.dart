@@ -71,7 +71,8 @@ class _SignInFormState extends State<SignInForm> {
           const SizedBox(height: AppSpacing.ml),
           // Frame 227:1974: the link is a 31 px text line aligned to the form's
           // right edge, not a 56 px button box.
-          TextLink(label: 'Забыли пароль?', onTap: widget.onForgotPassword),
+          TextLink(label: 'Забыли пароль?', onTap: widget.onForgotPassword,
+              underline: true),
         ],
       )),
       const SizedBox(height: AppSpacing.s96),

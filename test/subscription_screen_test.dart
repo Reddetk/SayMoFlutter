@@ -27,8 +27,9 @@ void main() {
         const Offset(12, 30));
     expect(tester.getRect(find.text('Текущий тариф')).top, 261);
     expect(tester.getRect(find.text('Дата следующего \nсписания')).top, 421);
-    expect(tester.getRect(find.byKey(const Key('payment-bar'))).size,
-        const Size(104, 10));
+    // Node 519:3203 has an empty fills list: the frame draws no bar there, so
+    // nothing must be painted over the date.
+    expect(find.byKey(const Key('payment-bar')), findsNothing);
     expect(find.text('Сменить тариф'), findsOneWidget);
     expect(find.text('История платежей'), findsOneWidget);
     expect(find.text('Отменить подписку'), findsOneWidget);

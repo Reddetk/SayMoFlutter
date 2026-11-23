@@ -37,4 +37,12 @@ void main() {
     final area = tester.getRect(find.byType(TextLink));
     expect(link.center.dx, closeTo(area.center.dx, 0.5));
   });
+  testWidgets('underline is a parameter, not a global style', (tester) async {
+    await tester.pumpWidget(host(const TextLink(label: 'Забыли пароль?', underline: true)));
+    expect(tester.widget<Text>(find.text('Забыли пароль?')).style!.decoration,
+        TextDecoration.underline);
+    await tester.pumpWidget(host(const TextLink(label: 'Забыли пароль?')));
+    expect(tester.widget<Text>(find.text('Забыли пароль?')).style!.decoration,
+        isNot(TextDecoration.underline));
+  });
 }
