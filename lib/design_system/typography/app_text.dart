@@ -58,9 +58,11 @@ class AppText extends StatelessWidget {
       height: boxHeight,
       // Stack, not Align: the box fixes the height while the line keeps its
       // own width, so the caller's horizontal alignment still decides where the
-      // text sits. The line may be taller than the exported box; it is centred
-      // and paints outside, exactly as the frame does.
-      child: Stack(alignment: boxAlignment ?? Alignment.center,
+      // text sits. The line may be taller than the exported box (509:756 is a
+      // 69 px box holding two 40 px lines), and the frame lets it paint outside
+      // — so the stack must not clip, or the second line loses its bottom.
+      child: Stack(clipBehavior: Clip.none,
+          alignment: boxAlignment ?? Alignment.center,
           children: [line]),
     ));
   }
