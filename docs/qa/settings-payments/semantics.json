@@ -1,0 +1,238 @@
+{
+ "url": "http://127.0.0.1:7359/#/settings/subscription/payments",
+ "consoleErrors": 0,
+ "errors": [],
+ "nodes": [
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадИстория платежей01/05/2026Шаг за ша",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадИстория платежей01/05/2026Шаг за ша",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадИстория платежей01/05/2026Шаг за ша",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадИстория платежей01/05/2026Шаг за ша",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "group",
+   "label": null,
+   "text": "НазадИстория платежей01/05/2026Шаг за ша",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Назад",
+   "rect": [
+    12,
+    30,
+    64,
+    64
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "01/05/2026",
+   "rect": [
+    28,
+    214,
+    88,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Шаг за шагом",
+   "rect": [
+    28,
+    254,
+    126,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "В обработке",
+   "rect": [
+    192,
+    298,
+    114,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "01/04/2026",
+   "rect": [
+    28,
+    370,
+    88,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Шаг за шагом",
+   "rect": [
+    28,
+    410,
+    126,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Подтвержден",
+   "rect": [
+    192,
+    454,
+    129,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "01/04/2026",
+   "rect": [
+    28,
+    526,
+    88,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Шаг за шагом",
+   "rect": [
+    28,
+    566,
+    126,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Отклонен",
+   "rect": [
+    192,
+    610,
+    89,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "01/03/2026",
+   "rect": [
+    28,
+    682,
+    88,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Шаг за шагом",
+   "rect": [
+    28,
+    722,
+    126,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Подтвержден",
+   "rect": [
+    192,
+    766,
+    129,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "01/02/2026",
+   "rect": [
+    28,
+    838,
+    88,
+    6
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Шаг за шагом",
+   "rect": [
+    28,
+    878,
+    126,
+    24
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "Подтвержден",
+   "rect": [
+    192,
+    922,
+    129,
+    24
+   ]
+  }
+ ]
+}
