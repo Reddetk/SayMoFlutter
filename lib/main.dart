@@ -20,6 +20,7 @@ import 'features/settings/security_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/tutorial/trial_difficulty_screen.dart';
 import 'features/tutorial/lesson_completion_screen.dart';
+import 'features/tutorial/restart_tutorial_screen.dart';
 import 'features/tutorial/submit_answer_screen.dart';
 import 'features/tutorial/tutorial_popup_preview.dart';
 import 'features/tutorial/trial_lesson_screen.dart';
@@ -87,6 +88,9 @@ class SayMoApp extends StatelessWidget {
     '/trial/difficulty': (context) => TrialDifficultyScreen(
       onBack: () => Navigator.of(context).maybePop(),
       onAnswer: (answer) => _pending(context, answer),
+    ),
+    '/tutorial/restart': (context) => RestartTutorialScreen(
+      onBack: () => Navigator.of(context).maybePop(),
     ),
     '/tutorial/lesson-completion': (context) => LessonCompletionScreen(
       onBack: () => Navigator.of(context).maybePop(),
