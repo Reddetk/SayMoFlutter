@@ -33,6 +33,7 @@ import 'features/tutorial/tutorial_popup_preview.dart';
 import 'features/tutorial/trial_lesson_screen.dart';
 import 'features/tutorial/tutorial_creative_screen.dart';
 import 'features/settings/subscription_change_screen.dart';
+import 'features/settings/subscription_choise_screen.dart';
 import 'features/settings/subscription_completed_screen.dart';
 import 'features/settings/subscription_screen.dart';
 import 'features/launch/launch_screen.dart';
@@ -148,7 +149,10 @@ class SayMoApp extends StatelessWidget {
       onAttach: () => _pending(context, 'Загрузка фото'),
     ),
     '/loading': (context) => const LoadingScreen(),
-    '/loading/payment': (context) => const _PaymentLoadingRoute(),
+    '/loading/payment': (context) => const _PaymentLoadingRoute(
+        next: '/settings/subscription/completed'),
+    '/loading/payment/change': (context) => const _PaymentLoadingRoute(
+        next: '/settings/subscription/updated'),
     '/popup/default': (context) => const InfoPopupPreview(),
     '/tutorial/popup': (context) => const TutorialPopupPreview(),
     '/settings/security/verification': (context) => SecurityCodeScreen(
@@ -173,32 +177,38 @@ class SayMoApp extends StatelessWidget {
       onChangeEmail: () => _to(context, '/settings/security/email'),
       onChangePassword: () => _to(context, '/settings/security/password'),
     ),
+    // Frame 268:3725: the public plan chooser the home banner opens.
+    '/subscription': (context) => SubscriptionChoiseScreen(
+      onBack: () => _back(context),
+      onConnect: (plan) => _to(context, '/loading/payment'),
+    ),
     '/settings/subscription/completed': (context) => SubscriptionCompletedScreen(
       onBack: () => _back(context),
-      // Frame 300:4150 is a plan list, so a card tap returns to the home
-      // screen; the frame has no confirmation mark of its own.
+      // Frame 300:4150: the "Тариф активирован!" popup leads home.
       onDone: () => _to(context, '/home'),
     ),
     '/settings/subscription/updated': (context) => PlanChangeNoticeScreen(
-      upgrade: true,
+      notice: PlanNotice.updated,
       onBack: () => _back(context),
-      onConfirm: () => _to(context, '/home'),
+      onDone: () => _to(context, '/home'),
     ),
     '/settings/subscription/upgrade': (context) => PlanChangeNoticeScreen(
-      upgrade: true,
+      notice: PlanNotice.upgrade,
       onBack: () => _back(context),
-      // Payment is an external WebPay page; the app waits on the loading frame.
-      onConfirm: () => _to(context, '/loading/payment'),
+      // Payment is an external WebPay page; the app waits on the loading frame,
+      // which returns to the "Updated" notice (649:3251).
+      onConfirm: () => _to(context, '/loading/payment/change'),
     ),
     '/settings/subscription/downgrade': (context) => PlanChangeNoticeScreen(
-      upgrade: false,
+      notice: PlanNotice.downgrade,
       onBack: () => _back(context),
-      onConfirm: () => _to(context, '/loading/payment'),
+      // The downgrade is scheduled: the popup returns to the subscription.
+      onDone: () => _to(context, '/settings/subscription'),
     ),
     '/settings/subscription/change': (context) => SubscriptionChangeScreen(
       onBack: () => _back(context),
-      // 27 BYN plans are the current one; the 53 BYN plan is the upgrade path.
-      onPlanSelected: (plan) => _to(context, plan == 'Движение вперед'
+      // 27 BYN is the current plan, so 53 BYN is the upgrade path.
+      onConfirm: (plan) => _to(context, plan == 'Движение вперед'
           ? '/settings/subscription/upgrade'
           : '/settings/subscription/downgrade'),
     ),
@@ -247,6 +257,7 @@ class SayMoApp extends StatelessWidget {
       onSubscription: () => _to(context, '/settings/subscription'),
     ),
     '/home': (context) => const _HomeRoute(),
+    '/home/expired': (context) => const _HomeRoute(expired: true),
   };
 
   @override
@@ -302,7 +313,8 @@ class _AuthErrorRouteState extends State<_AuthErrorRoute> {
 
 /// The home tab switcher is a real control, not a callback stub.
 class _HomeRoute extends StatefulWidget {
-  const _HomeRoute();
+  const _HomeRoute({this.expired = false});
+  final bool expired;
 
   @override
   State<_HomeRoute> createState() => _HomeRouteState();
@@ -314,9 +326,11 @@ class _HomeRouteState extends State<_HomeRoute> {
   @override
   Widget build(BuildContext context) => HomeScreen(
     tab: _tab,
+    expired: widget.expired,
     onTabChanged: (tab) => setState(() => _tab = tab),
     onMenu: () => _to(context, '/settings'),
-    onBannerTap: () => _to(context, '/settings/subscription/change'),
+    // 660:1549 / 660:1364: the banner arrow opens Subscription / Choise.
+    onBannerTap: () => _to(context, '/subscription'),
     // 660:1549 marks lessons 1-3 as completed, 4 as active and 5 as future:
     // the completed and future nodes answer with the documentation's message,
     // the active one opens the lesson screen.
@@ -332,7 +346,9 @@ class _HomeRouteState extends State<_HomeRoute> {
 
 /// Loading / Payment: the prototype returns to the app after a timeout.
 class _PaymentLoadingRoute extends StatefulWidget {
-  const _PaymentLoadingRoute();
+  const _PaymentLoadingRoute({required this.next});
+  /// Where the payment lands: 649:3208 -> Completed, 649:3251 -> Updated.
+  final String next;
 
   @override
   State<_PaymentLoadingRoute> createState() => _PaymentLoadingRouteState();
@@ -346,7 +362,7 @@ class _PaymentLoadingRouteState extends State<_PaymentLoadingRoute> {
     super.initState();
     _timer = Timer(const Duration(milliseconds: 2500), () {
       if (mounted) {
-        Navigator.of(context).pushReplacementNamed('/settings/subscription/updated');
+        Navigator.of(context).pushReplacementNamed(widget.next);
       }
     });
   }

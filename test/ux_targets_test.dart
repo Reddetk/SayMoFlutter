@@ -68,13 +68,13 @@ void main() {
         onBack: () {}, onConfirm: () {}, onResend: () {}),
     '/settings/subscription': SubscriptionScreen(onBack: () {},
         onChangePlan: () {}, onPaymentHistory: () {}, onCancel: () {}),
-    '/settings/subscription/change': SubscriptionChangeScreen(onPlanSelected: (_) {}),
+    '/settings/subscription/change': SubscriptionChangeScreen(onConfirm: (_) {}),
     '/settings/subscription/payments': PaymentHistoryScreen(
         onBack: () {}, onHelp: () {}),
     '/settings/subscription/upgrade': PlanChangeNoticeScreen(
-        upgrade: true, onBack: () {}, onConfirm: () {}),
+        notice: PlanNotice.upgrade, onBack: () {}, onConfirm: () {}),
     '/settings/subscription/downgrade': PlanChangeNoticeScreen(
-        upgrade: false, onBack: () {}, onConfirm: () {}),
+        notice: PlanNotice.downgrade, onBack: () {}, onConfirm: () {}),
     '/settings/subscription/completed': SubscriptionCompletedScreen(onDone: () {}),
     '/trial/lesson-01': TrialLessonScreen(number: 'Занятие №1',
         runs: trialLessonOne, onBack: () {}, onHint: () {}),

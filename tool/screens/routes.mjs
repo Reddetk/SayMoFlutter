@@ -11,6 +11,8 @@ export const screens = [
   { route: '/auth-error', file: 'auth-error', title: 'Ошибка входа', group: 'Старт и вход', figma: 'auth-error' },
 
   { route: '/home', file: 'home', title: 'Главная', group: 'Главная и уроки', figma: 'home-new-user' },
+  { route: '/home/expired', file: 'home-expired', title: 'Главная: тариф завершен', group: 'Главная и уроки', figma: 'home-expired' },
+  { route: '/subscription', file: 'subscription-choise', title: 'Выбор тарифа', group: 'Главная и уроки', figma: 'subscription-choise' },
   { route: '/trial/lesson-01', file: 'trial-lesson-01', title: 'Пробный урок 1', group: 'Главная и уроки', figma: 'trial-lesson-01' },
   { route: '/trial/lesson-01', file: 'trial-attach-popup', title: 'Урок 1: попап фото', group: 'Главная и уроки', figma: 'trial-attach-popup', click: [338, 795] },
   { route: '/trial/lesson-02', file: 'trial-lesson-02', title: 'Пробный урок 2', group: 'Главная и уроки', figma: 'trial-lesson-02' },
@@ -36,8 +38,10 @@ export const screens = [
   { route: '/settings/subscription/payments', file: 'settings-subscription-payments', title: 'История платежей', group: 'Настройки', figma: 'settings-payments' },
   { route: '/settings/subscription/upgrade', file: 'settings-subscription-upgrade', title: 'Переход на тариф дороже', group: 'Настройки', figma: 'settings-subscription-upgrade' },
   { route: '/settings/subscription/downgrade', file: 'settings-subscription-downgrade', title: 'Переход на тариф дешевле', group: 'Настройки', figma: 'settings-subscription-downgrade' },
-  { route: '/settings/subscription/completed', file: 'settings-subscription-completed', title: 'Тариф оформлен', group: 'Настройки', figma: 'settings-subscription-completed' },
-  { route: '/settings/subscription/updated', file: 'settings-subscription-updated', title: 'Тариф обновлён', group: 'Настройки', figma: 'settings-subscription-updated' },
+  { route: '/settings/subscription/completed', file: 'settings-subscription-completed', title: 'Тариф оформлен', group: 'Настройки', figma: 'settings-subscription-completed', wait: 900 },
+  { route: '/settings/subscription/completed', file: 'settings-subscription-activated', title: 'Тариф оформлен: попап', group: 'Настройки', figma: null, wait: 2200 },
+  { route: '/settings/subscription/updated', file: 'settings-subscription-updated', title: 'Тариф обновлён', group: 'Настройки', figma: 'settings-subscription-updated', wait: 900 },
+  { route: '/settings/subscription/updated', file: 'settings-subscription-changed', title: 'Тариф обновлён: попап', group: 'Настройки', figma: null, wait: 2200 },
 
   { route: '/loading', file: 'loading', title: 'Загрузка', group: 'Состояния', figma: 'loading' },
   { route: '/loading/payment', file: 'loading-payment', title: 'Обработка платежа', group: 'Состояния', figma: 'loading-payment-b' },

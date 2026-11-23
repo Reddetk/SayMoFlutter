@@ -31,8 +31,8 @@ void main() {
       if (node != null) break;
     }
     expect(node, isNotNull, reason: 'popup 604:1619 is in the snapshot');
-    expect((node!['w'] as num).toDouble(), InfoPopup.width);
-    expect((node['h'] as num).toDouble(), InfoPopup.height);
+    expect((node!['w'] as num).toDouble(), InfoPopup.defaultWidth);
+    expect((node['h'] as num).toDouble(), InfoPopup.defaultHeight);
 
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));

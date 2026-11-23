@@ -23,6 +23,8 @@ abstract final class AppRadius {
   static const double pill = full;
   // Price plate of Settings / Subscription (616:1337), measured 14.
   static const double pricePill = 14;
+  // Plan cards of Card/Subscription (268:3994) and their price block.
+  static const double planCard = 14;
 }
 /// Measured component dimensions, separate from Variables.
 abstract final class AppControlSize {
@@ -45,6 +47,8 @@ abstract final class AppControlSize {
   static const double headerHeight = 64;
   static const double lessonCircle = 68;
   static const double lessonCircleActive = 193;
+  /// Plan card price block: 32 px title, 10 px gap, 24 px rouble line.
+  static const double planPriceGap = 10;
 }
 abstract final class AppStroke {
   static const double thin = 1;

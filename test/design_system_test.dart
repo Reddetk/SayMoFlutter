@@ -25,7 +25,8 @@ void main() {
       final b = tester.widget<TextButton>(find.byType(TextButton));
       final colors = [FigmaTokens.colorButtonBgHover,
         FigmaTokens.colorButtonSecondaryBgHover,
-        FigmaTokens.colorButtonInverseBgHover, Colors.transparent];
+        FigmaTokens.colorButtonInverseBgHover, Colors.transparent,
+        FigmaTokens.colorTextPrimary];
       expect(b.style!.backgroundColor!.resolve({WidgetState.hovered}), colors[variant.index]);
       expect(b.style!.backgroundColor!.resolve({WidgetState.pressed}), colors[variant.index]);
       expect(b.style!.side!.resolve({WidgetState.focused})!.color, FigmaTokens.colorBorderFocus);

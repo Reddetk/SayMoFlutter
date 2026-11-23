@@ -2425,6 +2425,11 @@
       "file": "assets/icons/paper_clip.svg",
       "source": "manual",
       "note": "paper_clip 485:6762, exported from the live file through node.exportAsync"
+    },
+    {
+      "file": "assets/icons/star.svg",
+      "source": "manual",
+      "note": "Star 22 (268:3843), exported from the live file and reduced to fill+stroke"
     }
   ]
 }

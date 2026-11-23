@@ -1,55 +1,96 @@
+import 'dart:async';
+
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/app_dimensions.dart';
+import '../../core/theme/figma_tokens.dart';
+import '../../design_system/buttons/app_button.dart';
+import '../../design_system/foundation/app_background.dart';
+import '../../design_system/molecules/info_popup.dart';
 import '../../design_system/molecules/plan_card.dart';
 import '../../design_system/molecules/settings_header.dart';
-import '../../design_system/foundation/app_background.dart';
+import 'subscription_plans.dart';
 
-/// Final Figma frame 300:4150, 390 x 844.
+/// `Subscription / Completed` of frame 300:4150, 390 x 844.
 ///
-/// The frame repeats the subscription cards of 604:1740 (the same
-/// `Card/Subscription01..03` instances) shifted by one pixel, and adds no
-/// confirmation mark of its own, so the screen is the same composition at
-/// left 21.
-class SubscriptionCompletedScreen extends StatelessWidget {
-  const SubscriptionCompletedScreen({super.key, this.onDone, this.onBack});
-  final VoidCallback? onDone, onBack;
+/// The chooser cards at 21/114, the dark "Подключить" at 205/755 and, after the
+/// frame's 1.5 s timeout, the "Тариф активирован!" popup that leads home.
+class SubscriptionCompletedScreen extends StatefulWidget {
+  const SubscriptionCompletedScreen({super.key, this.onBack, this.onDone});
+  final VoidCallback? onBack;
+  /// Closes the popup and leaves for the home screen.
+  final VoidCallback? onDone;
 
-  /// Frame 604:1740: feature lines are 63/185/112/120 wide.
-  static const widths = [63.0, 185.0, 112.0, 120.0];
+  static const connectLabel = 'Подключить';
+  static const popupTitle = 'Тариф активирован!';
+  static const popupText = 'Можно начинать заниматься';
+  static const popupDelay = Duration(milliseconds: 1500);
 
-  static const plans = <List<Object>>[
-    ['Шаг за шагом', '27 BYN', '750 ₽',
-      ['30 дней', '12  занятий', '4 творческих занятия', 'Обмен баллов на подарки']],
-    ['Движение вперед', '53 BYN', '1450 ₽',
-      ['30 дней', '22 занятия', '8 творческих занятия', 'Обмен баллов на подарки']],
-    ['Новый старт', '27 BYN', '750 ₽',
-      ['30 дней', '12 занятий', '4 творческих занятия', 'Обмен баллов на подарки']],
-  ];
+  @override
+  State<SubscriptionCompletedScreen> createState() =>
+      _SubscriptionCompletedScreenState();
+}
+
+class _SubscriptionCompletedScreenState
+    extends State<SubscriptionCompletedScreen> {
+  bool _activated = false;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(SubscriptionCompletedScreen.popupDelay,
+        () => mounted ? setState(() => _activated = true) : null);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: AppBackground(key: const Key('subscription-completed-background'), child: Stack(children: [
+    body: AppBackground(key: const Key('subscription-completed-background'),
+      child: Stack(children: [
         SingleChildScrollView(child: Padding(
-          padding: const EdgeInsets.only(left: 21, top: 114),
+          padding: const EdgeInsets.only(left: 21, top: 114, bottom: 160),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            for (var i = 0; i < plans.length; i++) ...[
+            for (var i = 0; i < subscriptionPlans.length; i++) ...[
               if (i > 0) const SizedBox(height: AppSpacing.lg),
               PlanCard(
-                title: plans[i][0] as String,
-                price: plans[i][1] as String,
-                priceRub: plans[i][2] as String,
-                features: (plans[i][3] as List).cast<String>(),
-                featureWidths: widths,
-                onTap: onDone,
+                title: subscriptionPlans[i].title,
+                price: subscriptionPlans[i].price,
+                priceRub: subscriptionPlans[i].priceRub,
+                trial: subscriptionPlans[i].trial,
+                features: subscriptionPlans[i].features,
               ),
             ],
           ]),
         )),
-        // Frame 300:4150 repeats the header of the plan list.
-        Positioned(left: AppSpacing.sm, top: 30,
-          child: SettingsHeader(onTap: onBack,
-              buttonKey: const Key('subscription-completed-back'))),
+        Positioned(left: 12, top: 30, child: SettingsHeader(
+            onTap: widget.onBack,
+            buttonKey: const Key('subscription-completed-back'))),
+        Positioned(left: 205, top: 755, child: SizedBox(
+          width: 180, height: AppControlSize.buttonHeight,
+          child: AppButton(
+            label: SubscriptionCompletedScreen.connectLabel,
+            variant: AppButtonVariant.dark, fullWidth: true,
+            onPressed: () => setState(() => _activated = true),
+          ),
+        )),
+        if (_activated) ...[
+          Positioned.fill(child: IgnorePointer(child: Container(
+            key: const Key('subscription-activated-scrim'),
+            color: FigmaTokens.colorBlack900.withValues(alpha: 0.25)))),
+          Center(child: InfoPopup(
+            key: const Key('subscription-activated-popup'),
+            title: SubscriptionCompletedScreen.popupTitle,
+            text: SubscriptionCompletedScreen.popupText,
+            width: 287, height: 136, textWidth: 239,
+            onTap: widget.onDone,
+          )),
+        ],
       ])),
   );
 }

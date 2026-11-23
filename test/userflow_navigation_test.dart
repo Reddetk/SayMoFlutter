@@ -203,11 +203,14 @@ void main() {
     expect(spy.current, '/settings/subscription/change');
     expect(find.byType(SubscriptionChangeScreen), findsOneWidget);
 
+    // The frame preselects nothing: pick the 53 BYN card, then the action.
     await tapText(tester, 'Движение вперед');
+    expect(spy.current, '/settings/subscription/change');
+    await tapText(tester, SubscriptionChangeScreen.confirmLabel);
     expect(spy.current, '/settings/subscription/upgrade');
 
     await tapText(tester, 'Подтвердить');
-    expect(spy.current, '/loading/payment');
+    expect(spy.current, '/loading/payment/change');
 
     await tester.pump(const Duration(milliseconds: 2600));
     await tester.pump(const Duration(milliseconds: 400));

@@ -55,13 +55,15 @@ void main() {
     expect(text, PlanChangeNoticeScreen.upgradeText,
         reason: 'the screen must render the exported characters');
 
-    await pumpScreen(tester, const PlanChangeNoticeScreen(upgrade: true));
+    await pumpScreen(tester, const PlanChangeNoticeScreen(
+        notice: PlanNotice.updated));
     expect(tester.getRect(find.text(PlanChangeNoticeScreen.upgradeText)).top, 298);
-    expect(tester.getRect(find.text('Подтвердить')).top, 506);
+    expect(tester.getRect(find.byType(TextButton)).top, 490);
   });
 
   testWidgets('/settings/subscription/updated route opens the notice', (tester) async {
-    await pumpScreen(tester, const PlanChangeNoticeScreen(upgrade: true));
+    await pumpScreen(tester, const PlanChangeNoticeScreen(
+        notice: PlanNotice.updated));
     await tester.pumpWidget(const SayMoApp(loadFonts: false));
     await tester.pumpAndSettle();
     tester.state<NavigatorState>(find.byType(Navigator))

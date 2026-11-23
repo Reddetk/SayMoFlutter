@@ -88,4 +88,16 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('expired home shows the tariff banner', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(const SayMoApp(loadFonts: false));
+    await tester.pumpAndSettle();
+    tester.state<NavigatorState>(find.byType(Navigator))
+        .pushNamed('/home/expired');
+    await tester.pumpAndSettle();
+    expect(find.text(HomeScreen.expiredBannerText), findsOneWidget);
+    expect(find.text(HomeScreen.bannerText), findsNothing);
+  });
 }

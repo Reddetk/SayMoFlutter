@@ -28,6 +28,12 @@ abstract final class AppAssets {
   static const paperClip = 'assets/icons/paper_clip.svg';
   static const photo = 'assets/icons/photo.svg';
 
+  // Subscription plan rows (Card/Subscription, 268:3994).
+  static const calendar = 'assets/icons/date_range.svg';
+  static const book = 'assets/icons/book.svg';
+  static const star = 'assets/icons/star.svg';
+  static const gift = 'assets/icons/redeem.svg';
+
   // Settings rows (Button/Settings in 268:3146).
   static const settingsPersonal = 'assets/icons/account_box.svg';
   static const settingsProgram = 'assets/icons/menu_book.svg';
@@ -62,6 +68,10 @@ abstract final class AppAssets {
     lightbulb,
     paperClip,
     photo,
+    calendar,
+    book,
+    star,
+    gift,
     settingsPersonal,
     settingsProgram,
     settingsSecurity,

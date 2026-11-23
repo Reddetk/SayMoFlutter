@@ -54,6 +54,22 @@ void main() {
     expect(find.text('В обработке'), findsOneWidget);
     expect(find.text('Отклонен'), findsOneWidget);
     expect(find.text('Подтвержден'), findsNWidgets(3));
+    // The title is centred in the 366 column (frame 604:1849).
+    final title = tester.getRect(find.text('История платежей'));
+    expect((title.left + title.right) / 2, 195);
+  });
+
+  testWidgets('the sticky help panel sits at 0/684', (tester) async {
+    var help = 0;
+    await pumpScreen(tester, PaymentHistoryScreen(onHelp: () => help++));
+    final panel = tester.getRect(find.byKey(const Key('payments-help-panel')));
+    expect(panel.topLeft, const Offset(0, 684));
+    expect(panel.size, const Size(390, 160));
+    expect(find.text(PaymentHistoryScreen.helpNote), findsOneWidget);
+    expect(tester.getRect(find.text(PaymentHistoryScreen.helpNote)).topLeft,
+        const Offset(58, 696));
+    await tester.tap(find.text('Помощь'));
+    expect(help, 1);
   });
 
   testWidgets('/settings/subscription/payments route opens the screen', (tester) async {

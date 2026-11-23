@@ -17,15 +17,19 @@ import '../../design_system/foundation/app_background.dart';
 /// and is tracked in docs/plans/home-new-user.md.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, this.tab = HomeTab.main, this.onMenu,
-      this.onTabChanged, this.onBannerTap, this.onLesson, this.onHelp});
+      this.onTabChanged, this.onBannerTap, this.onLesson, this.onHelp,
+      this.expired = false});
   final HomeTab tab;
   final VoidCallback? onMenu;
   final ValueChanged<HomeTab>? onTabChanged;
   final VoidCallback? onBannerTap;
   final ValueChanged<String>? onLesson;
   final VoidCallback? onHelp;
+  /// Frame 660:1364: the same screen with the expired-subscription banner.
+  final bool expired;
 
   static const bannerText = 'Чтобы начать заниматься, \nвыберите тарифный план';
+  static const expiredBannerText = 'Ваш тариф завершен.\nПродолжите занятия';
 
   static const _contentTop = 30.0;
   static const _maxWidth = 390.0;
@@ -53,7 +57,8 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: _logoToSwitcher),
                 ScreenSwitcher(selected: tab, onChanged: onTabChanged),
                 const SizedBox(height: _headerToBanner),
-                InfoBanner(text: bannerText, onTap: onBannerTap),
+                InfoBanner(text: expired ? expiredBannerText : bannerText,
+                    maxLines: 2, onTap: onBannerTap),
                 const SizedBox(height: _bannerToStats),
                 const Wrap(alignment: WrapAlignment.center, spacing: AppSpacing.xxxl,
                   runSpacing: AppSpacing.md, children: [

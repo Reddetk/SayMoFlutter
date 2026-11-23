@@ -164,10 +164,13 @@
 | Настройки → Безопасность → email/пароль | `/settings/security/email`, `/password` | ✅ |
 | Смена email/пароля [Подтвердить] | `/settings/security/verification` | ✅ |
 | Код принят | «Код принят» + назад | ✅ |
-| Настройки → Подписка | `/settings/subscription` | ✅ |
-| Сменить тариф → карточка | `/settings/subscription/upgrade` (53 BYN) / `downgrade` (27 BYN) | ✅ |
-| Подтвердить смену | `/loading/payment` → `/settings/subscription/updated` | ✅ (эмуляция таймером 2,5 с) |
-| История платежей | `/settings/subscription/payments` | ✅ |
+| Настройки → Подписка | `/settings/subscription` | ✅ карточки 366 на 12/234 и 12/395 |
+| Главная → баннер тарифа | `/subscription` (`Subscription / Choise`) | ✅ три карточки `Card/Subscription` + «Подключить» |
+| Сменить тариф → карточка | `/settings/subscription/change` → выбор карточки | ✅ карточки с иконками, ценой и зелёной рамкой выбора |
+| Подтвердить смену | `/loading/payment/change` → `/settings/subscription/updated` | ✅ (эмуляция таймером 2,5 с, затем попап «Тариф изменен») |
+| Переход на дешёвый тариф | попап «Смена тарифа запланирована» | ✅ без оплаты, как в 519:3600 |
+| Покупка тарифа | `/loading/payment` → `/settings/subscription/completed` → попап «Тариф активирован!» → Главная | ✅ |
+| История платежей | `/settings/subscription/payments` | ✅ пять карточек, статусы и липкая панель «Помощь» |
 | Отменить подписку | снекбар | ❌ экрана подтверждения нет в макете |
 | Урок [скрепка] | `/trial/submit-answer` | ✅ |
 | Подсказка: шаги коуч-марок | `/tutorial/lesson-completion` → `/trial/submit-answer` → `/tutorial/restart` → `/trial/lesson-01` | ✅ одна стрелка на первом шаге, по файлу 485:6878 → 485:6999 → 485:7026 |
