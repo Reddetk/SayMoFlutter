@@ -21,8 +21,8 @@ class SubmitAnswerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Stack(children: [
-    TrialLessonPage(title: lessonTitle, runs: runs, onBack: onBack,
-        onHint: onHint, showAttach: false),
+    TrialLessonPage(title: lessonTitle, runs: runs, bodyTop: 165,
+        onBack: onBack, onHint: onHint, showAttach: false),
     Positioned(left: -8, top: 0, child: IgnorePointer(child: Container(
       key: const Key('submit-scrim'),
       width: 406, height: 844,

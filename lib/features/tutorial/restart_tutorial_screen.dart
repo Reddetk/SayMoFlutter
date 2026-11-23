@@ -1,39 +1,36 @@
 // ignore: deprecated_member_use (material_ui is not in SDK 3.50)
 import 'package:flutter/material.dart';
 import '../../core/theme/figma_tokens.dart';
-import '../../design_system/molecules/back_chevron.dart';
+import '../../design_system/molecules/lesson_controls.dart';
 import '../../design_system/molecules/tutorial_popup.dart';
-import '../../design_system/typography/app_text.dart';
 import 'trial_lesson_screen.dart';
 
 /// Final Figma frame 485:7026, 390 x 844.
 ///
-/// The lesson text (lesson 02 breaks) plus the full 377x160 coach mark at 7/154
-/// with the restart hint and a grey page overlay behind it.
+/// The lesson-01 page (body at 26/165) under the 50% scrim, the full 377x160
+/// coach mark at 7/154 and the paperclip at 305/762 above it.
 class RestartTutorialScreen extends StatelessWidget {
-  const RestartTutorialScreen({super.key, this.onBack, this.onPrevHint,
-      this.onNextHint});
-  final VoidCallback? onBack, onPrevHint, onNextHint;
+  const RestartTutorialScreen({super.key, this.onBack, this.onHint,
+      this.onPrevHint, this.onNextHint, this.onAttach});
+  final VoidCallback? onBack, onHint, onPrevHint, onNextHint, onAttach;
 
   static const lessonTitle = 'Занятие №1';
   static const popupText = 'Если захотите снова просмотреть как проходить '
       'занятия — нажмите на значок лампочки';
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: FigmaTokens.colorButtonInverseBgDefault,
-    body: SingleChildScrollView(child: SizedBox(width: 390, height: 844,
-      child: Stack(children: [
-      Positioned(left: 25, top: 32, child: BackChevron(buttonKey: const Key('restart-back'), onTap: onBack)),
-      const Positioned(left: 25, top: 80, child: SizedBox(width: 342,
-        child: AppText(lessonTitle, variant: AppTextVariant.h2))),
-      Positioned(left: 26, top: 165, child: SizedBox(width: 343,
-        child: AppText(TrialLessonScreen.taskTwo, variant: AppTextVariant.body))),
-      // Frame 485:7036: the grey page overlay that dims the task behind.
-      Positioned.fill(child: IgnorePointer(child: ColoredBox(
-        color: FigmaTokens.colorBackgroundDisabled.withValues(alpha: 0.5)))),
-      Positioned(left: 7, top: 154, child: TutorialPopup(
-        text: popupText, onPrev: onPrevHint, onNext: onNextHint)),
-    ]))),
-  );
+  Widget build(BuildContext context) => Stack(children: [
+    TrialLessonPage(title: lessonTitle, runs: trialLessonOne,
+        bodyLeft: 26, bodyTop: 165,
+        onBack: onBack, onHint: onHint, showAttach: false),
+    Positioned(left: -8, top: 0, child: IgnorePointer(child: Container(
+      key: const Key('restart-scrim'),
+      width: 406, height: 844,
+      color: FigmaTokens.colorStateLocked.withValues(alpha: 0.5),
+    ))),
+    Positioned(left: 7, top: 154, child: TutorialPopup(
+      text: popupText, onPrev: onPrevHint, onNext: onNextHint)),
+    Positioned(left: 305, top: 762,
+      child: LessonAttachButton(onTap: onAttach)),
+  ]);
 }

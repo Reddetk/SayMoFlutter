@@ -47,7 +47,7 @@ void main() {
   testWidgets('lesson body and title are behind the popup', (tester) async {
     await pumpScreen(tester, const SubmitAnswerScreen());
     expect(tester.getRect(find.byKey(const Key('lesson-body'))).topLeft,
-        const Offset(25, 157));
+        const Offset(25, 165));
     expect(find.text('Занятие №1'), findsOneWidget);
   });
 

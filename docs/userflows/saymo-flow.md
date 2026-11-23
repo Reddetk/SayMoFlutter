@@ -170,7 +170,7 @@
 | История платежей | `/settings/subscription/payments` | ✅ |
 | Отменить подписку | снекбар | ❌ экрана подтверждения нет в макете |
 | Урок [скрепка] | `/trial/submit-answer` | ✅ |
-| Ответ: стрелка попапа | `/tutorial/lesson-completion`, `/tutorial/restart` | ⚠️ обе стрелки ведут на разные шаги прототипа |
+| Подсказка: шаги коуч-марок | `/tutorial/lesson-completion` → `/trial/submit-answer` → `/tutorial/restart` → `/trial/lesson-01` | ✅ одна стрелка на первом шаге, по файлу 485:6878 → 485:6999 → 485:7026 |
 | Творческий урок [Завершить] | попап `TrialFinishedPopup` | ✅ в прототипе цель — «Trial / Lesson 03» + попап 509:957 |
 
 ### Что в статусах изменилось по смыслу

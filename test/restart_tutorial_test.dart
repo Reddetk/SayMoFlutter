@@ -15,7 +15,8 @@ Future<void> pumpScreen(WidgetTester tester, Widget screen) async {
   ));
 }
 
-/// Frame 485:7026: header at 25/32 and the 377x160 restart hint popup at 7/154.
+/// Frame 485:7026: the lesson-01 page under the scrim, the 377x160 restart hint
+/// at 7/154 and the paperclip at 305/762.
 void main() {
   testWidgets('popup and header match the frame', (tester) async {
     await pumpScreen(tester, const RestartTutorialScreen());
@@ -25,9 +26,24 @@ void main() {
     expect(find.text(RestartTutorialScreen.popupText), findsOneWidget);
     expect(tester.getRect(find.text(RestartTutorialScreen.popupText)).topLeft,
         const Offset(85, 186));
-    expect(tester.getRect(find.byKey(const Key('restart-back'))).topLeft,
-        const Offset(25, 32));
-    expect(tester.getRect(find.text('Занятие №1')).topLeft, const Offset(25, 80));
+    expect(tester.getRect(find.byKey(const Key('lesson-back'))).topLeft,
+        const Offset(24, 32));
+    expect(tester.getRect(find.byKey(const Key('lesson-body'))).topLeft,
+        const Offset(26, 165));
+    final scrim = tester.getRect(find.byKey(const Key('restart-scrim')));
+    expect(scrim.topLeft, const Offset(-8, 0));
+    expect(tester.getRect(find.byKey(const Key('lesson-attach'))).topLeft,
+        const Offset(305, 762));
+  });
+
+  testWidgets('both arrows report taps', (tester) async {
+    var prev = 0, next = 0;
+    await pumpScreen(tester, RestartTutorialScreen(
+        onPrevHint: () => prev++, onNextHint: () => next++));
+    await tester.tap(find.byKey(const Key('popup-prev')));
+    await tester.tap(find.byKey(const Key('popup-next')));
+    expect(prev, 1);
+    expect(next, 1);
   });
 
   testWidgets('route opens the screen', (tester) async {

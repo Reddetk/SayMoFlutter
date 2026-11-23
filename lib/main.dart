@@ -125,22 +125,27 @@ class SayMoApp extends StatelessWidget {
     ),
     '/trial/submit-answer': (context) => SubmitAnswerScreen(
       onBack: () => _back(context),
-      // The popup arrows are the transitions the prototype records:
-      // Submit Answer -> Restart Tutorial / Lesson Completion.
-      onPrevHint: () => _to(context, '/tutorial/restart'),
-      onNextHint: () => _to(context, '/tutorial/lesson-completion'),
+      // Frame 485:6999: the left arrow goes back to the completion hint, the
+      // right one forward to the restart hint.
+      onPrevHint: () => _to(context, '/tutorial/lesson-completion'),
+      onNextHint: () => _to(context, '/tutorial/restart'),
       onHint: () => _pending(context, 'Подсказка'),
       onAttach: () => _pending(context, 'Загрузка фото'),
     ),
     '/tutorial/lesson-completion': (context) => LessonCompletionScreen(
       onBack: () => _back(context),
-      onPrevHint: () => _to(context, '/trial/submit-answer'),
+      // Frame 485:6878 draws a single right arrow to Submit Answer.
       onNextHint: () => _to(context, '/trial/submit-answer'),
+      onHint: () => _pending(context, 'Подсказка'),
+      onAttach: () => _pending(context, 'Загрузка фото'),
     ),
     '/tutorial/restart': (context) => RestartTutorialScreen(
       onBack: () => _back(context),
+      // Frame 485:7026: back to Submit Answer, forward to the first lesson.
       onPrevHint: () => _to(context, '/trial/submit-answer'),
       onNextHint: () => _to(context, '/trial/lesson-01'),
+      onHint: () => _pending(context, 'Подсказка'),
+      onAttach: () => _pending(context, 'Загрузка фото'),
     ),
     '/loading': (context) => const LoadingScreen(),
     '/loading/payment': (context) => const _PaymentLoadingRoute(),
