@@ -17,6 +17,7 @@ import 'features/settings/payment_history_screen.dart';
 import 'features/settings/security_code_screen.dart';
 import 'features/settings/security_screen.dart';
 import 'features/settings/settings_screen.dart';
+import 'features/settings/subscription_change_screen.dart';
 import 'features/settings/subscription_screen.dart';
 import 'features/launch/launch_screen.dart';
 
@@ -83,6 +84,9 @@ class SayMoApp extends StatelessWidget {
       onBack: () => Navigator.of(context).maybePop(),
       onChangeEmail: () => _pending(context, 'Изменение email'),
       onChangePassword: () => _pending(context, 'Изменение пароля'),
+    ),
+    '/settings/subscription/change': (context) => SubscriptionChangeScreen(
+      onPlanSelected: (plan) => _pending(context, 'Тариф: $plan'),
     ),
     '/settings/subscription/payments': (context) => PaymentHistoryScreen(
       onBack: () => Navigator.of(context).maybePop(),
