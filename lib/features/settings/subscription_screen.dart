@@ -74,21 +74,27 @@ class SubscriptionScreen extends StatelessWidget {
                       FigmaTokens.colorTextPrimary, BlendMode.srcIn))),
             ])),
             const SizedBox(height: 32),
-            const AppText(title, variant: AppTextVariant.h2,
-                textAlign: TextAlign.center, boxHeight: 44),
+            const SizedBox(width: _width, child: Center(child: AppText(title,
+                variant: AppTextVariant.h2, textAlign: TextAlign.center,
+                boxHeight: 44))),
           ]))),
           // Card 1: current plan. Absolute children, because the exported text
           // boxes do not follow the container padding.
-          const Positioned(left: _left, top: _cardTop, child: _Card(height: _card1Height,
+          Positioned(left: _left, top: _cardTop, child: _Card(height: _card1Height,
             children: [
-              Positioned(left: 34, top: 27, child: AppText(currentPlanLabel,
+              // Frame 616:1337: 167x40 green pill at 169/69 inside the card.
+      Positioned(left: 169, top: 69, child: Container(key: const Key('price-pill'),
+        width: 167, height: 40,
+        decoration: BoxDecoration(color: FigmaTokens.colorBrandSecondary,
+          borderRadius: BorderRadius.circular(FigmaTokens.radiusSm)))),
+      const Positioned(left: 34, top: 27, child: AppText(currentPlanLabel,
                   variant: AppTextVariant.h3)),
-              Positioned(left: 34, top: 77, child: AppText(planName,
+              const Positioned(left: 34, top: 77, child: AppText(planName,
+                  variant: AppTextVariant.body)),
+              const Positioned(left: 193, top: 77, child: AppText(priceByn,
                   variant: AppTextVariant.label)),
-              Positioned(left: 193, top: 77, child: AppText(priceByn,
-                  variant: AppTextVariant.label)),
-              Positioned(left: 267, top: 77, child: AppText(priceRub,
-                  variant: AppTextVariant.label)),
+              const Positioned(left: 267, top: 77, child: AppText(priceRub,
+                  variant: AppTextVariant.body)),
             ])),
           // Card 2: next payment. Node 519:3203 has an empty fills list, so the
           // frame paints no bar over the date.
@@ -97,7 +103,7 @@ class SubscriptionScreen extends StatelessWidget {
               Positioned(left: 34, top: 26, child: AppText(nextPaymentLabel,
                   variant: AppTextVariant.h3, maxLines: 2)),
               Positioned(left: 34, top: 109, child: AppText(nextPaymentDate,
-                  variant: AppTextVariant.h3)),
+                  variant: AppTextVariant.body)),
               // Node 519:3203 has an empty fills list: the frame paints no bar
               // over the date, so nothing is drawn here.
             ])),          Positioned(left: 60, top: _optionTop, child: Column(children: [

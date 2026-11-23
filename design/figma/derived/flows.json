@@ -1,0 +1,5785 @@
+{
+ "pages": [
+  {
+   "id": "227:1921",
+   "name": "Page 2"
+  },
+  {
+   "id": "0:1",
+   "name": "Page 1"
+  }
+ ],
+ "edges": [
+  {
+   "from": {
+    "id": "649:1317",
+    "name": "Frame 336"
+   },
+   "fromNode": {
+    "id": "473:6549",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "649:1317",
+    "name": "Frame 336"
+   },
+   "fromNode": {
+    "id": "473:6549",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:1974",
+    "name": "Auth / Sign In"
+   },
+   "toFrame": {
+    "id": "227:1974",
+    "name": "Auth / Sign In"
+   }
+  },
+  {
+   "from": {
+    "id": "649:1317",
+    "name": "Frame 336"
+   },
+   "fromNode": {
+    "id": "649:1313",
+    "name": "Button/Inverse/Launch"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "436:5541",
+    "name": "Property 1=Trial"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "310:4644",
+    "name": "Launch Screen"
+   },
+   "fromNode": {
+    "id": "310:4644",
+    "name": "Launch Screen"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "227:1922",
+    "name": "Launch Screen"
+   },
+   "toFrame": {
+    "id": "227:1922",
+    "name": "Launch Screen"
+   }
+  },
+  {
+   "from": {
+    "id": "310:4697",
+    "name": "Launch Screen"
+   },
+   "fromNode": {
+    "id": "310:4697",
+    "name": "Launch Screen"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "310:4826",
+    "name": "Launch Screen"
+   },
+   "toFrame": {
+    "id": "310:4826",
+    "name": "Launch Screen"
+   }
+  },
+  {
+   "from": {
+    "id": "310:4826",
+    "name": "Launch Screen"
+   },
+   "fromNode": {
+    "id": "310:4826",
+    "name": "Launch Screen"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "310:4644",
+    "name": "Launch Screen"
+   },
+   "toFrame": {
+    "id": "310:4644",
+    "name": "Launch Screen"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2729",
+    "name": "Frame 208"
+   },
+   "fromNode": {
+    "id": "229:2730",
+    "name": "Input/Email"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5383",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2729",
+    "name": "Frame 208"
+   },
+   "fromNode": {
+    "id": "229:2731",
+    "name": "Input/Password"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5773",
+    "name": "Frame 221"
+   },
+   "fromNode": {
+    "id": "229:2362",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "701:1143",
+    "name": "Property 1=Variant3"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5773",
+    "name": "Frame 221"
+   },
+   "fromNode": {
+    "id": "229:2362",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:2064",
+    "name": "Auth / Forgot Password"
+   },
+   "toFrame": {
+    "id": "227:2064",
+    "name": "Auth / Forgot Password"
+   }
+  },
+  {
+   "from": {
+    "id": "458:5687",
+    "name": "Frame 220"
+   },
+   "fromNode": {
+    "id": "229:2360",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5687",
+    "name": "Frame 220"
+   },
+   "fromNode": {
+    "id": "229:2360",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "toFrame": {
+    "id": "229:2438",
+    "name": "Home"
+   }
+  },
+  {
+   "from": {
+    "id": "458:5687",
+    "name": "Frame 220"
+   },
+   "fromNode": {
+    "id": "419:5427",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5787",
+    "name": "Frame 221"
+   },
+   "fromNode": {
+    "id": "458:5791",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "701:1143",
+    "name": "Property 1=Variant3"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5787",
+    "name": "Frame 221"
+   },
+   "fromNode": {
+    "id": "458:5791",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:2064",
+    "name": "Auth / Forgot Password"
+   },
+   "toFrame": {
+    "id": "227:2064",
+    "name": "Auth / Forgot Password"
+   }
+  },
+  {
+   "from": {
+    "id": "458:5792",
+    "name": "Frame 220"
+   },
+   "fromNode": {
+    "id": "458:5793",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5792",
+    "name": "Frame 220"
+   },
+   "fromNode": {
+    "id": "458:5793",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "toFrame": {
+    "id": "229:2438",
+    "name": "Home"
+   }
+  },
+  {
+   "from": {
+    "id": "458:5792",
+    "name": "Frame 220"
+   },
+   "fromNode": {
+    "id": "458:5794",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2758",
+    "name": "Frame 210"
+   },
+   "fromNode": {
+    "id": "229:2393",
+    "name": "Input/Code"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5399",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2758",
+    "name": "Frame 210"
+   },
+   "fromNode": {
+    "id": "229:2389",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2758",
+    "name": "Frame 210"
+   },
+   "fromNode": {
+    "id": "229:2389",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:2077",
+    "name": "Auth / Reset Password"
+   },
+   "toFrame": {
+    "id": "227:2077",
+    "name": "Auth / Reset Password"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2761",
+    "name": "Frame 213"
+   },
+   "fromNode": {
+    "id": "229:2386",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "701:1143",
+    "name": "Property 1=Variant3"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2761",
+    "name": "Frame 213"
+   },
+   "fromNode": {
+    "id": "229:2386",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:2064",
+    "name": "Auth / Forgot Password"
+   },
+   "toFrame": {
+    "id": "227:2064",
+    "name": "Auth / Forgot Password"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2757",
+    "name": "Frame 209"
+   },
+   "fromNode": {
+    "id": "229:2365",
+    "name": "Input/Email"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5383",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2757",
+    "name": "Frame 209"
+   },
+   "fromNode": {
+    "id": "229:2567",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2757",
+    "name": "Frame 209"
+   },
+   "fromNode": {
+    "id": "229:2567",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:2053",
+    "name": "Auth / Verification Code"
+   },
+   "toFrame": {
+    "id": "227:2053",
+    "name": "Auth / Verification Code"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2759",
+    "name": "Frame 211"
+   },
+   "fromNode": {
+    "id": "229:2398",
+    "name": "Input/Password"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2759",
+    "name": "Frame 211"
+   },
+   "fromNode": {
+    "id": "229:2403",
+    "name": "Input/Password"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5824",
+    "name": "Frame 228"
+   },
+   "fromNode": {
+    "id": "229:2591",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5824",
+    "name": "Frame 228"
+   },
+   "fromNode": {
+    "id": "229:2591",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "473:6564",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "473:6564",
+    "name": "Popup/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:1974",
+    "name": "Auth / Sign In"
+   },
+   "toFrame": {
+    "id": "227:1974",
+    "name": "Auth / Sign In"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "227:2149",
+    "name": "Property 1=Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5383",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "416:5383",
+    "name": "Property 1=Active"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2269",
+    "name": "Property 1=Filled"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "229:2288",
+    "name": "Property 1=Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2286",
+    "name": "Property 1=Filled"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "229:2283",
+    "name": "visibility"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2286",
+    "name": "Property 1=Filled"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "228:2189",
+    "name": "visibility_off"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2287",
+    "name": "Property 1=Visible"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "229:2296",
+    "name": "Property 1=Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5399",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "416:5399",
+    "name": "Property 1=Variant4"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2294",
+    "name": "Property 1=Filled"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "229:2349",
+    "name": "State=Default"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "229:2349",
+    "name": "State=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "229:2357",
+    "name": "Property 1=Default"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "701:1143",
+    "name": "Property 1=Variant3"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "701:1143",
+    "name": "Property 1=Variant3"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "229:2357",
+    "name": "Property 1=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "523:960",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "523:955",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "523:960",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "523:955",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3146",
+    "name": "Settings"
+   },
+   "toFrame": {
+    "id": "268:3146",
+    "name": "Settings"
+   }
+  },
+  {
+   "from": {
+    "id": "531:1393",
+    "name": "Header"
+   },
+   "fromNode": {
+    "id": "268:3132",
+    "name": "Button/ Screen Switcher"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "251:3031",
+    "name": "More"
+   },
+   "toFrame": {
+    "id": "251:3031",
+    "name": "More"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "602:1111",
+    "name": "Button/Active Lesson"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5746",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "602:1111",
+    "name": "Button/Active Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "701:1122",
+    "name": "Lesson"
+   },
+   "toFrame": {
+    "id": "701:1122",
+    "name": "Lesson"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "310:4933",
+    "name": "Button/Help"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "653:3136",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "653:3129",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "653:3095",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "I653:3191;653:3171",
+    "name": "Group 67"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3186",
+    "name": "Property 1=Frame 345"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2647",
+    "name": "Frame 201"
+   },
+   "fromNode": {
+    "id": "731:1003",
+    "name": "Input/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "602:1102",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2647",
+    "name": "Frame 201"
+   },
+   "fromNode": {
+    "id": "731:1005",
+    "name": "Input/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "602:1102",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2727",
+    "name": "Frame 206"
+   },
+   "fromNode": {
+    "id": "229:2723",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2727",
+    "name": "Frame 206"
+   },
+   "fromNode": {
+    "id": "229:2723",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2661",
+    "name": "Регистрация 2"
+   },
+   "toFrame": {
+    "id": "229:2661",
+    "name": "Регистрация 2"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2727",
+    "name": "Frame 206"
+   },
+   "fromNode": {
+    "id": "229:2725",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2727",
+    "name": "Frame 206"
+   },
+   "fromNode": {
+    "id": "229:2725",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2661",
+    "name": "Регистрация 2"
+   },
+   "toFrame": {
+    "id": "229:2661",
+    "name": "Регистрация 2"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2742",
+    "name": "Frame 207"
+   },
+   "fromNode": {
+    "id": "229:2743",
+    "name": "Input/Email"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5383",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2742",
+    "name": "Frame 207"
+   },
+   "fromNode": {
+    "id": "229:2744",
+    "name": "Input/Password"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5836",
+    "name": "Frame 235"
+   },
+   "fromNode": {
+    "id": "229:2755",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5836",
+    "name": "Frame 235"
+   },
+   "fromNode": {
+    "id": "229:2755",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2677",
+    "name": "Auth / Verification Code"
+   },
+   "toFrame": {
+    "id": "229:2677",
+    "name": "Auth / Verification Code"
+   }
+  },
+  {
+   "from": {
+    "id": "458:5836",
+    "name": "Frame 235"
+   },
+   "fromNode": {
+    "id": "523:1070",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2763",
+    "name": "Frame 210"
+   },
+   "fromNode": {
+    "id": "229:2764",
+    "name": "Input/Code"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5399",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2763",
+    "name": "Frame 210"
+   },
+   "fromNode": {
+    "id": "229:2765",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2763",
+    "name": "Frame 210"
+   },
+   "fromNode": {
+    "id": "229:2765",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "473:6561",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2762",
+    "name": "Frame 214"
+   },
+   "fromNode": {
+    "id": "229:2766",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "701:1143",
+    "name": "Property 1=Variant3"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "229:2762",
+    "name": "Frame 214"
+   },
+   "fromNode": {
+    "id": "229:2766",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2661",
+    "name": "Регистрация 2"
+   },
+   "toFrame": {
+    "id": "229:2661",
+    "name": "Регистрация 2"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "473:6561",
+    "name": "Popup/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "660:1549",
+    "name": "Home / New User"
+   },
+   "toFrame": {
+    "id": "660:1549",
+    "name": "Home / New User"
+   }
+  },
+  {
+   "from": {
+    "id": "310:4273",
+    "name": "Frame 207"
+   },
+   "fromNode": {
+    "id": "310:4274",
+    "name": "Input/Email"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5383",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5837",
+    "name": "Frame 236"
+   },
+   "fromNode": {
+    "id": "310:4276",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "458:5837",
+    "name": "Frame 236"
+   },
+   "fromNode": {
+    "id": "310:4276",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2677",
+    "name": "Auth / Verification Code"
+   },
+   "toFrame": {
+    "id": "229:2677",
+    "name": "Auth / Verification Code"
+   }
+  },
+  {
+   "from": {
+    "id": "458:5837",
+    "name": "Frame 236"
+   },
+   "fromNode": {
+    "id": "523:1072",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1407",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "531:1422",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1407",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "531:1422",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3146",
+    "name": "Settings"
+   },
+   "toFrame": {
+    "id": "268:3146",
+    "name": "Settings"
+   }
+  },
+  {
+   "from": {
+    "id": "I531:1438;251:3093",
+    "name": "Frame 96"
+   },
+   "fromNode": {
+    "id": "I531:1438;251:3093",
+    "name": "Frame 96"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "toFrame": {
+    "id": "229:2438",
+    "name": "Home"
+   }
+  },
+  {
+   "from": {
+    "id": "251:3031",
+    "name": "More"
+   },
+   "fromNode": {
+    "id": "310:4941",
+    "name": "Button/Help"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "465:6075",
+    "name": "Frame 243"
+   },
+   "fromNode": {
+    "id": "458:5888",
+    "name": "Button/Settings"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "465:5988",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "465:6075",
+    "name": "Frame 243"
+   },
+   "fromNode": {
+    "id": "458:5888",
+    "name": "Button/Settings"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:2937",
+    "name": "Settings / Personal information"
+   },
+   "toFrame": {
+    "id": "509:2937",
+    "name": "Settings / Personal information"
+   }
+  },
+  {
+   "from": {
+    "id": "465:6075",
+    "name": "Frame 243"
+   },
+   "fromNode": {
+    "id": "458:5893",
+    "name": "Button/Settings"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "465:5988",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "465:6075",
+    "name": "Frame 243"
+   },
+   "fromNode": {
+    "id": "458:5893",
+    "name": "Button/Settings"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:3052",
+    "name": "Settings / Program"
+   },
+   "toFrame": {
+    "id": "509:3052",
+    "name": "Settings / Program"
+   }
+  },
+  {
+   "from": {
+    "id": "465:6075",
+    "name": "Frame 243"
+   },
+   "fromNode": {
+    "id": "458:5898",
+    "name": "Button/Settings"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "465:5988",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "465:6075",
+    "name": "Frame 243"
+   },
+   "fromNode": {
+    "id": "458:5898",
+    "name": "Button/Settings"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "519:3205",
+    "name": "Settings / Security"
+   },
+   "toFrame": {
+    "id": "519:3205",
+    "name": "Settings / Security"
+   }
+  },
+  {
+   "from": {
+    "id": "465:6075",
+    "name": "Frame 243"
+   },
+   "fromNode": {
+    "id": "458:5903",
+    "name": "Button/Settings"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "465:5988",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "465:6075",
+    "name": "Frame 243"
+   },
+   "fromNode": {
+    "id": "458:5903",
+    "name": "Button/Settings"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "519:3161",
+    "name": "Settings / Subscription"
+   },
+   "toFrame": {
+    "id": "519:3161",
+    "name": "Settings / Subscription"
+   }
+  },
+  {
+   "from": {
+    "id": "523:1024",
+    "name": "Frame 274"
+   },
+   "fromNode": {
+    "id": "523:1039",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "291:4140",
+    "name": "Frame 217"
+   },
+   "fromNode": {
+    "id": "291:4002",
+    "name": "Card/Subscription01"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3993",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "291:4140",
+    "name": "Frame 217"
+   },
+   "fromNode": {
+    "id": "291:4028",
+    "name": "Card/Subscription02"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3997",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "291:4140",
+    "name": "Frame 217"
+   },
+   "fromNode": {
+    "id": "291:4113",
+    "name": "Card/Subscription03"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "291:4109",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "268:3725",
+    "name": "Subscription / Choise"
+   },
+   "fromNode": {
+    "id": "300:4143",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "268:3725",
+    "name": "Subscription / Choise"
+   },
+   "fromNode": {
+    "id": "300:4143",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "649:3208",
+    "name": "Loading / Payment"
+   },
+   "toFrame": {
+    "id": "649:3208",
+    "name": "Loading / Payment"
+   }
+  },
+  {
+   "from": {
+    "id": "531:1478",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "531:1493",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1741",
+    "name": "Frame 217"
+   },
+   "fromNode": {
+    "id": "604:1742",
+    "name": "Card/Subscription01"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3993",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1741",
+    "name": "Frame 217"
+   },
+   "fromNode": {
+    "id": "604:1743",
+    "name": "Card/Subscription02"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3997",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1741",
+    "name": "Frame 217"
+   },
+   "fromNode": {
+    "id": "604:1744",
+    "name": "Card/Subscription03"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "291:4109",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   },
+   "fromNode": {
+    "id": "604:1745",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   },
+   "fromNode": {
+    "id": "604:1745",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "519:3572",
+    "name": "Settings / Subscription / Subscription Change / Upgrade"
+   },
+   "toFrame": {
+    "id": "519:3572",
+    "name": "Settings / Subscription / Subscription Change / Upgrade"
+   }
+  },
+  {
+   "from": {
+    "id": "604:1746",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "604:1747",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "300:4150",
+    "name": "Subscription / Completed"
+   },
+   "fromNode": {
+    "id": "300:4150",
+    "name": "Subscription / Completed"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "473:6554",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1501",
+    "name": "Frame 218"
+   },
+   "fromNode": {
+    "id": "531:1502",
+    "name": "Card/Subscription01"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3993",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1501",
+    "name": "Frame 218"
+   },
+   "fromNode": {
+    "id": "531:1503",
+    "name": "Card/Subscription02"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3997",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1501",
+    "name": "Frame 218"
+   },
+   "fromNode": {
+    "id": "531:1504",
+    "name": "Card/Subscription03"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "291:4109",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1505",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "531:1506",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "300:4150",
+    "name": "Subscription / Completed"
+   },
+   "fromNode": {
+    "id": "300:4178",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "300:4150",
+    "name": "Subscription / Completed"
+   },
+   "fromNode": {
+    "id": "300:4256",
+    "name": "Rectangle 19"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "toFrame": {
+    "id": "229:2438",
+    "name": "Home"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "268:3992",
+    "name": "Property 1=Group 77"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3993",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "268:3993",
+    "name": "Property 1=Group 79"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3992",
+    "name": "Property 1=Group 77"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "268:3996",
+    "name": "Property 1=Group 76"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3997",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "268:3997",
+    "name": "Property 1=Group 79"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3996",
+    "name": "Property 1=Group 76"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "291:4108",
+    "name": "Property 1=Group 78"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "291:4109",
+    "name": "Property 1=Group 79"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "291:4109",
+    "name": "Property 1=Group 79"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "291:4108",
+    "name": "Property 1=Group 78"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "310:4307",
+    "name": "Property 1=Default"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "310:4298",
+    "name": "lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4306",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "310:4307",
+    "name": "Property 1=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "310:4306",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "310:4306",
+    "name": "Property 1=Active"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "310:4307",
+    "name": "Property 1=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "310:4929",
+    "name": "Property 1=Group 88"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "310:4929",
+    "name": "Property 1=Group 88"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "416:5414",
+    "name": "State=Default"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "416:5414",
+    "name": "State=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "434:5493",
+    "name": "State=Default"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "465:5988",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "465:5988",
+    "name": "State=Hover"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "434:5493",
+    "name": "State=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "436:5543",
+    "name": "Property 1=Trial"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "436:5541",
+    "name": "Property 1=Trial"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "436:5542",
+    "name": "Property 1=Registration"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "436:5540",
+    "name": "Property 1=Registration"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "436:5541",
+    "name": "Property 1=Trial"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "436:5543",
+    "name": "Property 1=Trial"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "436:5541",
+    "name": "Property 1=Trial"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "485:6878",
+    "name": "Tutorial/ / Lesson Completion"
+   },
+   "toFrame": {
+    "id": "485:6878",
+    "name": "Tutorial/ / Lesson Completion"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "436:5540",
+    "name": "Property 1=Registration"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "436:5542",
+    "name": "Property 1=Registration"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "436:5540",
+    "name": "Property 1=Registration"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2624",
+    "name": "Auth/Sign Up"
+   },
+   "toFrame": {
+    "id": "229:2624",
+    "name": "Auth/Sign Up"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "458:5698",
+    "name": "Property 1=Frame 94"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "458:5698",
+    "name": "Property 1=Frame 94"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "458:5747",
+    "name": "Property 1=Active"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5746",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "458:5746",
+    "name": "Property 1=Active"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "458:5747",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "458:5745",
+    "name": "Property 1=Locked"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "458:5744",
+    "name": "Property 1=Locked"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "458:5744",
+    "name": "Property 1=Locked"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5745",
+    "name": "Property 1=Locked"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "473:6610",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "473:6611",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1356",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "531:1358",
+    "name": "Button/Lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1356",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "I531:1358;310:4298",
+    "name": "lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:860",
+    "name": "Tutorial / Creative Lesson"
+   },
+   "fromNode": {
+    "id": "I509:940;485:6962",
+    "name": "Button Group"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:911",
+    "name": "Trial / Lesson 03"
+   },
+   "toFrame": {
+    "id": "509:911",
+    "name": "Trial / Lesson 03"
+   }
+  },
+  {
+   "from": {
+    "id": "509:860",
+    "name": "Tutorial / Creative Lesson"
+   },
+   "fromNode": {
+    "id": "509:950",
+    "name": "Component 5"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:957;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:957;473:6610",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:957;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:957;473:6610",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2624",
+    "name": "Auth/Sign Up"
+   },
+   "toFrame": {
+    "id": "229:2624",
+    "name": "Auth/Sign Up"
+   }
+  },
+  {
+   "from": {
+    "id": "I509:957;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:957;473:6611",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:957;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:957;473:6611",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:1922",
+    "name": "Launch Screen"
+   },
+   "toFrame": {
+    "id": "227:1922",
+    "name": "Launch Screen"
+   }
+  },
+  {
+   "from": {
+    "id": "509:911",
+    "name": "Trial / Lesson 03"
+   },
+   "fromNode": {
+    "id": "509:954",
+    "name": "Component 6"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:911",
+    "name": "Trial / Lesson 03"
+   },
+   "fromNode": {
+    "id": "509:954",
+    "name": "Component 6"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:957",
+    "name": "Frame 258"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1328",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "531:1330",
+    "name": "Button/Lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1328",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "I531:1330;310:4298",
+    "name": "lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1227",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "531:1229",
+    "name": "Button/Lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1227",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "I531:1229;310:4298",
+    "name": "lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "485:6878",
+    "name": "Tutorial/ / Lesson Completion"
+   },
+   "fromNode": {
+    "id": "485:6887",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "485:6770",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "485:6878",
+    "name": "Tutorial/ / Lesson Completion"
+   },
+   "fromNode": {
+    "id": "I485:6991;485:6962",
+    "name": "Button Group"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "485:6999",
+    "name": "Tutorial / Submit Answer"
+   },
+   "toFrame": {
+    "id": "485:6999",
+    "name": "Tutorial / Submit Answer"
+   }
+  },
+  {
+   "from": {
+    "id": "485:7026",
+    "name": "Tutorial / Restart Tutorial"
+   },
+   "fromNode": {
+    "id": "485:7035",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "485:6770",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1269",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "531:1271",
+    "name": "Button/Lightbulb"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "310:4307",
+    "name": "Property 1=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "485:7026",
+    "name": "Tutorial / Restart Tutorial"
+   },
+   "fromNode": {
+    "id": "I485:7037;485:6968",
+    "name": "Button Group"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "485:6999",
+    "name": "Tutorial / Submit Answer"
+   },
+   "toFrame": {
+    "id": "485:6999",
+    "name": "Tutorial / Submit Answer"
+   }
+  },
+  {
+   "from": {
+    "id": "485:7026",
+    "name": "Tutorial / Restart Tutorial"
+   },
+   "fromNode": {
+    "id": "I485:7037;485:6962",
+    "name": "Button Group"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "531:1205",
+    "name": "Trial / Lesson 01"
+   },
+   "toFrame": {
+    "id": "531:1205",
+    "name": "Trial / Lesson 01"
+   }
+  },
+  {
+   "from": {
+    "id": "531:1256",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "531:1258",
+    "name": "Button/Lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1256",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "I531:1258;310:4298",
+    "name": "lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "485:6999",
+    "name": "Tutorial / Submit Answer"
+   },
+   "fromNode": {
+    "id": "I485:7010;485:6968",
+    "name": "Button Group"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "485:6878",
+    "name": "Tutorial/ / Lesson Completion"
+   },
+   "toFrame": {
+    "id": "485:6878",
+    "name": "Tutorial/ / Lesson Completion"
+   }
+  },
+  {
+   "from": {
+    "id": "485:6999",
+    "name": "Tutorial / Submit Answer"
+   },
+   "fromNode": {
+    "id": "I485:7010;485:6962",
+    "name": "Button Group"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "485:7026",
+    "name": "Tutorial / Restart Tutorial"
+   },
+   "toFrame": {
+    "id": "485:7026",
+    "name": "Tutorial / Restart Tutorial"
+   }
+  },
+  {
+   "from": {
+    "id": "485:6999",
+    "name": "Tutorial / Submit Answer"
+   },
+   "fromNode": {
+    "id": "485:7008",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "485:6770",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:755",
+    "name": "Frame 264"
+   },
+   "fromNode": {
+    "id": "509:747",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:746",
+    "name": "Frame 263"
+   },
+   "fromNode": {
+    "id": "485:7083",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:746",
+    "name": "Frame 263"
+   },
+   "fromNode": {
+    "id": "485:7083",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:756",
+    "name": "Trial / Difficulty selection"
+   },
+   "toFrame": {
+    "id": "509:756",
+    "name": "Trial / Difficulty selection"
+   }
+  },
+  {
+   "from": {
+    "id": "509:814",
+    "name": "Frame 264"
+   },
+   "fromNode": {
+    "id": "509:815",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:816",
+    "name": "Frame 263"
+   },
+   "fromNode": {
+    "id": "509:836",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:816",
+    "name": "Frame 263"
+   },
+   "fromNode": {
+    "id": "509:836",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:860",
+    "name": "Tutorial / Creative Lesson"
+   },
+   "toFrame": {
+    "id": "509:860",
+    "name": "Tutorial / Creative Lesson"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "485:6771",
+    "name": "Property 1=Default"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "485:6770",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "485:6770",
+    "name": "Property 1=Hover"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "485:6771",
+    "name": "Property 1=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:777",
+    "name": "Frame 265"
+   },
+   "fromNode": {
+    "id": "509:771",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:777",
+    "name": "Frame 265"
+   },
+   "fromNode": {
+    "id": "509:771",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "531:1295",
+    "name": "Trial / Lesson 02"
+   },
+   "toFrame": {
+    "id": "531:1295",
+    "name": "Trial / Lesson 02"
+   }
+  },
+  {
+   "from": {
+    "id": "509:777",
+    "name": "Frame 265"
+   },
+   "fromNode": {
+    "id": "509:773",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:777",
+    "name": "Frame 265"
+   },
+   "fromNode": {
+    "id": "509:773",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "531:1295",
+    "name": "Trial / Lesson 02"
+   },
+   "toFrame": {
+    "id": "531:1295",
+    "name": "Trial / Lesson 02"
+   }
+  },
+  {
+   "from": {
+    "id": "509:777",
+    "name": "Frame 265"
+   },
+   "fromNode": {
+    "id": "509:775",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:777",
+    "name": "Frame 265"
+   },
+   "fromNode": {
+    "id": "509:775",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "531:1295",
+    "name": "Trial / Lesson 02"
+   },
+   "toFrame": {
+    "id": "531:1295",
+    "name": "Trial / Lesson 02"
+   }
+  },
+  {
+   "from": {
+    "id": "531:1212",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "531:1214",
+    "name": "Button/Lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1212",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "I531:1214;310:4298",
+    "name": "lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1205",
+    "name": "Trial / Lesson 01"
+   },
+   "fromNode": {
+    "id": "531:1210",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "485:6770",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1205",
+    "name": "Trial / Lesson 01"
+   },
+   "fromNode": {
+    "id": "531:1210",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:755",
+    "name": "Frame 264"
+   },
+   "toFrame": {
+    "id": "509:755",
+    "name": "Frame 264"
+   }
+  },
+  {
+   "from": {
+    "id": "531:1302",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "531:1304",
+    "name": "Button/Lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1302",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "I531:1304;310:4298",
+    "name": "lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1295",
+    "name": "Trial / Lesson 02"
+   },
+   "fromNode": {
+    "id": "531:1300",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "485:6770",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1295",
+    "name": "Trial / Lesson 02"
+   },
+   "fromNode": {
+    "id": "531:1300",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:814",
+    "name": "Frame 264"
+   },
+   "toFrame": {
+    "id": "509:814",
+    "name": "Frame 264"
+   }
+  },
+  {
+   "from": {
+    "id": "509:1043",
+    "name": "Frame 264"
+   },
+   "fromNode": {
+    "id": "509:1044",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:1045",
+    "name": "Frame 263"
+   },
+   "fromNode": {
+    "id": "509:1065",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:1045",
+    "name": "Frame 263"
+   },
+   "fromNode": {
+    "id": "509:1065",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:1159",
+    "name": "Frame 258"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:1159;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1159;473:6610",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:1159;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1159;473:6610",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:1180",
+    "name": "Frame 258"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:1159;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1159;473:6611",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:1159;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1159;473:6611",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:1043",
+    "name": "Frame 264"
+   },
+   "toFrame": {
+    "id": "509:1043",
+    "name": "Frame 264"
+   }
+  },
+  {
+   "from": {
+    "id": "I509:1180;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1180;473:6609",
+    "name": "Frame 254"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "229:2438",
+    "name": "Home"
+   },
+   "toFrame": {
+    "id": "229:2438",
+    "name": "Home"
+   }
+  },
+  {
+   "from": {
+    "id": "I509:1180;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1180;473:6610",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:1180;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1180;473:6611",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:1169;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1169;473:6610",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "I509:1169;473:6609",
+    "name": "Frame 254"
+   },
+   "fromNode": {
+    "id": "I509:1169;473:6611",
+    "name": "Button/Secondary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "416:5413",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:2937",
+    "name": "Settings / Personal information"
+   },
+   "fromNode": {
+    "id": "531:1601",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:2937",
+    "name": "Settings / Personal information"
+   },
+   "fromNode": {
+    "id": "531:1601",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:2973",
+    "name": "Settings / Personal information / Edit"
+   },
+   "toFrame": {
+    "id": "509:2973",
+    "name": "Settings / Personal information / Edit"
+   }
+  },
+  {
+   "from": {
+    "id": "523:1050",
+    "name": "Frame 274"
+   },
+   "fromNode": {
+    "id": "523:1051",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "602:1010",
+    "name": "Frame 300"
+   },
+   "fromNode": {
+    "id": "602:1002",
+    "name": "Input/Settings"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "602:1049",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "602:1010",
+    "name": "Frame 300"
+   },
+   "fromNode": {
+    "id": "602:1006",
+    "name": "Input/Settings"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "602:1049",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:2973",
+    "name": "Settings / Personal information / Edit"
+   },
+   "fromNode": {
+    "id": "531:1603",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:2973",
+    "name": "Settings / Personal information / Edit"
+   },
+   "fromNode": {
+    "id": "531:1603",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "531:1668",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "531:1605",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "531:1606",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "602:1020",
+    "name": "Frame 302"
+   },
+   "fromNode": {
+    "id": "602:1012",
+    "name": "Input/Settings"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "602:1049",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "602:1020",
+    "name": "Frame 302"
+   },
+   "fromNode": {
+    "id": "602:1016",
+    "name": "Input/Settings"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "602:1049",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "531:1668",
+    "name": "Popup/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:2937",
+    "name": "Settings / Personal information"
+   },
+   "toFrame": {
+    "id": "509:2937",
+    "name": "Settings / Personal information"
+   }
+  },
+  {
+   "from": {
+    "id": "550:1821",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "550:1822",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:3052",
+    "name": "Settings / Program"
+   },
+   "fromNode": {
+    "id": "602:1090",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:3052",
+    "name": "Settings / Program"
+   },
+   "fromNode": {
+    "id": "602:1090",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:3084",
+    "name": "Settings / Program / Difficulty Level"
+   },
+   "toFrame": {
+    "id": "509:3084",
+    "name": "Settings / Program / Difficulty Level"
+   }
+  },
+  {
+   "from": {
+    "id": "509:3084",
+    "name": "Settings / Program / Difficulty Level"
+   },
+   "fromNode": {
+    "id": "602:1092",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "509:3084",
+    "name": "Settings / Program / Difficulty Level"
+   },
+   "fromNode": {
+    "id": "602:1092",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:1281",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "550:1841",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "550:1842",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1221",
+    "name": "Frame 300"
+   },
+   "fromNode": {
+    "id": "604:1226",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1212",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1221",
+    "name": "Frame 300"
+   },
+   "fromNode": {
+    "id": "604:1228",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1212",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1221",
+    "name": "Frame 300"
+   },
+   "fromNode": {
+    "id": "604:1230",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1212",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "604:1281",
+    "name": "Popup/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:3052",
+    "name": "Settings / Program"
+   },
+   "toFrame": {
+    "id": "509:3052",
+    "name": "Settings / Program"
+   }
+  },
+  {
+   "from": {
+    "id": "604:1717",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "604:1718",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "649:3276",
+    "name": "Frame 337"
+   },
+   "fromNode": {
+    "id": "649:3270",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1212",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "649:3276",
+    "name": "Frame 337"
+   },
+   "fromNode": {
+    "id": "649:3270",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   },
+   "toFrame": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   }
+  },
+  {
+   "from": {
+    "id": "649:3276",
+    "name": "Frame 337"
+   },
+   "fromNode": {
+    "id": "649:3272",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1212",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "649:3276",
+    "name": "Frame 337"
+   },
+   "fromNode": {
+    "id": "649:3272",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:1849",
+    "name": "Settings / Subscription / Payment History"
+   },
+   "toFrame": {
+    "id": "604:1849",
+    "name": "Settings / Subscription / Payment History"
+   }
+  },
+  {
+   "from": {
+    "id": "649:3276",
+    "name": "Frame 337"
+   },
+   "fromNode": {
+    "id": "649:3274",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1212",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "649:3276",
+    "name": "Frame 337"
+   },
+   "fromNode": {
+    "id": "649:3274",
+    "name": "Button/Inverse"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "519:3522",
+    "name": "Frame 117"
+   },
+   "toFrame": {
+    "id": "519:3522",
+    "name": "Frame 117"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "604:3877",
+    "name": "Popup/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   },
+   "toFrame": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   }
+  },
+  {
+   "from": {
+    "id": "519:3522",
+    "name": "Frame 117"
+   },
+   "fromNode": {
+    "id": "604:3868",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "519:3522",
+    "name": "Frame 117"
+   },
+   "fromNode": {
+    "id": "604:3868",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:3877",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1332",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "604:1333",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1329",
+    "name": "Frame 308"
+   },
+   "fromNode": {
+    "id": "604:1321",
+    "name": "Popup/Arrow"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1306",
+    "name": "Property 1=Frame 300"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1329",
+    "name": "Frame 308"
+   },
+   "fromNode": {
+    "id": "604:1321",
+    "name": "Popup/Arrow"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "519:3275",
+    "name": "Settings / Security / Email"
+   },
+   "toFrame": {
+    "id": "519:3275",
+    "name": "Settings / Security / Email"
+   }
+  },
+  {
+   "from": {
+    "id": "604:1329",
+    "name": "Frame 308"
+   },
+   "fromNode": {
+    "id": "604:1325",
+    "name": "Popup/Arrow"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1306",
+    "name": "Property 1=Frame 300"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1329",
+    "name": "Frame 308"
+   },
+   "fromNode": {
+    "id": "604:1325",
+    "name": "Popup/Arrow"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "519:3237",
+    "name": "Settings / Security / Password"
+   },
+   "toFrame": {
+    "id": "519:3237",
+    "name": "Settings / Security / Password"
+   }
+  },
+  {
+   "from": {
+    "id": "604:1673",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "604:1674",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1712",
+    "name": "Frame 319"
+   },
+   "fromNode": {
+    "id": "604:1697",
+    "name": "Input/Password"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1712",
+    "name": "Frame 319"
+   },
+   "fromNode": {
+    "id": "604:1702",
+    "name": "Input/Password"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1712",
+    "name": "Frame 319"
+   },
+   "fromNode": {
+    "id": "604:1707",
+    "name": "Input/Password"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "519:3237",
+    "name": "Settings / Security / Password"
+   },
+   "fromNode": {
+    "id": "604:1714",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "519:3237",
+    "name": "Settings / Security / Password"
+   },
+   "fromNode": {
+    "id": "604:1714",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:1619",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1358",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "604:1359",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1422",
+    "name": "Frame 312"
+   },
+   "fromNode": {
+    "id": "604:1405",
+    "name": "Input/Email"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5383",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1422",
+    "name": "Frame 312"
+   },
+   "fromNode": {
+    "id": "604:1411",
+    "name": "Input/Email"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5383",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1422",
+    "name": "Frame 312"
+   },
+   "fromNode": {
+    "id": "604:1417",
+    "name": "Input/Password"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5393",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "519:3275",
+    "name": "Settings / Security / Email"
+   },
+   "fromNode": {
+    "id": "604:1428",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "519:3275",
+    "name": "Settings / Security / Email"
+   },
+   "fromNode": {
+    "id": "604:1428",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "519:3690",
+    "name": "Settings / Security / Verification Code"
+   },
+   "toFrame": {
+    "id": "519:3690",
+    "name": "Settings / Security / Verification Code"
+   }
+  },
+  {
+   "from": {
+    "id": "519:3596",
+    "name": "Frame 163"
+   },
+   "fromNode": {
+    "id": "604:1886",
+    "name": "Component 5"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "519:3596",
+    "name": "Frame 163"
+   },
+   "fromNode": {
+    "id": "604:1886",
+    "name": "Component 5"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "649:3251",
+    "name": "Loading / Payment"
+   },
+   "toFrame": {
+    "id": "649:3251",
+    "name": "Loading / Payment"
+   }
+  },
+  {
+   "from": {
+    "id": "604:1890",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "604:1891",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "519:3624",
+    "name": "Frame 164"
+   },
+   "fromNode": {
+    "id": "604:1934",
+    "name": "Component 5"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "519:3624",
+    "name": "Frame 164"
+   },
+   "fromNode": {
+    "id": "604:1934",
+    "name": "Component 5"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:3734",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1912",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "604:1913",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1938",
+    "name": "Settings / Subscription / Subscription Change / Upgrade / Updated"
+   },
+   "fromNode": {
+    "id": "604:1938",
+    "name": "Settings / Subscription / Subscription Change / Upgrade / Updated"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "604:3731",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1939",
+    "name": "Frame 163"
+   },
+   "fromNode": {
+    "id": "604:1941",
+    "name": "Component 5"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1942",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "604:1943",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "604:3731",
+    "name": "Popup/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   },
+   "toFrame": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "604:3734",
+    "name": "Popup/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   },
+   "toFrame": {
+    "id": "604:1740",
+    "name": "Settings / Subscription / Subscription Change"
+   }
+  },
+  {
+   "from": {
+    "id": "604:1382",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "604:1383",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1437",
+    "name": "Frame 315"
+   },
+   "fromNode": {
+    "id": "604:1423",
+    "name": "Input/Code"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "416:5399",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1436",
+    "name": "Frame 314"
+   },
+   "fromNode": {
+    "id": "604:1431",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1436",
+    "name": "Frame 314"
+   },
+   "fromNode": {
+    "id": "604:1431",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "604:1619",
+    "name": "Popup/Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1436",
+    "name": "Frame 314"
+   },
+   "fromNode": {
+    "id": "604:1433",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "701:1143",
+    "name": "Property 1=Variant3"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1436",
+    "name": "Frame 314"
+   },
+   "fromNode": {
+    "id": "604:1433",
+    "name": "Button/Text"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "519:3275",
+    "name": "Settings / Security / Email"
+   },
+   "toFrame": {
+    "id": "519:3275",
+    "name": "Settings / Security / Email"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "604:1619",
+    "name": "Popup/Default"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "227:1974",
+    "name": "Auth / Sign In"
+   },
+   "toFrame": {
+    "id": "227:1974",
+    "name": "Auth / Sign In"
+   }
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "602:992",
+    "name": "Property 1=Default"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "602:1049",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "602:1049",
+    "name": "Property 1=Variant4"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "602:992",
+    "name": "Property 1=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "602:1049",
+    "name": "Property 1=Variant4"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "602:1056",
+    "name": "Property 1=Variant3"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "602:1056",
+    "name": "Property 1=Variant3"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "602:992",
+    "name": "Property 1=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "602:1103",
+    "name": "Property 1=Frame 7"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "602:1102",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "602:1102",
+    "name": "Property 1=Frame 276"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "602:1103",
+    "name": "Property 1=Frame 7"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "604:1213",
+    "name": "Property 1=Frame 188"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1212",
+    "name": "Property 1=Frame 276"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "604:1212",
+    "name": "Property 1=Frame 276"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "604:1213",
+    "name": "Property 1=Frame 188"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "604:1307",
+    "name": "Property 1=Frame 168"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1306",
+    "name": "Property 1=Frame 300"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1852",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "604:1853",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "604:1849",
+    "name": "Settings / Subscription / Payment History"
+   },
+   "fromNode": {
+    "id": "621:1279",
+    "name": "Button/Help"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "645:1163",
+    "name": "Loading"
+   },
+   "fromNode": {
+    "id": "645:1302",
+    "name": "Loading"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1231",
+    "name": "Property 1=Variant2"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "645:1229",
+    "name": "Property 1=Default"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1231",
+    "name": "Property 1=Variant2"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "645:1231",
+    "name": "Property 1=Variant2"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1240",
+    "name": "Property 1=Variant3"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "645:1240",
+    "name": "Property 1=Variant3"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1249",
+    "name": "Property 1=Variant4"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "645:1249",
+    "name": "Property 1=Variant4"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1258",
+    "name": "Property 1=Variant5"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "645:1258",
+    "name": "Property 1=Variant5"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1267",
+    "name": "Property 1=Variant6"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "645:1267",
+    "name": "Property 1=Variant6"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1276",
+    "name": "Property 1=Variant7"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "645:1276",
+    "name": "Property 1=Variant7"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1285",
+    "name": "Property 1=Variant8"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "645:1285",
+    "name": "Property 1=Variant8"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1229",
+    "name": "Property 1=Default"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "649:3208",
+    "name": "Loading / Payment"
+   },
+   "fromNode": {
+    "id": "649:3208",
+    "name": "Loading / Payment"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "300:4150",
+    "name": "Subscription / Completed"
+   },
+   "toFrame": {
+    "id": "300:4150",
+    "name": "Subscription / Completed"
+   }
+  },
+  {
+   "from": {
+    "id": "649:3208",
+    "name": "Loading / Payment"
+   },
+   "fromNode": {
+    "id": "649:3209",
+    "name": "Loading"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1231",
+    "name": "Property 1=Variant2"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "649:3251",
+    "name": "Loading / Payment"
+   },
+   "fromNode": {
+    "id": "649:3251",
+    "name": "Loading / Payment"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "604:1938",
+    "name": "Settings / Subscription / Subscription Change / Upgrade / Updated"
+   },
+   "toFrame": {
+    "id": "604:1938",
+    "name": "Settings / Subscription / Subscription Change / Upgrade / Updated"
+   }
+  },
+  {
+   "from": {
+    "id": "649:3251",
+    "name": "Loading / Payment"
+   },
+   "fromNode": {
+    "id": "649:3252",
+    "name": "Loading"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "645:1231",
+    "name": "Property 1=Variant2"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "653:3091",
+    "name": "Property 1=Frame 343"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "653:3091",
+    "name": "Property 1=Frame 343"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "653:3171",
+    "name": "Group 67"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3186",
+    "name": "Property 1=Frame 345"
+   },
+   "toFrame": null
+  },
+  {
+   "from": null,
+   "fromNode": {
+    "id": "653:3186",
+    "name": "Property 1=Frame 345"
+   },
+   "trigger": "AFTER_TIMEOUT",
+   "to": {
+    "id": "653:3187",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1367",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "660:1382",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1367",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "660:1382",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3146",
+    "name": "Settings"
+   },
+   "toFrame": {
+    "id": "268:3146",
+    "name": "Settings"
+   }
+  },
+  {
+   "from": {
+    "id": "660:1366",
+    "name": "Header"
+   },
+   "fromNode": {
+    "id": "660:1383",
+    "name": "Button/ Screen Switcher"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "251:3031",
+    "name": "More"
+   },
+   "toFrame": {
+    "id": "251:3031",
+    "name": "More"
+   }
+  },
+  {
+   "from": {
+    "id": "660:1384",
+    "name": "Frame 281"
+   },
+   "fromNode": {
+    "id": "649:3195",
+    "name": "Popup/Arrow"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1306",
+    "name": "Property 1=Frame 300"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1384",
+    "name": "Frame 281"
+   },
+   "fromNode": {
+    "id": "649:3195",
+    "name": "Popup/Arrow"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3725",
+    "name": "Subscription / Choise"
+   },
+   "toFrame": {
+    "id": "268:3725",
+    "name": "Subscription / Choise"
+   }
+  },
+  {
+   "from": {
+    "id": "660:1364",
+    "name": "Home / Subscription Expired"
+   },
+   "fromNode": {
+    "id": "660:1450",
+    "name": "Button/Active Lesson"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "458:5744",
+    "name": "Property 1=Locked"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1364",
+    "name": "Home / Subscription Expired"
+   },
+   "fromNode": {
+    "id": "660:1451",
+    "name": "Button/Help"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1364",
+    "name": "Home / Subscription Expired"
+   },
+   "fromNode": {
+    "id": "660:1452",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1364",
+    "name": "Home / Subscription Expired"
+   },
+   "fromNode": {
+    "id": "660:1453",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1364",
+    "name": "Home / Subscription Expired"
+   },
+   "fromNode": {
+    "id": "660:1454",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1364",
+    "name": "Home / Subscription Expired"
+   },
+   "fromNode": {
+    "id": "I660:1455;653:3171",
+    "name": "Group 67"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3186",
+    "name": "Property 1=Frame 345"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1552",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "660:1567",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1552",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "660:1567",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3146",
+    "name": "Settings"
+   },
+   "toFrame": {
+    "id": "268:3146",
+    "name": "Settings"
+   }
+  },
+  {
+   "from": {
+    "id": "660:1551",
+    "name": "Header"
+   },
+   "fromNode": {
+    "id": "660:1568",
+    "name": "Button/ Screen Switcher"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "251:3031",
+    "name": "More"
+   },
+   "toFrame": {
+    "id": "251:3031",
+    "name": "More"
+   }
+  },
+  {
+   "from": {
+    "id": "660:1569",
+    "name": "Frame 281"
+   },
+   "fromNode": {
+    "id": "604:1310",
+    "name": "Popup/Arrow"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "604:1306",
+    "name": "Property 1=Frame 300"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1569",
+    "name": "Frame 281"
+   },
+   "fromNode": {
+    "id": "604:1310",
+    "name": "Popup/Arrow"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3725",
+    "name": "Subscription / Choise"
+   },
+   "toFrame": {
+    "id": "268:3725",
+    "name": "Subscription / Choise"
+   }
+  },
+  {
+   "from": {
+    "id": "660:1549",
+    "name": "Home / New User"
+   },
+   "fromNode": {
+    "id": "660:1635",
+    "name": "Button/Active Lesson"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "458:5744",
+    "name": "Property 1=Locked"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1549",
+    "name": "Home / New User"
+   },
+   "fromNode": {
+    "id": "660:1636",
+    "name": "Button/Help"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1549",
+    "name": "Home / New User"
+   },
+   "fromNode": {
+    "id": "660:1637",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1549",
+    "name": "Home / New User"
+   },
+   "fromNode": {
+    "id": "660:1638",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1549",
+    "name": "Home / New User"
+   },
+   "fromNode": {
+    "id": "660:1639",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1549",
+    "name": "Home / New User"
+   },
+   "fromNode": {
+    "id": "I660:1640;653:3171",
+    "name": "Group 67"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3186",
+    "name": "Property 1=Frame 345"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1700",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "660:1715",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1700",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "660:1715",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3146",
+    "name": "Settings"
+   },
+   "toFrame": {
+    "id": "268:3146",
+    "name": "Settings"
+   }
+  },
+  {
+   "from": {
+    "id": "660:1699",
+    "name": "Header"
+   },
+   "fromNode": {
+    "id": "660:1716",
+    "name": "Button/ Screen Switcher"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "251:3031",
+    "name": "More"
+   },
+   "toFrame": {
+    "id": "251:3031",
+    "name": "More"
+   }
+  },
+  {
+   "from": {
+    "id": "660:1717",
+    "name": "Frame 281"
+   },
+   "fromNode": {
+    "id": "660:1776",
+    "name": "Button/Primary"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "229:2348",
+    "name": "State=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1697",
+    "name": "Home / Offline"
+   },
+   "fromNode": {
+    "id": "660:1729",
+    "name": "Button/Active Lesson"
+   },
+   "trigger": "MOUSE_LEAVE",
+   "to": {
+    "id": "458:5744",
+    "name": "Property 1=Locked"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1697",
+    "name": "Home / Offline"
+   },
+   "fromNode": {
+    "id": "660:1730",
+    "name": "Button/Help"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1697",
+    "name": "Home / Offline"
+   },
+   "fromNode": {
+    "id": "660:1731",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1697",
+    "name": "Home / Offline"
+   },
+   "fromNode": {
+    "id": "660:1732",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1697",
+    "name": "Home / Offline"
+   },
+   "fromNode": {
+    "id": "660:1733",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "660:1697",
+    "name": "Home / Offline"
+   },
+   "fromNode": {
+    "id": "I660:1734;653:3171",
+    "name": "Group 67"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3186",
+    "name": "Property 1=Frame 345"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "701:1127",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "701:1129",
+    "name": "Button/Lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "701:1127",
+    "name": "Frame 275"
+   },
+   "fromNode": {
+    "id": "I701:1129;310:4298",
+    "name": "lightbulb"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "434:5502",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "701:1122",
+    "name": "Lesson"
+   },
+   "fromNode": {
+    "id": "701:1132",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "485:6770",
+    "name": "Property 1=Hover"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "701:1122",
+    "name": "Lesson"
+   },
+   "fromNode": {
+    "id": "701:1132",
+    "name": "Button/Attach"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "509:1043",
+    "name": "Frame 264"
+   },
+   "toFrame": {
+    "id": "509:1043",
+    "name": "Frame 264"
+   }
+  },
+  {
+   "from": {
+    "id": "784:2742",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "784:2757",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5697",
+    "name": "Property 1=Frame 206"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "784:2742",
+    "name": "Logo and menu"
+   },
+   "fromNode": {
+    "id": "784:2757",
+    "name": "Botton Group/Cirkled"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "268:3146",
+    "name": "Settings"
+   },
+   "toFrame": {
+    "id": "268:3146",
+    "name": "Settings"
+   }
+  },
+  {
+   "from": {
+    "id": "784:2741",
+    "name": "Header"
+   },
+   "fromNode": {
+    "id": "784:2758",
+    "name": "Button/ Screen Switcher"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "251:3031",
+    "name": "More"
+   },
+   "toFrame": {
+    "id": "251:3031",
+    "name": "More"
+   }
+  },
+  {
+   "from": {
+    "id": "784:2739",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "784:2825",
+    "name": "Button/Active Lesson"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "458:5746",
+    "name": "Property 1=Active"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "784:2739",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "784:2825",
+    "name": "Button/Active Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "701:1122",
+    "name": "Lesson"
+   },
+   "toFrame": {
+    "id": "701:1122",
+    "name": "Lesson"
+   }
+  },
+  {
+   "from": {
+    "id": "784:2739",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "784:2826",
+    "name": "Button/Help"
+   },
+   "trigger": "ON_HOVER",
+   "to": {
+    "id": "310:4928",
+    "name": "Property 1=Group 89"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "784:2739",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "784:2827",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "784:2739",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "784:2828",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "784:2739",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "784:2829",
+    "name": "Button/Completed Lesson"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3090",
+    "name": "Property 1=Frame 344"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "784:2739",
+    "name": "Home"
+   },
+   "fromNode": {
+    "id": "I784:2830;653:3171",
+    "name": "Group 67"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "653:3186",
+    "name": "Property 1=Frame 345"
+   },
+   "toFrame": null
+  },
+  {
+   "from": {
+    "id": "127:2825",
+    "name": "Frame 93"
+   },
+   "fromNode": {
+    "id": "127:2825",
+    "name": "Frame 93"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "127:2923",
+    "name": "Меню"
+   },
+   "toFrame": {
+    "id": "127:2923",
+    "name": "Меню"
+   }
+  },
+  {
+   "from": {
+    "id": "229:2984",
+    "name": "Frame 93"
+   },
+   "fromNode": {
+    "id": "229:2984",
+    "name": "Frame 93"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "127:2923",
+    "name": "Меню"
+   },
+   "toFrame": {
+    "id": "127:2923",
+    "name": "Меню"
+   }
+  },
+  {
+   "from": {
+    "id": "127:2926",
+    "name": "Frame 20"
+   },
+   "fromNode": {
+    "id": "127:2926",
+    "name": "Frame 20"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "183:3243",
+    "name": "Личные данные"
+   },
+   "toFrame": {
+    "id": "183:3243",
+    "name": "Личные данные"
+   }
+  },
+  {
+   "from": {
+    "id": "127:2929",
+    "name": "Frame 18"
+   },
+   "fromNode": {
+    "id": "127:2929",
+    "name": "Frame 18"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "189:1701",
+    "name": "Программа"
+   },
+   "toFrame": {
+    "id": "189:1701",
+    "name": "Программа"
+   }
+  },
+  {
+   "from": {
+    "id": "127:2932",
+    "name": "Frame 21"
+   },
+   "fromNode": {
+    "id": "127:2932",
+    "name": "Frame 21"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "194:1830",
+    "name": "Безопасность"
+   },
+   "toFrame": {
+    "id": "194:1830",
+    "name": "Безопасность"
+   }
+  },
+  {
+   "from": {
+    "id": "127:2935",
+    "name": "Frame 22"
+   },
+   "fromNode": {
+    "id": "127:2935",
+    "name": "Frame 22"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "127:3031",
+    "name": "Подписка"
+   },
+   "toFrame": {
+    "id": "127:3031",
+    "name": "Подписка"
+   }
+  },
+  {
+   "from": {
+    "id": "127:3088",
+    "name": "Frame 10"
+   },
+   "fromNode": {
+    "id": "127:3088",
+    "name": "Frame 10"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "138:1758",
+    "name": "Выбор тарифа"
+   },
+   "toFrame": {
+    "id": "138:1758",
+    "name": "Выбор тарифа"
+   }
+  },
+  {
+   "from": {
+    "id": "127:3091",
+    "name": "Frame 85"
+   },
+   "fromNode": {
+    "id": "127:3091",
+    "name": "Frame 85"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "135:1398",
+    "name": "Отменить подписку"
+   },
+   "toFrame": {
+    "id": "135:1398",
+    "name": "Отменить подписку"
+   }
+  },
+  {
+   "from": {
+    "id": "509:2932",
+    "name": "Frame 86"
+   },
+   "fromNode": {
+    "id": "509:2932",
+    "name": "Frame 86"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "135:1398",
+    "name": "Отменить подписку"
+   },
+   "toFrame": {
+    "id": "135:1398",
+    "name": "Отменить подписку"
+   }
+  },
+  {
+   "from": {
+    "id": "189:1616",
+    "name": "Frame 183"
+   },
+   "fromNode": {
+    "id": "189:1616",
+    "name": "Frame 183"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "189:1617",
+    "name": "Редактирование личных данных"
+   },
+   "toFrame": {
+    "id": "189:1617",
+    "name": "Редактирование личных данных"
+   }
+  },
+  {
+   "from": {
+    "id": "189:1739",
+    "name": "Frame 183"
+   },
+   "fromNode": {
+    "id": "189:1739",
+    "name": "Frame 183"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "189:1747",
+    "name": "Уровень сложности"
+   },
+   "toFrame": {
+    "id": "189:1747",
+    "name": "Уровень сложности"
+   }
+  },
+  {
+   "from": {
+    "id": "194:1871",
+    "name": "Frame 190"
+   },
+   "fromNode": {
+    "id": "194:1871",
+    "name": "Frame 190"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "195:1986",
+    "name": "Изменить email"
+   },
+   "toFrame": {
+    "id": "195:1986",
+    "name": "Изменить email"
+   }
+  },
+  {
+   "from": {
+    "id": "194:1875",
+    "name": "Frame 191"
+   },
+   "fromNode": {
+    "id": "194:1875",
+    "name": "Frame 191"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "194:1877",
+    "name": "Изменить пароль"
+   },
+   "toFrame": {
+    "id": "194:1877",
+    "name": "Изменить пароль"
+   }
+  },
+  {
+   "from": {
+    "id": "194:1932",
+    "name": "Frame 189"
+   },
+   "fromNode": {
+    "id": "194:1932",
+    "name": "Frame 189"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "195:1935",
+    "name": "Изменить пароль"
+   },
+   "toFrame": {
+    "id": "195:1935",
+    "name": "Изменить пароль"
+   }
+  },
+  {
+   "from": {
+    "id": "195:2022",
+    "name": "Frame 189"
+   },
+   "fromNode": {
+    "id": "195:2022",
+    "name": "Frame 189"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "195:2053",
+    "name": "Код"
+   },
+   "toFrame": {
+    "id": "195:2053",
+    "name": "Код"
+   }
+  },
+  {
+   "from": {
+    "id": "189:1772",
+    "name": "Frame 183"
+   },
+   "fromNode": {
+    "id": "189:1772",
+    "name": "Frame 183"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "189:1788",
+    "name": "Уровень сложности"
+   },
+   "toFrame": {
+    "id": "189:1788",
+    "name": "Уровень сложности"
+   }
+  },
+  {
+   "from": {
+    "id": "189:1655",
+    "name": "Frame 183"
+   },
+   "fromNode": {
+    "id": "189:1655",
+    "name": "Frame 183"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "189:1661",
+    "name": "Данные обновлены"
+   },
+   "toFrame": {
+    "id": "189:1661",
+    "name": "Данные обновлены"
+   }
+  },
+  {
+   "from": {
+    "id": "137:1445",
+    "name": "Frame 115"
+   },
+   "fromNode": {
+    "id": "137:1445",
+    "name": "Frame 115"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "137:1580",
+    "name": "Подписка отменена"
+   },
+   "toFrame": {
+    "id": "137:1580",
+    "name": "Подписка отменена"
+   }
+  },
+  {
+   "from": {
+    "id": "195:2057",
+    "name": "Frame 3"
+   },
+   "fromNode": {
+    "id": "195:2057",
+    "name": "Frame 3"
+   },
+   "trigger": "ON_CLICK",
+   "to": {
+    "id": "195:2090",
+    "name": "Код"
+   },
+   "toFrame": {
+    "id": "195:2090",
+    "name": "Код"
+   }
+  }
+ ]
+}

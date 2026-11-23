@@ -20,6 +20,7 @@ void main() {
   testWidgets('rows and texts match the frame', (tester) async {
     await pumpScreen(tester, const SubscriptionScreen());
     expect(find.text('Подписка'), findsOneWidget);
+    expect(tester.widget<Text>(find.text('Подписка')).textAlign, TextAlign.center);
     expect(find.text('Текущий тариф'), findsOneWidget);
     expect(find.text('Дата следующего \nсписания'), findsOneWidget);
     expect(find.text('01.05.2026'), findsOneWidget);
@@ -54,5 +55,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SubscriptionScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+  testWidgets('price sits on the exported green pill, date is body size', (tester) async {
+    await pumpScreen(tester, const SubscriptionScreen());
+    final pill = tester.widget<Container>(find.byKey(const Key('price-pill')));
+    expect((pill.decoration! as BoxDecoration).color, const Color(0xFFCEE0C8));
+    expect(tester.getSize(find.byKey(const Key('price-pill'))), const Size(167, 40));
+    expect(tester.getRect(find.byKey(const Key('price-pill'))).topLeft,
+        const Offset(181, 303));
+    expect(tester.widget<Text>(find.text('27 BYN')).style!.fontSize, 18);
+    expect(tester.widget<Text>(find.text('750 ₽')).style!.fontSize, 16);
+    expect(tester.widget<Text>(find.text('01.05.2026')).style!.fontSize, 16);
   });
 }
