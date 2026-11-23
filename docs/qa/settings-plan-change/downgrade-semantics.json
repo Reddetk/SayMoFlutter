@@ -1,0 +1,73 @@
+{
+ "url": "http://127.0.0.1:7359/#/settings/subscription/downgrade",
+ "consoleErrors": 0,
+ "errors": [],
+ "nodes": [
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадНовый тариф начнется [дата следующе",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадНовый тариф начнется [дата следующе",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадНовый тариф начнется [дата следующе",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": null,
+   "label": null,
+   "text": "НазадНовый тариф начнется [дата следующе",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Назад",
+   "rect": [
+    12,
+    30,
+    64,
+    64
+   ]
+  },
+  {
+   "role": "button",
+   "label": null,
+   "text": "Подтвердить",
+   "rect": [
+    102,
+    491,
+    187,
+    56
+   ]
+  }
+ ]
+}
