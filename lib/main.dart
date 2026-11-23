@@ -18,6 +18,7 @@ import 'features/settings/plan_change_notice_screen.dart';
 import 'features/settings/security_code_screen.dart';
 import 'features/settings/security_screen.dart';
 import 'features/settings/settings_screen.dart';
+import 'features/tutorial/trial_difficulty_screen.dart';
 import 'features/tutorial/tutorial_creative_screen.dart';
 import 'features/settings/subscription_change_screen.dart';
 import 'features/settings/subscription_completed_screen.dart';
@@ -69,6 +70,10 @@ class SayMoApp extends StatelessWidget {
       // The exported values, so the route reproduces the frame exactly.
       emailController: TextEditingController(text: AuthErrorScreen.demoEmail),
       passwordController: TextEditingController(text: AuthErrorScreen.demoPassword),
+    ),
+    '/trial/difficulty': (context) => TrialDifficultyScreen(
+      onBack: () => Navigator.of(context).maybePop(),
+      onAnswer: (answer) => _pending(context, answer),
     ),
     '/tutorial/creative': (context) => TutorialCreativeScreen(
       onBack: () => Navigator.of(context).maybePop(),
