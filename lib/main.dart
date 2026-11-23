@@ -127,6 +127,11 @@ class SayMoApp extends StatelessWidget {
     '/settings/subscription/completed': (context) => SubscriptionCompletedScreen(
       onDone: () => _pending(context, 'Тариф активен'),
     ),
+    '/settings/subscription/updated': (context) => PlanChangeNoticeScreen(
+      upgrade: true,
+      onBack: () => Navigator.of(context).maybePop(),
+      onConfirm: () => _pending(context, 'Тариф обновлён'),
+    ),
     '/settings/subscription/upgrade': (context) => PlanChangeNoticeScreen(
       upgrade: true,
       onBack: () => Navigator.of(context).maybePop(),

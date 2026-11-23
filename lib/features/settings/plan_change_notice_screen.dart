@@ -14,7 +14,7 @@ class PlanChangeNoticeScreen extends StatelessWidget {
   final bool upgrade;
   final VoidCallback? onBack, onConfirm;
 
-  static const upgradeText = 'Новый тариф начнется прямо сейчас. '
+  static const upgradeText = 'Новый тариф начнется прямо сейчас.\n'
       'Дополнительно спишется [сумма] \nза оставшиеся дни';
   static const downgradeText = 'Новый тариф начнется [дата следующего периода]. '
       'До этого дня действует текущий тариф';
